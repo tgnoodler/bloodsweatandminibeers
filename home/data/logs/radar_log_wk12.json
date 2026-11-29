@@ -985,5 +985,17 @@
 "win": "SUN NOON",
 "game": "Q1 6:58",
 "empty": false
+},
+{
+"time": "2026-11-29 12:29",
+"clock": "12:29 PM",
+"kind": "cleared",
+"owner": "Will",
+"id": "11786",
+"player": "Cam Little",
+"pos": "K",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
