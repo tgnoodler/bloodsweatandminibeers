@@ -1224,5 +1224,17 @@
 "win": "SUN NOON",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-11-29 13:05",
+"clock": "1:05 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "8155",
+"player": "Breece Hall",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
