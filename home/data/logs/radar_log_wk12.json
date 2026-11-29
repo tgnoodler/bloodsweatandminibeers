@@ -1363,5 +1363,32 @@
 "empty": false,
 "low": 0,
 "low_at": "Q4 12:38"
+},
+{
+"time": "2026-11-29 15:03",
+"clock": "3:03 PM",
+"kind": "cleared",
+"owner": "Will",
+"id": "HOU",
+"player": "HOU DEF",
+"pos": "DEF",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-11-29 15:03",
+"clock": "3:03 PM",
+"kind": "averted",
+"owner": "Will",
+"id": "HOU",
+"player": "HOU DEF",
+"pos": "DEF",
+"pts": 2.0,
+"win": "SUN NOON",
+"game": "OT",
+"empty": false,
+"low": 0,
+"low_at": "OT 10:00"
 }
 ]
