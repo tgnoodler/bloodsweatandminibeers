@@ -1260,5 +1260,17 @@
 "pts": -1.0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 13:23",
+"clock": "1:23 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "9997",
+"player": "Zay Flowers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
