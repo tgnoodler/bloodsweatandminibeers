@@ -1428,5 +1428,31 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-11-29 15:40",
+"clock": "3:40 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "8122",
+"player": "Zonovan Knight",
+"pos": "RB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 6:46",
+"empty": false
+},
+{
+"time": "2026-11-29 15:40",
+"clock": "3:40 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "8130",
+"player": "Trey McBride",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 6:46",
+"empty": false
 }
 ]
