@@ -61,20 +61,59 @@ def run():
     if '<head>' in h and TAG not in h:
         h = h.replace('<head>', '<head>' + TAG, 1)
     open('radar.html', 'w').write(h)
-    link = os.path.join(HOME, 'site')                            # the home scripts publish into <root>/site
+    publish_scripts(e)                                           # the home scripts publish into <root>/site
+    print('radar.html published')
+    return True
+
+
+def publish_scripts(e):
+    """What the home computer's publish.sh ran over the site after every build."""
+    link = os.path.join(HOME, 'site')
     try:
         if not os.path.lexists(link):
             os.symlink('..', link)
         for script in ('navbar.py', 'liverefresh.py', 'imgout.py'):
-            p = subprocess.run([sys.executable, os.path.join(HOME, 'build', script)], capture_output=True, text=True, env=e, timeout=240)
+            p = subprocess.run([sys.executable, os.path.join(HOME, 'build', script)], capture_output=True, text=True, env=e, timeout=300)
             if p.returncode:
                 print(script, 'failed:', p.stderr.strip()[-300:])
     finally:
         if os.path.islink(link):
-            os.remove(link)                                      # never left behind: a folder that contains itself
-    print('radar.html published')
+            os.remove(link)
+
+
+def weekend():
+    """When the week's last game is final: the home build's own end-of-week step (home/build/weekend.py), which pulls
+    the week, rolls the season data, and rebuilds the Record Book, the home page and the Front Office. It decides for
+    itself whether it is time, and marks the week done. Returns True if it rebuilt the pages."""
+    if not os.path.exists(os.path.join(HOME, 'build/weekend.py')) or not os.path.exists(os.path.join(HOME, 'data/season.json')) \
+            or not os.path.exists(os.path.join(HOME, 'data/office_week.json')):
+        return False                                             # not moved here yet
+    try:
+        st = json.load(open(os.path.join(HOME, 'data/radar_status.json')))
+        done = json.load(open(os.path.join(HOME, 'data/office_week.json'))).get('week', 0)
+    except Exception:
+        return False
+    if not st.get('over') or int(st.get('week') or 0) <= done:
+        return False
+    setup()
+    e = env()
+    link = os.path.join(HOME, 'site')
+    try:
+        if not os.path.lexists(link):
+            os.symlink('..', link)
+        r = subprocess.run([sys.executable, os.path.join(HOME, 'build/weekend.py')], capture_output=True, text=True, env=e, timeout=1500)
+    finally:
+        if os.path.islink(link):
+            os.remove(link)
+    out = r.stdout.strip().splitlines()
+    print('weekend:', ' | '.join(x[:140] for x in out[-4:]))
+    if not out or out[-1] != 'CHANGED':
+        return False
+    publish_scripts(e)
     return True
 
 
 if __name__ == '__main__':
     run()
+    if '--weekend' in sys.argv:
+        weekend()

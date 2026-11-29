@@ -193,6 +193,8 @@ def main():
                 last_radar = now
                 try:
                     radar.run()
+                    if radar.weekend():
+                        last_build = 0              # the home page was rebuilt: put the cloud's pieces back on it now
                 except Exception as e:
                     print('radar skipped:', repr(e))
             if E is None:

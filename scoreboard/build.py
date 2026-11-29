@@ -267,6 +267,11 @@ def repoint():
 
 
 def main(force=False):
+    try:
+        radar.run()                                 # the Ice Radar, between the live engine's own runs of it
+        radar.weekend()                             # and, once the week is over, the home page and Front Office rebuilt
+    except Exception as e:                          # before this puts its own pieces on them below
+        print('radar skipped:', repr(e))
     state = get('/v1/state/nfl')
     if state.get('season_type') != 'regular':
         print('not the regular season, nothing to do'); return
@@ -339,10 +344,6 @@ def main(force=False):
     except Exception as e:
         print('weekly report skipped:', repr(e))
     report(target, season, sc)
-    try:
-        radar.run()                                 # the Ice Radar, between the live engine's own runs of it
-    except Exception as e:
-        print('radar skipped:', repr(e))
     repoint()
 
 
