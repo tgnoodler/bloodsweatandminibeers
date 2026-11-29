@@ -69,6 +69,7 @@ def run():
 def publish_scripts(e):
     """What the home computer's publish.sh ran over the site after every build."""
     link = os.path.join(HOME, 'site')
+    stubs = {f: open(f).read() for f in ('sunday.html', 'recap.html') if os.path.exists(f)}     # redirects: no nav bar on these
     try:
         if not os.path.lexists(link):
             os.symlink('..', link)
@@ -79,6 +80,9 @@ def publish_scripts(e):
     finally:
         if os.path.islink(link):
             os.remove(link)
+        for f, body in stubs.items():
+            if open(f).read() != body:
+                open(f, 'w').write(body)
 
 
 def inputs():
