@@ -252,6 +252,11 @@ def main():
         time.sleep(nap)
     if E is not None:
         write_json(HERE + 'state.json', E.s)        # leave the clock where the next copy can pick it up
+        if not stay:                                # the games are over: one last look at the pages and the report card
+            try:
+                build.main()
+            except Exception as e:
+                print('last build skipped:', repr(e))
         publish(['.'], 'Rundown', push)
     print('done after', passes, 'passes:', why)
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Builds the cloud Scoreboard for the week.
 
-The regular build on the home computer owns sunday.html and rewrites it on every run, so nothing here touches it.
-This builds scoreboard.html from it instead: the same page, with
+The Scoreboard is owned here. scoreboard/template.html is the page as the home computer last built it (it no longer
+builds one); this makes scoreboard.html from it: the same page, with
 
   - this week's matchups, lineups, projections and kickoff times, rebuilt from Sleeper
   - the Rundown read from scoreboard/wire.json and the Ice count from scoreboard/status.json, both written by
@@ -249,7 +249,7 @@ def repoint():
     newest = max(nums) if nums else None
     n = 0
     for f in glob.glob('**/*.html', recursive=True):
-        if f in skip or f.startswith('recap/wk'):      # the report cards are pictures' sources, not pages
+        if f in skip or f.startswith('recap/wk') or f.startswith(HERE):      # the report cards are pictures' sources, not pages
             continue
         t = read(f)
         u = t.replace('href="sunday.html"', 'href="scoreboard.html"').replace('href="../sunday.html"', 'href="../scoreboard.html"')
@@ -270,10 +270,10 @@ def main(force=False):
     if state.get('season_type') != 'regular':
         print('not the regular season, nothing to do'); return
     week, season = int(state['week']), state['season']
-    sun, idx, cur = read('sunday.html'), read('index.html'), read('scoreboard.html')
+    sun, idx, cur = read(HERE + 'template.html') or read('sunday.html'), read('index.html'), read('scoreboard.html')
     gs, gi, gc = grab(sun, 'window.HUB'), grab(idx, 'window.HUB'), grab(cur, 'window.HUB')
     if not gs or gs[2].get('season') != season:
-        print('sunday.html has no scoreboard data for this season'); return
+        print('the Scoreboard template has no data for this season'); return
     Hs, Hc, Hi = gs[2], (gc[2] if gc else None), (gi[2] if gi else None)
     sc = get('/scores/nfl/regular/%s/%d' % (season, week))
     starts = [g['start_time'] for g in sc if g.get('start_time')]

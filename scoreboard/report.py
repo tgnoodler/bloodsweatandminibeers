@@ -15,7 +15,7 @@ from sleeper import get, now_ms, read_json
 
 HERE = 'scoreboard/'
 MARK = '<!--cloud-->'
-WAIT_MS = 5 * 3600 * 1000
+WAIT_MS = 3 * 3600 * 1000 + 15 * 60 * 1000     # after the last kickoff, once every game is final: the card is drawn here
 slug = lambda n: n.lower().replace(' ', '-')
 
 
@@ -113,7 +113,8 @@ def main():
                     open(html, 'w').write(new)
                     print('weekly report card for week', week, 'drawn' if draw(html, png) else 'written, picture pending')
     cards = weeks_with_cards()
-    recap = open('recap.html').read() if os.path.exists('recap.html') else ''
+    tpl = HERE + 'report_template.html' if os.path.exists(HERE + 'report_template.html') else 'recap.html'
+    recap = open(tpl).read() if os.path.exists(tpl) else ''
     if cards and recap:
         out = page(recap, cards[-1])
         if out and (not os.path.exists('report.html') or open('report.html').read() != out):
