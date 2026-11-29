@@ -1416,5 +1416,17 @@
 "win": "SUN 3PM",
 "game": "Q1 7:15",
 "empty": false
+},
+{
+"time": "2026-11-29 15:32",
+"clock": "3:32 PM",
+"kind": "cleared",
+"owner": "Ethan",
+"id": "11635",
+"player": "Ladd McConkey",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
