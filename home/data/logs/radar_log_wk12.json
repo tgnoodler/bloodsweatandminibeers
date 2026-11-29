@@ -1098,5 +1098,31 @@
 "win": "SUN NOON",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-11-29 12:41",
+"clock": "12:41 PM",
+"kind": "adv",
+"owner": "Craig",
+"id": "13279",
+"player": "Carnell Tate",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-11-29 12:41",
+"clock": "12:41 PM",
+"kind": "adv",
+"owner": "Craig",
+"id": "5947",
+"player": "Jakobi Meyers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
