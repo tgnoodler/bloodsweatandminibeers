@@ -1581,5 +1581,17 @@
 "win": "SUN 3PM",
 "game": "Q3 14:56",
 "empty": false
+},
+{
+"time": "2026-11-29 17:23",
+"clock": "5:23 PM",
+"kind": "cleared",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
