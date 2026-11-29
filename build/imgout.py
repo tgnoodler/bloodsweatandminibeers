@@ -96,7 +96,9 @@ def run():
             saved += before - len(h)
         h2 = lazy(h)
         if h2 != open(f).read(): open(f, 'w').write(h2)
-    # prune files no page uses any more
+    # prune files no page uses any more. Off unless MBM_PRUNE=1 since 2026-11-29: the cloud build's pages and data files also use
+    # img/, and this computer's copy of them can be older than GitHub's, so a prune here could delete a picture the live site needs
+    if os.environ.get('MBM_PRUNE') != '1': return moved, saved, 0
     used = set()
     for f in pages: used.update(re.findall(r'img/([0-9a-f]{14}\.[a-z]+)', open(f).read()))
     pruned = 0
