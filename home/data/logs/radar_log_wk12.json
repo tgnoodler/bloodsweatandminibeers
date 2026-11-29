@@ -642,5 +642,44 @@
 "pts": -0.4,
 "win": "",
 "game": ""
+},
+{
+"time": "2026-11-29 12:19",
+"clock": "12:19 PM",
+"kind": "outlook",
+"owner": "Craig",
+"id": "4199",
+"player": "Aaron Jones Sr.",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:07",
+"empty": false
+},
+{
+"time": "2026-11-29 12:19",
+"clock": "12:19 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "6794",
+"player": "Justin Jefferson",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:07",
+"empty": false
+},
+{
+"time": "2026-11-29 12:19",
+"clock": "12:19 PM",
+"kind": "outlook",
+"owner": "Ethan",
+"id": "5844",
+"player": "T.J. Hockenson",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:07",
+"empty": false
 }
 ]
