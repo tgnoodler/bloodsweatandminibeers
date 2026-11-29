@@ -959,5 +959,31 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 12:27",
+"clock": "12:27 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "7569",
+"player": "Nico Collins",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:58",
+"empty": false
+},
+{
+"time": "2026-11-29 12:27",
+"clock": "12:27 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "9997",
+"player": "Zay Flowers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:58",
+"empty": false
 }
 ]
