@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # the Ice Radar resizes player pictures; without this it still runs and keeps them full size
+      - run: python3 -m pip install --quiet --user --break-system-packages pillow || true
       - run: python3 -u scoreboard/build.py
       - run: |
           if [ -n "$(git status --porcelain)" ]; then
