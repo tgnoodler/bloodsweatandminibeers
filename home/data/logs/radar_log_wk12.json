@@ -1174,5 +1174,18 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 12:49",
+"clock": "12:49 PM",
+"kind": "adv",
+"owner": "PJ",
+"id": "9224",
+"player": "Chase Brown",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 9:07",
+"empty": false
 }
 ]
