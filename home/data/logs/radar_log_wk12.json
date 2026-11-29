@@ -1336,5 +1336,32 @@
 "win": "SUN NOON",
 "game": "Q4 15:00",
 "empty": false
+},
+{
+"time": "2026-11-29 14:32",
+"clock": "2:32 PM",
+"kind": "cleared",
+"owner": "PJ",
+"id": "8131",
+"player": "Isaiah Likely",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-11-29 14:32",
+"clock": "2:32 PM",
+"kind": "averted",
+"owner": "PJ",
+"id": "8131",
+"player": "Isaiah Likely",
+"pos": "TE",
+"pts": 4.0,
+"win": "SUN NOON",
+"game": "Q4 12:38",
+"empty": false,
+"low": 0,
+"low_at": "Q4 12:38"
 }
 ]
