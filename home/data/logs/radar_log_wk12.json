@@ -1543,5 +1543,17 @@
 "win": "SUN 3PM",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-11-29 16:08",
+"clock": "4:08 PM",
+"kind": "cleared",
+"owner": "Sko",
+"id": "12491",
+"player": "Corey Kiner",
+"pos": "RB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
