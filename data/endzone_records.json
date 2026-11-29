@@ -1,0 +1,619 @@
+{
+"season": "2026",
+"first_season": "2023",
+"through_week": 11,
+"week_owner": [
+{
+"n": 13,
+"owner": "John T",
+"season": "2023",
+"week": 5,
+"scorers": [
+[
+"Justin Fields",
+4
+],
+[
+"Ja'Marr Chase",
+3
+],
+[
+"Travis Etienne Jr.",
+2
+],
+[
+"Adam Thielen",
+1
+],
+[
+"Gabe Davis",
+1
+],
+[
+"Rashee Rice",
+1
+],
+[
+"Travis Kelce",
+1
+]
+]
+},
+{
+"n": 13,
+"owner": "Ian",
+"season": "2024",
+"week": 14,
+"scorers": [
+[
+"Josh Allen",
+6
+],
+[
+"Kyren Williams",
+2
+],
+[
+"Rachaad White",
+2
+],
+[
+"James Conner",
+1
+],
+[
+"Jerry Jeudy",
+1
+],
+[
+"Tyreek Hill",
+1
+]
+]
+},
+{
+"n": 12,
+"owner": "Tanner",
+"season": "2026",
+"week": 10,
+"scorers": [
+[
+"Patrick Mahomes",
+5
+],
+[
+"Christian McCaffrey",
+3
+],
+[
+"Bhayshul Tuten",
+1
+],
+[
+"DK Metcalf",
+1
+],
+[
+"Jaxon Smith-Njigba",
+1
+],
+[
+"Ryan Flournoy",
+1
+]
+]
+},
+{
+"n": 11,
+"owner": "Brad",
+"season": "2023",
+"week": 9,
+"scorers": [
+[
+"C.J. Stroud",
+5
+],
+[
+"Rachaad White",
+2
+],
+[
+"Tank Dell",
+2
+],
+[
+"Dalton Schultz",
+1
+],
+[
+"Stefon Diggs",
+1
+]
+]
+},
+{
+"n": 11,
+"owner": "Ty",
+"season": "2024",
+"week": 11,
+"scorers": [
+[
+"Joe Mixon",
+3
+],
+[
+"Cooper Kupp",
+2
+],
+[
+"Saquon Barkley",
+2
+],
+[
+"Brock Purdy",
+2
+],
+[
+"De'Von Achane",
+1
+],
+[
+"HOU DEF",
+1
+]
+]
+}
+],
+"week_player": [
+{
+"n": 6,
+"id": "4984",
+"player": "Josh Allen",
+"pos": "QB",
+"owner": "Ian",
+"season": "2024",
+"week": 14
+},
+{
+"n": 6,
+"id": "4984",
+"player": "Josh Allen",
+"pos": "QB",
+"owner": "Sko",
+"season": "2025",
+"week": 11
+},
+{
+"n": 6,
+"id": "6770",
+"player": "Joe Burrow",
+"pos": "QB",
+"owner": "Hayden",
+"season": "2026",
+"week": 8
+},
+{
+"n": 5,
+"id": "4984",
+"player": "Josh Allen",
+"pos": "QB",
+"owner": "Pelan",
+"season": "2023",
+"week": 4
+},
+{
+"n": 5,
+"id": "9758",
+"player": "C.J. Stroud",
+"pos": "QB",
+"owner": "Brad",
+"season": "2023",
+"week": 9
+}
+],
+"six_club": [
+{
+"n": 6,
+"id": "4984",
+"player": "Josh Allen",
+"pos": "QB",
+"owner": "Ian",
+"season": "2024",
+"week": 14
+},
+{
+"n": 6,
+"id": "4984",
+"player": "Josh Allen",
+"pos": "QB",
+"owner": "Sko",
+"season": "2025",
+"week": 11
+},
+{
+"n": 6,
+"id": "6770",
+"player": "Joe Burrow",
+"pos": "QB",
+"owner": "Hayden",
+"season": "2026",
+"week": 8
+}
+],
+"lifetime": {
+"Ian": {
+"tds": 314,
+"shutouts": 0,
+"top": 11,
+"haul": 11,
+"low": 4,
+"shut": 0,
+"cooler": 6,
+"kicked": 5,
+"vulture": 5,
+"hat": 15,
+"slam": 8,
+"fist": 1,
+"six": 1
+},
+"Tanner": {
+"tds": 280,
+"shutouts": 1,
+"top": 8,
+"haul": 8,
+"low": 6,
+"shut": 1,
+"cooler": 3,
+"kicked": 7,
+"vulture": 7,
+"hat": 19,
+"slam": 4,
+"fist": 1,
+"six": 0
+},
+"Brad": {
+"tds": 276,
+"shutouts": 0,
+"top": 4,
+"haul": 6,
+"low": 9,
+"shut": 0,
+"cooler": 9,
+"kicked": 5,
+"vulture": 9,
+"hat": 19,
+"slam": 1,
+"fist": 1,
+"six": 0
+},
+"Will": {
+"tds": 267,
+"shutouts": 1,
+"top": 6,
+"haul": 5,
+"low": 7,
+"shut": 1,
+"cooler": 4,
+"kicked": 2,
+"vulture": 8,
+"hat": 14,
+"slam": 4,
+"fist": 1,
+"six": 0
+},
+"Craig": {
+"tds": 281,
+"shutouts": 0,
+"top": 7,
+"haul": 4,
+"low": 3,
+"shut": 0,
+"cooler": 7,
+"kicked": 3,
+"vulture": 5,
+"hat": 14,
+"slam": 4,
+"fist": 3,
+"six": 0
+},
+"Ty": {
+"tds": 307,
+"shutouts": 0,
+"top": 7,
+"haul": 7,
+"low": 4,
+"shut": 0,
+"cooler": 2,
+"kicked": 6,
+"vulture": 3,
+"hat": 21,
+"slam": 5,
+"fist": 0,
+"six": 0
+},
+"Hayden": {
+"tds": 276,
+"shutouts": 0,
+"top": 10,
+"haul": 1,
+"low": 4,
+"shut": 0,
+"cooler": 7,
+"kicked": 9,
+"vulture": 5,
+"hat": 12,
+"slam": 10,
+"fist": 1,
+"six": 1
+},
+"PJ": {
+"tds": 235,
+"shutouts": 0,
+"top": 4,
+"haul": 2,
+"low": 8,
+"shut": 0,
+"cooler": 11,
+"kicked": 7,
+"vulture": 0,
+"hat": 15,
+"slam": 2,
+"fist": 0,
+"six": 0
+},
+"Ethan": {
+"tds": 259,
+"shutouts": 0,
+"top": 6,
+"haul": 4,
+"low": 6,
+"shut": 0,
+"cooler": 8,
+"kicked": 6,
+"vulture": 3,
+"hat": 11,
+"slam": 3,
+"fist": 0,
+"six": 0
+},
+"Sko": {
+"tds": 272,
+"shutouts": 1,
+"top": 8,
+"haul": 9,
+"low": 12,
+"shut": 1,
+"cooler": 10,
+"kicked": 6,
+"vulture": 8,
+"hat": 10,
+"slam": 5,
+"fist": 1,
+"six": 1
+},
+"John T": {
+"tds": 295,
+"shutouts": 0,
+"top": 11,
+"haul": 6,
+"low": 3,
+"shut": 0,
+"cooler": 1,
+"kicked": 6,
+"vulture": 6,
+"hat": 10,
+"slam": 10,
+"fist": 2,
+"six": 0
+},
+"Pelan": {
+"tds": 312,
+"shutouts": 0,
+"top": 10,
+"haul": 3,
+"low": 5,
+"shut": 0,
+"cooler": 16,
+"kicked": 7,
+"vulture": 9,
+"hat": 17,
+"slam": 6,
+"fist": 3,
+"six": 0
+}
+},
+"season_tds": {
+"Ian": 75,
+"Tanner": 83,
+"Brad": 63,
+"Will": 56,
+"Craig": 52,
+"Ty": 73,
+"Hayden": 69,
+"PJ": 55,
+"Ethan": 52,
+"Sko": 49,
+"John T": 55,
+"Pelan": 75
+},
+"season_ledger": {
+"Ian": {
+"total": 75,
+"pts": 398.0,
+"QB": 27,
+"RB": 29,
+"WR": 16,
+"TE": 3,
+"K": 0,
+"DEF": 0
+},
+"Tanner": {
+"total": 83,
+"pts": 452.0,
+"QB": 24,
+"RB": 35,
+"WR": 19,
+"TE": 5,
+"K": 0,
+"DEF": 0
+},
+"Brad": {
+"total": 63,
+"pts": 342.0,
+"QB": 19,
+"RB": 25,
+"WR": 13,
+"TE": 5,
+"K": 0,
+"DEF": 1
+},
+"Will": {
+"total": 56,
+"pts": 298.0,
+"QB": 23,
+"RB": 13,
+"WR": 15,
+"TE": 4,
+"K": 0,
+"DEF": 1
+},
+"Craig": {
+"total": 52,
+"pts": 276.0,
+"QB": 21,
+"RB": 17,
+"WR": 9,
+"TE": 5,
+"K": 0,
+"DEF": 0
+},
+"Ty": {
+"total": 73,
+"pts": 392.0,
+"QB": 23,
+"RB": 27,
+"WR": 17,
+"TE": 3,
+"K": 0,
+"DEF": 3
+},
+"Hayden": {
+"total": 69,
+"pts": 350.0,
+"QB": 36,
+"RB": 19,
+"WR": 10,
+"TE": 4,
+"K": 0,
+"DEF": 0
+},
+"PJ": {
+"total": 55,
+"pts": 282.0,
+"QB": 26,
+"RB": 9,
+"WR": 10,
+"TE": 9,
+"K": 0,
+"DEF": 1
+},
+"Ethan": {
+"total": 52,
+"pts": 284.0,
+"QB": 16,
+"RB": 14,
+"WR": 15,
+"TE": 5,
+"K": 0,
+"DEF": 2
+},
+"Sko": {
+"total": 49,
+"pts": 260.0,
+"QB": 18,
+"RB": 13,
+"WR": 14,
+"TE": 4,
+"K": 0,
+"DEF": 0
+},
+"John T": {
+"total": 55,
+"pts": 300.0,
+"QB": 27,
+"RB": 13,
+"WR": 9,
+"TE": 5,
+"K": 0,
+"DEF": 1
+},
+"Pelan": {
+"total": 75,
+"pts": 396.0,
+"QB": 31,
+"RB": 18,
+"WR": 17,
+"TE": 8,
+"K": 0,
+"DEF": 1
+}
+},
+"season_by": {
+"2026": {
+"Ian": 72,
+"Tanner": 82,
+"Brad": 61,
+"Will": 56,
+"Craig": 51,
+"Ty": 65,
+"Hayden": 68,
+"PJ": 55,
+"Ethan": 51,
+"Sko": 47,
+"John T": 54,
+"Pelan": 70
+},
+"2025": {
+"PJ": 67,
+"Ty": 70,
+"Brad": 71,
+"Tanner": 65,
+"Craig": 74,
+"Pelan": 71,
+"Ian": 78,
+"John T": 83,
+"Hayden": 67,
+"Ethan": 85,
+"Will": 83,
+"Sko": 70
+},
+"2024": {
+"PJ": 60,
+"Ty": 86,
+"Brad": 67,
+"Tanner": 57,
+"Craig": 84,
+"Pelan": 83,
+"Ian": 84,
+"John T": 77,
+"Hayden": 67,
+"Ethan": 64,
+"Will": 61,
+"Sko": 82
+},
+"2023": {
+"PJ": 53,
+"Ty": 78,
+"Brad": 75,
+"Tanner": 75,
+"Craig": 71,
+"Pelan": 83,
+"Ian": 77,
+"John T": 80,
+"Hayden": 73,
+"Ethan": 58,
+"Will": 67,
+"Sko": 71
+}
+}
+}

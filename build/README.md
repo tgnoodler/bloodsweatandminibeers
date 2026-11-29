@@ -146,3 +146,39 @@ This branch now also carries what `iceradar.py` reads.
 - **`radar2_status.json`:** no page on the site reads it. It can just stop being published.
 - **Network:** Sleeper is called with a plain `User-Agent: Mozilla/5.0` header. The `scores/nfl/regular` endpoint is Sleeper's unofficial one.
 - **Clock:** `datetime.now()` and `strftime` are used for the page's times, so the Central time zone matters, as you said.
+
+## The weekend chain and the newsletter tools (added 2026-11-29)
+
+**How the list was made.** The files here are exactly what the scripts opened when I traced them. I ran each one in a full scratch copy of `~/BSMB` with a Python audit hook that logged every file it opened:
+
+- `weekend.py` in rehearsal mode, so everything it starts was traced too: `pull.py`, `season.py`, `gen3.py` (Record Book), `site.py`, `home.py`, `hub.py`, `ticket.py` and `office.py`
+- `stories.py`
+- `gen3.py`, a full issue build
+
+Nothing on the live Mac was touched. The code was already on this branch.
+
+**First commit, the weekend chain** (517 files, 64 MB):
+
+- `data/raw/`, everything it read except `players.json`, including `history/`. `pull.py` rewrites most of it on each run.
+- `season.json`, `season_weekend.json`, `office_week.json`, `draft_status.json`, `ice_due.json`, `league.json`, the radar and endzone status files, `endzone_records.json`, and the logs and odds it read
+- `data/editorial/` (`site.py` reads each issue's `PHOTOS`; the Record Book step uses the newest file)
+- `issues/issue-001` to `issue-011` and `iceradar-week12.html`. `site.py` builds the home page's issue list from the local `issues/issue-*.html`.
+- `build/photos/`: the files it opened, which are the owner and Ice photos, `feeds/`, `players/`, `players2/`, `teams/` and `wall/`
+
+**Second commit, the newsletter tools** (160 files, 55 MB): the extra `data/raw/` weeks, logs and odds that `stories.py` and `gen3.py` read, plus `build/icons/`, `build/photos/logos/` and more headshots.
+
+**Mac-only tools these chains use.** Only `sips -g pixelWidth/pixelHeight`, to read image sizes. Chrome is used only by `week.sh` for the issue PDF. `svg2png` and `feedcrop` are not called by either chain: `feeds/` is already cropped, and the graphics are already drawn.
+
+**Rehearsal.** `MBM_WEEKEND_OUT` needs a folder that already holds a copy of the site, because `office.py` reads `rules.html` and other pages from it. On the real run that folder is `site/`.
+
+- The run writes `data/raw/` and `data/season_weekend.json` even in rehearsal, since those paths are fixed. Rehearse in a copy of `home/`, or accept that.
+- `build/preview/weekend/index.html` and `office.html` came from such a rehearsal at 8:31 AM today, followed by `imgout`, the same way a publish would run it. It ran with `MBM_LAST=12`, so Week 12 counts only the games played so far. `office.html` references some new player pictures that are not in `img/` on `main`.
+
+**Redacted.** The league-chat fields (`last_message_*`, `last_author_*`, `last_read_id`, `last_pinned_message_id`) are removed from `data/league.json`, `data/raw/league.json` and the three `history/league_*.json` files. One photo filename in `editorial_wk9.py` is renamed (to `sponsor-wk9.jpg`) because it spelled out a page password; that photo is not shipped.
+
+**Not shipped:**
+
+- `data/raw/players.json`
+- `data/peanut.json`, `data/ghost.json` and `data/voice-log/`
+- `data/nfl/`, `data/gm/`, `data/desk/` and `data/archive/` (none of them were read)
+- every photo the scripts did not open, including the Peanut ones

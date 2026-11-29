@@ -1,0 +1,1390 @@
+[
+{
+"time": "2026-11-19 19:51",
+"clock": "7:51 PM",
+"game": "Q1 2:14",
+"owner": "Brad",
+"id": "7569",
+"player": "Nico Collins",
+"pos": "WR",
+"nth": 1,
+"owner_total": 1,
+"win": "Thursday night",
+"garbage": false,
+"score": "IND 3, HOU 7",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#128163;",
+"40+ yards"
+],
+[
+"&#129351;",
+"First score of the game"
+],
+[
+"&#128276;",
+"First of the week"
+]
+]
+},
+{
+"time": "2026-11-19 19:51",
+"clock": "7:51 PM",
+"game": "Q1 2:14",
+"owner": "Ian",
+"id": "9758",
+"player": "C.J. Stroud",
+"pos": "QB",
+"nth": 1,
+"owner_total": 1,
+"win": "Thursday night",
+"garbage": false,
+"score": "IND 3, HOU 7",
+"tags": [
+[
+"&#127919;",
+"Passing"
+],
+[
+"&#128163;",
+"40+ yards"
+]
+]
+},
+{
+"time": "2026-11-19 20:11",
+"clock": "8:11 PM",
+"game": "Q2 7:38",
+"owner": "Ian",
+"id": "9758",
+"player": "C.J. Stroud",
+"pos": "QB",
+"nth": 2,
+"owner_total": 2,
+"win": "Thursday night",
+"garbage": false,
+"score": "IND 3, HOU 14",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-19 21:25",
+"clock": "9:25 PM",
+"game": "Q3 4:19",
+"owner": "Ian",
+"id": "9758",
+"player": "C.J. Stroud",
+"pos": "QB",
+"nth": 3,
+"owner_total": 3,
+"win": "Thursday night",
+"garbage": false,
+"score": "IND 3, HOU 26",
+"tags": [
+[
+"&#127919;",
+"Passing"
+],
+[
+"&#127913;",
+"Hat trick"
+]
+]
+},
+{
+"time": "2026-11-22 12:13",
+"clock": "12:13 PM",
+"game": "Q1 9:46",
+"owner": "Tanner",
+"id": "4046",
+"player": "Patrick Mahomes",
+"pos": "QB",
+"nth": 1,
+"owner_total": 2,
+"win": "the noon games",
+"garbage": false,
+"score": "ARI 0, KC 7",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 12:13",
+"clock": "12:13 PM",
+"game": "Q1 9:46",
+"owner": "Tanner",
+"id": "1466",
+"player": "Travis Kelce",
+"pos": "TE",
+"nth": 1,
+"owner_total": 2,
+"win": "the noon games",
+"garbage": false,
+"score": "ARI 0, KC 7",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#129351;",
+"First score of the game"
+]
+]
+},
+{
+"time": "2026-11-22 12:17",
+"clock": "12:17 PM",
+"game": "Q1 8:23",
+"owner": "Ty",
+"id": "7588",
+"player": "Javonte Williams",
+"pos": "RB",
+"nth": 1,
+"owner_total": 1,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 0, DAL 6",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+],
+[
+"&#129351;",
+"First score of the game"
+]
+]
+},
+{
+"time": "2026-11-22 12:34",
+"clock": "12:34 PM",
+"game": "Q1 00:48",
+"owner": "John T",
+"id": "13337",
+"player": "Emmett Johnson",
+"pos": "RB",
+"nth": 1,
+"owner_total": 1,
+"win": "the noon games",
+"garbage": false,
+"score": "ARI 0, KC 14",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 12:39",
+"clock": "12:39 PM",
+"game": "Q1 00:31",
+"owner": "Craig",
+"id": "4866",
+"player": "Saquon Barkley",
+"pos": "RB",
+"nth": 1,
+"owner_total": 1,
+"win": "the noon games",
+"garbage": false,
+"score": "PIT 0, PHI 13",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+],
+[
+"&#129351;",
+"First score of the game"
+]
+]
+},
+{
+"time": "2026-11-22 12:41",
+"clock": "12:41 PM",
+"game": "Q2 10:37",
+"owner": "Ethan",
+"id": "7547",
+"player": "Amon-Ra St. Brown",
+"pos": "WR",
+"nth": 1,
+"owner_total": 1,
+"win": "the noon games",
+"garbage": false,
+"score": "TB 0, DET 7",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#129351;",
+"First score of the game"
+]
+]
+},
+{
+"time": "2026-11-22 12:45",
+"clock": "12:45 PM",
+"game": "Q2 13:23",
+"owner": "John T",
+"id": "4984",
+"player": "Josh Allen",
+"pos": "QB",
+"nth": 1,
+"owner_total": 2,
+"win": "the noon games",
+"garbage": false,
+"score": "MIA 0, BUF 13",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 12:45",
+"clock": "12:45 PM",
+"game": "Q2 13:23",
+"owner": "Pelan",
+"id": "4983",
+"player": "DJ Moore",
+"pos": "WR",
+"nth": 1,
+"owner_total": 1,
+"win": "the noon games",
+"garbage": false,
+"score": "MIA 0, BUF 13",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#129351;",
+"First score of the game"
+]
+]
+},
+{
+"time": "2026-11-22 12:50",
+"clock": "12:50 PM",
+"game": "Q2 12:59",
+"owner": "Ian",
+"id": "6786",
+"player": "CeeDee Lamb",
+"pos": "WR",
+"nth": 1,
+"owner_total": 4,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 3, DAL 20",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 12:50",
+"clock": "12:50 PM",
+"game": "Q2 11:34",
+"owner": "Tanner",
+"id": "6790",
+"player": "D'Andre Swift",
+"pos": "RB",
+"nth": 1,
+"owner_total": 3,
+"win": "the noon games",
+"garbage": false,
+"score": "NO 0, CHI 10",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#129351;",
+"First score of the game"
+]
+]
+},
+{
+"time": "2026-11-22 12:50",
+"clock": "12:50 PM",
+"game": "Q2 11:34",
+"owner": "Brad",
+"id": "11560",
+"player": "Caleb Williams",
+"pos": "QB",
+"nth": 1,
+"owner_total": 2,
+"win": "the noon games",
+"garbage": false,
+"score": "NO 0, CHI 10",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 12:50",
+"clock": "12:50 PM",
+"game": "Q2 12:59",
+"owner": "Pelan",
+"id": "3294",
+"player": "Dak Prescott",
+"pos": "QB",
+"nth": 1,
+"owner_total": 2,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 3, DAL 20",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 12:58",
+"clock": "12:58 PM",
+"game": "Q2 10:01",
+"owner": "Brad",
+"id": "7594",
+"player": "Chuba Hubbard",
+"pos": "RB",
+"nth": 1,
+"owner_total": 3,
+"win": "the noon games",
+"garbage": false,
+"score": "BAL 12, CAR 14",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 13:03",
+"clock": "1:03 PM",
+"game": "Q2 7:21",
+"owner": "Brad",
+"id": "11560",
+"player": "Caleb Williams",
+"pos": "QB",
+"nth": 2,
+"owner_total": 4,
+"win": "the noon games",
+"garbage": false,
+"score": "NO 0, CHI 16",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 13:03",
+"clock": "1:03 PM",
+"game": "Q2 7:21",
+"owner": "Ethan",
+"id": "12517",
+"player": "Colston Loveland",
+"pos": "TE",
+"nth": 1,
+"owner_total": 2,
+"win": "the noon games",
+"garbage": false,
+"score": "NO 0, CHI 16",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 13:07",
+"clock": "1:07 PM",
+"game": "Q2 1:54",
+"owner": "Tanner",
+"id": "4046",
+"player": "Patrick Mahomes",
+"pos": "QB",
+"nth": 2,
+"owner_total": 5,
+"win": "the noon games",
+"garbage": false,
+"score": "ARI 7, KC 24",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 13:07",
+"clock": "1:07 PM",
+"game": "Q2 1:54",
+"owner": "Tanner",
+"id": "1466",
+"player": "Travis Kelce",
+"pos": "TE",
+"nth": 2,
+"owner_total": 5,
+"win": "the noon games",
+"garbage": false,
+"score": "ARI 7, KC 24",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 13:07",
+"clock": "1:07 PM",
+"game": "Q2 3:48",
+"owner": "Ethan",
+"id": "8138",
+"player": "James Cook III",
+"pos": "RB",
+"nth": 1,
+"owner_total": 3,
+"win": "the noon games",
+"garbage": false,
+"score": "MIA 3, BUF 20",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 13:11",
+"clock": "1:11 PM",
+"game": "Q2 3:34",
+"owner": "Pelan",
+"id": "4035",
+"player": "Alvin Kamara",
+"pos": "RB",
+"nth": 1,
+"owner_total": 3,
+"win": "the noon games",
+"garbage": false,
+"score": "NO 7, CHI 16",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 13:14",
+"clock": "1:14 PM",
+"game": "Q2 4:08",
+"owner": "Pelan",
+"id": "3294",
+"player": "Dak Prescott",
+"pos": "QB",
+"nth": 2,
+"owner_total": 4,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 6, DAL 27",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 13:14",
+"clock": "1:14 PM",
+"game": "Q2 4:08",
+"owner": "Ty",
+"id": "8137",
+"player": "George Pickens",
+"pos": "WR",
+"nth": 1,
+"owner_total": 2,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 6, DAL 27",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 13:16",
+"clock": "1:16 PM",
+"game": "Q2 5:06",
+"owner": "Will",
+"id": "12526",
+"player": "Tetairoa McMillan",
+"pos": "WR",
+"nth": 1,
+"owner_total": 1,
+"win": "the noon games",
+"garbage": false,
+"score": "BAL 19, CAR 20",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 13:25",
+"clock": "1:25 PM",
+"game": "Q2 2:16",
+"owner": "Ty",
+"id": "5995",
+"player": "Justice Hill",
+"pos": "RB",
+"nth": 1,
+"owner_total": 3,
+"win": "the noon games",
+"garbage": false,
+"score": "BAL 26, CAR 22",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+],
+[
+"&#129413;",
+"Vulture"
+]
+]
+},
+{
+"time": "2026-11-22 13:46",
+"clock": "1:46 PM",
+"game": "Q3 13:09",
+"owner": "Will",
+"id": "12522",
+"player": "Cam Ward",
+"pos": "QB",
+"nth": 1,
+"owner_total": 2,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 16, DAL 27",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 13:51",
+"clock": "1:51 PM",
+"game": "Q3 9:01",
+"owner": "Will",
+"id": "8148",
+"player": "Jameson Williams",
+"pos": "WR",
+"nth": 1,
+"owner_total": 3,
+"win": "the noon games",
+"garbage": false,
+"score": "TB 7, DET 16",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#128163;",
+"40+ yards"
+]
+]
+},
+{
+"time": "2026-11-22 13:55",
+"clock": "1:55 PM",
+"game": "Q3 8:58",
+"owner": "Pelan",
+"id": "3294",
+"player": "Dak Prescott",
+"pos": "QB",
+"nth": 3,
+"owner_total": 5,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 16, DAL 34",
+"tags": [
+[
+"&#127919;",
+"Passing"
+],
+[
+"&#127913;",
+"Hat trick"
+]
+]
+},
+{
+"time": "2026-11-22 13:55",
+"clock": "1:55 PM",
+"game": "Q3 8:58",
+"owner": "Ty",
+"id": "7588",
+"player": "Javonte Williams",
+"pos": "RB",
+"nth": 2,
+"owner_total": 4,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 16, DAL 34",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 14:04",
+"clock": "2:04 PM",
+"game": "Q3 11:01",
+"owner": "Brad",
+"id": "7594",
+"player": "Chuba Hubbard",
+"pos": "RB",
+"nth": 2,
+"owner_total": 5,
+"win": "the noon games",
+"garbage": false,
+"score": "BAL 26, CAR 29",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 14:04",
+"clock": "2:04 PM",
+"game": "Q3 7:19",
+"owner": "Will",
+"id": "12522",
+"player": "Cam Ward",
+"pos": "QB",
+"nth": 2,
+"owner_total": 4,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 23, DAL 34",
+"tags": [
+[
+"&#127919;",
+"Passing"
+],
+[
+"&#128163;",
+"40+ yards"
+]
+]
+},
+{
+"time": "2026-11-22 14:04",
+"clock": "2:04 PM",
+"game": "Q3 7:19",
+"owner": "Craig",
+"id": "13279",
+"player": "Carnell Tate",
+"pos": "WR",
+"nth": 1,
+"owner_total": 2,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 23, DAL 34",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#128163;",
+"40+ yards"
+]
+]
+},
+{
+"time": "2026-11-22 14:08",
+"clock": "2:08 PM",
+"game": "Q3 2:28",
+"owner": "Ian",
+"id": "11584",
+"player": "Bucky Irving",
+"pos": "RB",
+"nth": 1,
+"owner_total": 5,
+"win": "the noon games",
+"garbage": false,
+"score": "TB 13, DET 17",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 14:12",
+"clock": "2:12 PM",
+"game": "Q4 14:54",
+"owner": "Tanner",
+"id": "4046",
+"player": "Patrick Mahomes",
+"pos": "QB",
+"nth": 3,
+"owner_total": 6,
+"win": "the noon games",
+"garbage": true,
+"score": "ARI 7, KC 34",
+"tags": [
+[
+"&#127919;",
+"Passing"
+],
+[
+"&#127913;",
+"Hat trick"
+],
+[
+"&#128465;&#65039;",
+"Garbage time"
+]
+]
+},
+{
+"time": "2026-11-22 14:14",
+"clock": "2:14 PM",
+"game": "Q3 4:17",
+"owner": "Pelan",
+"id": "3294",
+"player": "Dak Prescott",
+"pos": "QB",
+"nth": 4,
+"owner_total": 6,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 23, DAL 41",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+],
+[
+"&#9918;",
+"Grand slam"
+]
+]
+},
+{
+"time": "2026-11-22 14:43",
+"clock": "2:43 PM",
+"game": "Q4 5:24",
+"owner": "Ian",
+"id": "9221",
+"player": "Jahmyr Gibbs",
+"pos": "RB",
+"nth": 1,
+"owner_total": 6,
+"win": "the noon games",
+"garbage": false,
+"score": "TB 14, DET 23",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 14:47",
+"clock": "2:47 PM",
+"game": "Q4 4:59",
+"owner": "Pelan",
+"id": "3294",
+"player": "Dak Prescott",
+"pos": "QB",
+"nth": 5,
+"owner_total": 7,
+"win": "the noon games",
+"garbage": true,
+"score": "TEN 23, DAL 51",
+"tags": [
+[
+"&#127919;",
+"Passing"
+],
+[
+"&#9994;",
+"Fistful"
+],
+[
+"&#128465;&#65039;",
+"Garbage time"
+]
+]
+},
+{
+"time": "2026-11-22 14:56",
+"clock": "2:56 PM",
+"game": "Q4 6:32",
+"owner": "Hayden",
+"id": "3198",
+"player": "Derrick Henry",
+"pos": "RB",
+"nth": 1,
+"owner_total": 1,
+"win": "the noon games",
+"garbage": false,
+"score": "BAL 33, CAR 32",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+],
+[
+"&#9889;",
+"Off the schneid"
+]
+]
+},
+{
+"time": "2026-11-22 14:58",
+"clock": "2:58 PM",
+"game": "Q4 1:55",
+"owner": "Ian",
+"id": "9221",
+"player": "Jahmyr Gibbs",
+"pos": "RB",
+"nth": 2,
+"owner_total": 7,
+"win": "the noon games",
+"garbage": false,
+"score": "TB 14, DET 31",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 15:02",
+"clock": "3:02 PM",
+"game": "Q4 00:31",
+"owner": "Will",
+"id": "12522",
+"player": "Cam Ward",
+"pos": "QB",
+"nth": 3,
+"owner_total": 5,
+"win": "the noon games",
+"garbage": false,
+"score": "TEN 30, DAL 51",
+"tags": [
+[
+"&#127919;",
+"Passing"
+],
+[
+"&#127913;",
+"Hat trick"
+]
+]
+},
+{
+"time": "2026-11-22 15:02",
+"clock": "3:02 PM",
+"game": "Q4 1:19",
+"owner": "Sko",
+"id": "96",
+"player": "Aaron Rodgers",
+"pos": "QB",
+"nth": 1,
+"owner_total": 1,
+"win": "the noon games",
+"garbage": false,
+"score": "PIT 16, PHI 19",
+"tags": [
+[
+"&#127919;",
+"Passing"
+],
+[
+"&#9889;",
+"Off the schneid"
+]
+]
+},
+{
+"time": "2026-11-22 15:39",
+"clock": "3:39 PM",
+"game": "Q2 13:34",
+"owner": "John T",
+"id": "8155",
+"player": "Breece Hall",
+"pos": "RB",
+"nth": 1,
+"owner_total": 3,
+"win": "the 3 o'clock games",
+"garbage": false,
+"score": "NYJ 10, LAC 3",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#129351;",
+"First score of the game"
+]
+]
+},
+{
+"time": "2026-11-22 16:16",
+"clock": "4:16 PM",
+"game": "Q2 10:35",
+"owner": "Hayden",
+"id": "13345",
+"player": "Jonah Coleman",
+"pos": "RB",
+"nth": 1,
+"owner_total": 2,
+"win": "the 3 o'clock games",
+"garbage": false,
+"score": "LV 0, DEN 16",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 16:40",
+"clock": "4:40 PM",
+"game": "Q2 6:00",
+"owner": "Sko",
+"id": "11632",
+"player": "Malik Nabers",
+"pos": "WR",
+"nth": 1,
+"owner_total": 2,
+"win": "the 3 o'clock games",
+"garbage": false,
+"score": "JAX 6, NYG 16",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 16:42",
+"clock": "4:42 PM",
+"game": "Q2 2:45",
+"owner": "PJ",
+"id": "12527",
+"player": "Ashton Jeanty",
+"pos": "RB",
+"nth": 1,
+"owner_total": 1,
+"win": "the 3 o'clock games",
+"garbage": false,
+"score": "LV 10, DEN 17",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#128163;",
+"40+ yards"
+]
+]
+},
+{
+"time": "2026-11-22 17:48",
+"clock": "5:48 PM",
+"game": "Q3 00:15",
+"owner": "Hayden",
+"id": "13345",
+"player": "Jonah Coleman",
+"pos": "RB",
+"nth": 2,
+"owner_total": 3,
+"win": "the 3 o'clock games",
+"garbage": false,
+"score": "LV 17, DEN 24",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+]
+]
+},
+{
+"time": "2026-11-22 18:03",
+"clock": "6:03 PM",
+"game": "Q4 9:21",
+"owner": "Hayden",
+"id": "13345",
+"player": "Jonah Coleman",
+"pos": "RB",
+"nth": 3,
+"owner_total": 4,
+"win": "the 3 o'clock games",
+"garbage": false,
+"score": "LV 17, DEN 31",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+],
+[
+"&#127913;",
+"Hat trick"
+]
+]
+},
+{
+"time": "2026-11-22 18:32",
+"clock": "6:32 PM",
+"game": "Q4 6:39",
+"owner": "Ty",
+"id": "7523",
+"player": "Trevor Lawrence",
+"pos": "QB",
+"nth": 1,
+"owner_total": 5,
+"win": "the 3 o'clock games",
+"garbage": false,
+"score": "JAX 15, NYG 23",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 18:34",
+"clock": "6:34 PM",
+"game": "Q4 1:52",
+"owner": "John T",
+"id": "DEN",
+"player": "DEN DEF",
+"pos": "DEF",
+"nth": 1,
+"owner_total": 4,
+"win": "the 3 o'clock games",
+"garbage": false,
+"score": "LV 24, DEN 38",
+"tags": [
+[
+"&#128737;&#65039;",
+"Defense"
+]
+]
+},
+{
+"time": "2026-11-22 19:30",
+"clock": "7:30 PM",
+"game": "Q1 11:16",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"nth": 1,
+"owner_total": 6,
+"win": "Sunday night",
+"garbage": false,
+"score": "MIN 0, SF 7",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#129351;",
+"First score of the game"
+]
+]
+},
+{
+"time": "2026-11-22 19:30",
+"clock": "7:30 PM",
+"game": "Q1 11:16",
+"owner": "PJ",
+"id": "8183",
+"player": "Brock Purdy",
+"pos": "QB",
+"nth": 1,
+"owner_total": 2,
+"win": "Sunday night",
+"garbage": false,
+"score": "MIN 0, SF 7",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 19:56",
+"clock": "7:56 PM",
+"game": "Q1 1:12",
+"owner": "Craig",
+"id": "4199",
+"player": "Aaron Jones Sr.",
+"pos": "RB",
+"nth": 1,
+"owner_total": 3,
+"win": "Sunday night",
+"garbage": false,
+"score": "MIN 6, SF 7",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+],
+[
+"&#129413;",
+"Vulture"
+]
+]
+},
+{
+"time": "2026-11-22 20:07",
+"clock": "8:07 PM",
+"game": "Q2 14:13",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"nth": 2,
+"owner_total": 7,
+"win": "Sunday night",
+"garbage": false,
+"score": "MIN 7, SF 14",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 20:07",
+"clock": "8:07 PM",
+"game": "Q2 14:13",
+"owner": "PJ",
+"id": "8183",
+"player": "Brock Purdy",
+"pos": "QB",
+"nth": 2,
+"owner_total": 3,
+"win": "Sunday night",
+"garbage": false,
+"score": "MIN 7, SF 14",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-22 20:33",
+"clock": "8:33 PM",
+"game": "Q2 2:09",
+"owner": "Hayden",
+"id": "2216",
+"player": "Mike Evans",
+"pos": "WR",
+"nth": 1,
+"owner_total": 5,
+"win": "Sunday night",
+"garbage": false,
+"score": "MIN 10, SF 21",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+]
+]
+},
+{
+"time": "2026-11-22 20:33",
+"clock": "8:33 PM",
+"game": "Q2 2:09",
+"owner": "PJ",
+"id": "8183",
+"player": "Brock Purdy",
+"pos": "QB",
+"nth": 3,
+"owner_total": 4,
+"win": "Sunday night",
+"garbage": false,
+"score": "MIN 10, SF 21",
+"tags": [
+[
+"&#127919;",
+"Passing"
+],
+[
+"&#127913;",
+"Hat trick"
+]
+]
+},
+{
+"time": "2026-11-22 20:35",
+"clock": "8:35 PM",
+"game": "Q2 1:59",
+"owner": "Brad",
+"id": "SF",
+"player": "SF DEF",
+"pos": "DEF",
+"nth": 1,
+"owner_total": 8,
+"win": "Sunday night",
+"garbage": false,
+"score": "MIN 10, SF 27",
+"tags": [
+[
+"&#128737;&#65039;",
+"Defense"
+]
+]
+},
+{
+"time": "2026-11-22 21:52",
+"clock": "9:52 PM",
+"game": "Q4 13:26",
+"owner": "Tanner",
+"id": "4034",
+"player": "Christian McCaffrey",
+"pos": "RB",
+"nth": 1,
+"owner_total": 7,
+"win": "Sunday night",
+"garbage": true,
+"score": "MIN 10, SF 34",
+"tags": [
+[
+"&#127939;",
+"Rushing"
+],
+[
+"&#128465;&#65039;",
+"Garbage time"
+]
+]
+},
+{
+"time": "2026-11-23 20:24",
+"clock": "8:24 PM",
+"game": "Q2 1:55",
+"owner": "Hayden",
+"id": "6770",
+"player": "Joe Burrow",
+"pos": "QB",
+"nth": 1,
+"owner_total": 6,
+"win": "Monday night",
+"garbage": false,
+"score": "CIN 10, WAS 0",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+},
+{
+"time": "2026-11-23 20:24",
+"clock": "8:24 PM",
+"game": "Q2 1:55",
+"owner": "Ty",
+"id": "6801",
+"player": "Tee Higgins",
+"pos": "WR",
+"nth": 1,
+"owner_total": 6,
+"win": "Monday night",
+"garbage": false,
+"score": "CIN 10, WAS 0",
+"tags": [
+[
+"&#128588;",
+"Receiving"
+],
+[
+"&#129351;",
+"First score of the game"
+]
+]
+},
+{
+"time": "2026-11-23 21:16",
+"clock": "9:16 PM",
+"game": "Q3 7:04",
+"owner": "Hayden",
+"id": "6770",
+"player": "Joe Burrow",
+"pos": "QB",
+"nth": 2,
+"owner_total": 7,
+"win": "Monday night",
+"garbage": false,
+"score": "CIN 17, WAS 10",
+"tags": [
+[
+"&#127919;",
+"Passing"
+]
+]
+}
+]
