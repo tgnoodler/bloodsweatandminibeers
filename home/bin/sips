@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
 """Stands in for the Mac's `sips` where the home build resizes a downloaded picture:
     sips -Z <longest side> -s formatOptions <quality> <in> --out <out>
+    sips -g pixelWidth -g pixelHeight <file>
 Uses Pillow when it is there; otherwise the picture is kept at its own size."""
 import shutil, sys
 a = sys.argv[1:]
+if '-g' in a:                                    # sips -g pixelWidth -g pixelHeight <file>: report the picture's size
+    try:
+        from PIL import Image
+        w, h = Image.open(a[-1]).size
+        print(a[-1]); print('  pixelWidth: %d' % w); print('  pixelHeight: %d' % h)
+    except Exception:
+        sys.exit(1)
+    sys.exit(0)
 size = int(a[a.index('-Z') + 1]) if '-Z' in a else None
 out = a[a.index('--out') + 1]
 quality = int(a[a.index('formatOptions') + 1]) if 'formatOptions' in a else 70

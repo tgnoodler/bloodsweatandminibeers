@@ -1,0 +1,530 @@
+[
+{
+"time": "2026-11-19 19:41",
+"i": 0,
+"played": 0.012,
+"live": 1,
+"live_rem": 0.853,
+"kind": "flip",
+"who": "PJ",
+"vs": "Ian",
+"pts": [
+0.0,
+-0.04
+],
+"p": [
+0.406,
+0.419
+],
+"left": [
+10,
+9
+],
+"show": "lead",
+"text": "PJ takes the lead over Ian, 0.00 to -0.04. PJ is 42% to win."
+},
+{
+"time": "2026-11-19 19:51",
+"i": 0,
+"played": 0.016,
+"live": 1,
+"live_rem": 0.787,
+"kind": "flip",
+"who": "Ian",
+"vs": "PJ",
+"pts": [
+5.76,
+0.0
+],
+"p": [
+0.654,
+0.705
+],
+"left": [
+10,
+10
+],
+"show": "lead",
+"text": "Ian takes the lead over PJ, 5.76 to 0.00. Ian is 71% to win."
+},
+{
+"time": "2026-11-19 21:20",
+"i": 1,
+"played": 0.068,
+"live": 3,
+"live_rem": 0.339,
+"kind": "flip",
+"who": "Pelan",
+"vs": "Tanner",
+"pts": [
+5.7,
+2.8
+],
+"p": [
+0.211,
+0.242
+],
+"left": [
+9,
+10
+],
+"show": "lead",
+"text": "Pelan takes the lead over Tanner, 5.70 to 2.80. Pelan is 24% to win."
+},
+{
+"time": "2026-11-22 12:08",
+"i": 2,
+"played": 0.155,
+"live": 12,
+"live_rem": 0.944,
+"kind": "swing",
+"who": "Sko",
+"vs": "Brad",
+"pts": [
+17.68,
+31.72
+],
+"p": [
+0.547,
+0.601
+],
+"left": [
+10,
+8
+],
+"show": "swing",
+"text": "Sko is now 60% to beat Brad, up from 55%."
+},
+{
+"time": "2026-11-22 12:13",
+"i": 1,
+"played": 0.15,
+"live": 10,
+"live_rem": 0.919,
+"kind": "flip",
+"who": "Tanner",
+"vs": "Pelan",
+"pts": [
+24.14,
+21.96
+],
+"p": [
+0.686,
+0.772
+],
+"left": [
+8,
+8
+],
+"show": "lead",
+"text": "Tanner takes the lead over Pelan, 24.14 to 21.96. Tanner is 77% to win."
+},
+{
+"time": "2026-11-22 12:34",
+"i": 3,
+"played": 0.26,
+"live": 9,
+"live_rem": 0.775,
+"kind": "flip",
+"who": "Hayden",
+"vs": "Will",
+"pts": [
+33.0,
+32.0
+],
+"p": [
+0.971,
+0.975
+],
+"left": [
+10,
+6
+],
+"show": "lead",
+"text": "Hayden takes the lead over Will, 33.00 to 32.00. Hayden is 98% to win."
+},
+{
+"time": "2026-11-22 12:37",
+"i": 3,
+"played": 0.263,
+"live": 9,
+"live_rem": 0.769,
+"kind": "flip",
+"who": "Will",
+"vs": "Hayden",
+"pts": [
+34.7,
+33.0
+],
+"p": [
+0.025,
+0.03
+],
+"left": [
+6,
+10
+],
+"show": "lead",
+"text": "Will takes the lead over Hayden, 34.70 to 33.00. Will is 3% to win."
+},
+{
+"time": "2026-11-22 12:39",
+"i": 4,
+"played": 0.112,
+"live": 10,
+"live_rem": 0.769,
+"kind": "flip",
+"who": "Craig",
+"vs": "Ty",
+"pts": [
+25.9,
+19.6
+],
+"p": [
+0.366,
+0.506
+],
+"left": [
+10,
+10
+],
+"show": "lead",
+"text": "Craig takes the lead over Ty, 25.90 to 19.60. Craig is 51% to win."
+},
+{
+"time": "2026-11-22 12:45",
+"i": 1,
+"played": 0.267,
+"live": 10,
+"live_rem": 0.715,
+"kind": "flip",
+"who": "Pelan",
+"vs": "Tanner",
+"pts": [
+29.38,
+28.76
+],
+"p": [
+0.259,
+0.287
+],
+"left": [
+8,
+8
+],
+"show": "lead",
+"text": "Pelan takes the lead over Tanner, 29.38 to 28.76. Pelan is 29% to win."
+},
+{
+"time": "2026-11-22 12:52",
+"i": 1,
+"played": 0.289,
+"live": 10,
+"live_rem": 0.677,
+"kind": "flip",
+"who": "Tanner",
+"vs": "Pelan",
+"pts": [
+39.96,
+34.96
+],
+"p": [
+0.71,
+0.765
+],
+"left": [
+8,
+8
+],
+"show": "lead",
+"text": "Tanner takes the lead over Pelan, 39.96 to 34.96. Tanner is 76% to win."
+},
+{
+"time": "2026-11-22 12:52",
+"i": 2,
+"played": 0.306,
+"live": 12,
+"live_rem": 0.691,
+"kind": "swing",
+"who": "Brad",
+"vs": "Sko",
+"pts": [
+54.12,
+28.74
+],
+"p": [
+0.588,
+0.628
+],
+"left": [
+8,
+10
+],
+"show": "swing",
+"text": "Brad is now 63% to beat Sko, up from 59%."
+},
+{
+"time": "2026-11-22 12:54",
+"i": 3,
+"played": 0.315,
+"live": 9,
+"live_rem": 0.648,
+"kind": "flip",
+"who": "Hayden",
+"vs": "Will",
+"pts": [
+36.7,
+36.66
+],
+"p": [
+0.964,
+0.969
+],
+"left": [
+10,
+6
+],
+"show": "lead",
+"text": "Hayden takes the lead over Will, 36.70 to 36.66. Hayden is 97% to win."
+},
+{
+"time": "2026-11-22 13:07",
+"i": 4,
+"played": 0.191,
+"live": 10,
+"live_rem": 0.606,
+"kind": "flip",
+"who": "Ty",
+"vs": "Craig",
+"pts": [
+28.7,
+26.6
+],
+"p": [
+0.58,
+0.603
+],
+"left": [
+10,
+10
+],
+"show": "lead",
+"text": "Ty takes the lead over Craig, 28.70 to 26.60. Ty is 60% to win."
+},
+{
+"time": "2026-11-22 13:16",
+"i": 3,
+"played": 0.36,
+"live": 9,
+"live_rem": 0.543,
+"kind": "flip",
+"who": "Will",
+"vs": "Hayden",
+"pts": [
+44.36,
+41.1
+],
+"p": [
+0.026,
+0.037
+],
+"left": [
+6,
+10
+],
+"show": "lead",
+"text": "Will takes the lead over Hayden, 44.36 to 41.10. Will is 4% to win."
+},
+{
+"time": "2026-11-22 13:53",
+"i": 1,
+"played": 0.423,
+"live": 10,
+"live_rem": 0.418,
+"kind": "flip",
+"who": "Pelan",
+"vs": "Tanner",
+"pts": [
+61.9,
+60.22
+],
+"p": [
+0.431,
+0.444
+],
+"left": [
+9,
+8
+],
+"show": "lead",
+"text": "Pelan takes the lead over Tanner, 61.90 to 60.22. Pelan is 44% to win."
+},
+{
+"time": "2026-11-22 14:49",
+"i": 1,
+"played": 0.66,
+"live": 8,
+"live_rem": 0.089,
+"kind": "swing",
+"who": "Pelan",
+"vs": "Tanner",
+"pts": [
+90.1,
+68.26
+],
+"p": [
+0.551,
+0.615
+],
+"left": [
+8,
+6
+],
+"show": "swing",
+"text": "Pelan is now 61% to beat Tanner, up from 55%."
+},
+{
+"time": "2026-11-22 17:24",
+"i": 2,
+"played": 0.817,
+"live": 3,
+"live_rem": 0.418,
+"kind": "flip",
+"who": "Sko",
+"vs": "Brad",
+"pts": [
+109.28,
+109.14
+],
+"p": [
+0.129,
+0.141
+],
+"left": [
+2,
+4
+],
+"show": "lead",
+"text": "Sko takes the lead over Brad, 109.28 to 109.14. Sko is 14% to win."
+},
+{
+"time": "2026-11-22 17:39",
+"i": 2,
+"played": 0.836,
+"live": 3,
+"live_rem": 0.308,
+"kind": "flip",
+"who": "Brad",
+"vs": "Sko",
+"pts": [
+109.14,
+107.48
+],
+"p": [
+0.9,
+0.928
+],
+"left": [
+4,
+2
+],
+"show": "lead",
+"text": "Brad takes the lead over Sko, 109.14 to 107.48. Brad is 93% to win."
+},
+{
+"time": "2026-11-22 18:36",
+"i": 2,
+"played": 0.873,
+"live": 3,
+"live_rem": 0.083,
+"kind": "flip",
+"who": "Sko",
+"vs": "Brad",
+"pts": [
+109.48,
+109.14
+],
+"p": [
+0.028,
+0.034
+],
+"left": [
+2,
+4
+],
+"show": "lead",
+"text": "Sko takes the lead over Brad, 109.48 to 109.14. Sko is 3% to win."
+},
+{
+"time": "2026-11-22 19:26",
+"i": 2,
+"played": 0.888,
+"live": 3,
+"live_rem": 0.996,
+"kind": "flip",
+"who": "Brad",
+"vs": "Sko",
+"pts": [
+119.14,
+110.78
+],
+"p": [
+0.98,
+0.998
+],
+"left": [
+3,
+0
+],
+"show": "ender",
+"text": "Brad passes Sko, 119.14 to 110.78. Sko is out of players."
+},
+{
+"time": "2026-11-22 20:31",
+"i": 3,
+"played": 0.827,
+"live": 2,
+"live_rem": 0.546,
+"kind": "flip",
+"who": "Hayden",
+"vs": "Will",
+"pts": [
+112.2,
+112.12
+],
+"p": [
+0.994,
+0.997
+],
+"left": [
+3,
+0
+],
+"show": "ender",
+"text": "Hayden passes Will, 112.20 to 112.12. Will is out of players."
+},
+{
+"time": "2026-11-23 19:54",
+"i": 5,
+"played": 0.939,
+"live": 1,
+"live_rem": 0.737,
+"kind": "swing",
+"who": "John T",
+"vs": "Ethan",
+"pts": [
+119.46,
+101.1
+],
+"p": [
+0.596,
+0.608
+],
+"left": [
+0,
+1
+],
+"show": "swing",
+"text": "John T is now 61% to beat Ethan, up from 60%."
+}
+]

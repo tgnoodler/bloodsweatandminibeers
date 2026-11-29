@@ -81,6 +81,23 @@ def publish_scripts(e):
             os.remove(link)
 
 
+def inputs():
+    """The end-of-week step's bulky inputs (three seasons of history, the issue sources, the copy) live on the
+    home-build branch, not on main, where they would be published with the site. Lay them into home/ without
+    touching anything main already has there."""
+    if os.path.isdir(os.path.join(HOME, 'data/raw/history')):
+        return True
+    f = subprocess.run(['git', 'fetch', '-q', '--depth', '1', 'origin', 'home-build'], capture_output=True, text=True, timeout=600)
+    if f.returncode:
+        print('weekend: could not fetch the home build files:', f.stderr.strip()[-200:]); return False
+    a = subprocess.Popen(['git', 'archive', 'FETCH_HEAD', 'data', 'issues', 'build/icons'], stdout=subprocess.PIPE)
+    t = subprocess.run(['tar', '-x', '--skip-old-files', '-C', HOME], stdin=a.stdout, capture_output=True, text=True, timeout=600)
+    a.wait()
+    if a.returncode or t.returncode:
+        print('weekend: could not unpack the home build files:', t.stderr.strip()[-200:]); return False
+    return os.path.isdir(os.path.join(HOME, 'data/raw/history'))
+
+
 def weekend():
     """When the week's last game is final: the home build's own end-of-week step (home/build/weekend.py), which pulls
     the week, rolls the season data, and rebuilds the Record Book, the home page and the Front Office. It decides for
@@ -96,6 +113,8 @@ def weekend():
     if not st.get('over') or int(st.get('week') or 0) <= done:
         return False
     setup()
+    if not inputs():
+        return False
     e = env()
     link = os.path.join(HOME, 'site')
     try:

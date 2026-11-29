@@ -5,3 +5,16 @@ home/issues/
 home/data/raw/players.json
 *.dl
 home/data/radar_status.json
+# the home build's bulky inputs: fetched from the home-build branch when the end-of-week step runs, never committed here
+home/data/raw/
+home/data/editorial/
+home/data/odds/
+home/data/season_weekend.json
+home/data/records_src.html
+home/data/endzone_*.json
+home/data/radar2_status.json
+home/data/draft_status.json
+home/data/league.json
+home/data/hub_state.json
+home/build/icons/
+home/build/preview/
