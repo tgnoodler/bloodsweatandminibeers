@@ -1,0 +1,179 @@
+{
+ "note": "Ices owed and when proof is due. One week from the player's kickoff; Ian's Week 6 empty slot is due at Thursday kickoff by league decision. Set done to true when proof is posted.",
+ "due": [
+  {
+   "owner": "Ian",
+   "week": 6,
+   "player": "Empty slot",
+   "due_ms": 1792714500000,
+   "due": "Thu Oct 22, 7:15 PM",
+   "done": true,
+   "paid": "Thu Oct 22, before kickoff",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Brad",
+   "week": 6,
+   "player": "Juwan Johnson",
+   "due_ms": 1792947600000,
+   "due": "Sun Oct 25, 12:00 PM",
+   "done": true,
+   "paid": "Sun Oct 25, before the noon games",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Sko",
+   "week": 6,
+   "player": "Cam Skattebo",
+   "due_ms": 1792947600000,
+   "due": "Sun Oct 25, 12:00 PM",
+   "done": true,
+   "paid": "Sun Oct 25, before the noon games",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Pelan",
+   "week": 6,
+   "player": "DJ Moore",
+   "due_ms": 1792959900000,
+   "due": "Sun Oct 25, 3:25 PM",
+   "done": true,
+   "paid": "Sun Oct 25, just under the wire",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Ian",
+   "week": 7,
+   "player": "CAR DEF",
+   "due_ms": 1793556000000,
+   "due": "Sun Nov 1, 12:00 PM",
+   "done": true,
+   "paid": "Sat Oct 31",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Pelan",
+   "week": 7,
+   "player": "SF DEF",
+   "due_ms": 1793556000000,
+   "due": "Sun Nov 1, 12:00 PM",
+   "done": true,
+   "paid": "Sat Oct 31",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Sko",
+   "week": 7,
+   "player": "PHI DEF",
+   "due_ms": 1793668500000,
+   "due": "Mon Nov 2, 7:15 PM",
+   "done": true,
+   "paid": "Sat Oct 31",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "John T",
+   "week": 8,
+   "player": "Breece Hall",
+   "due_ms": 1794160800000,
+   "due": "Sun Nov 8, 12:00 PM",
+   "done": true,
+   "paid": "Sun Nov 8, 11:51 AM"
+  },
+  {
+   "owner": "Sko",
+   "week": 8,
+   "player": "Lamar Jackson",
+   "due_ms": 1794160800000,
+   "due": "Sun Nov 8, 12:00 PM",
+   "done": true,
+   "paid": "Sun Nov 1, 12:57 PM, during the game",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Ian",
+   "week": 8,
+   "player": "Nick Folk",
+   "due_ms": 1794160800000,
+   "due": "Sun Nov 8, 12:00 PM",
+   "done": true,
+   "paid": "Sat Nov 7, 6:45 PM",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Craig",
+   "week": 8,
+   "player": "Chris Godwin Jr.",
+   "due_ms": 1794160800000,
+   "due": "Sun Nov 8, 12:00 PM",
+   "done": true,
+   "paid": "Fri Nov 6, 8:37 PM",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Will",
+   "week": 8,
+   "player": "Tre Tucker",
+   "due_ms": 1794160800000,
+   "due": "Sun Nov 8, 12:00 PM",
+   "done": true,
+   "paid": "Sat Nov 7, 5:53 PM",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "Sko",
+   "week": 8,
+   "player": "Omar Cooper Jr.",
+   "due_ms": 1794160800000,
+   "due": "Sun Nov 8, 12:00 PM",
+   "done": true,
+   "paid": "Sun Nov 1, 3:48 PM",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "PJ",
+   "week": 8,
+   "player": "Will Reichard",
+   "due_ms": 1794160800000,
+   "due": "Sun Nov 8, 12:00 PM",
+   "done": true,
+   "paid": "Sat Nov 7, 8:08 PM",
+   "stage": 0,
+   "owed": 1,
+   "misses": []
+  },
+  {
+   "owner": "John T",
+   "week": 8,
+   "player": "Zay Flowers",
+   "due_ms": 1794160800000,
+   "due": "Sun Nov 8, 12:00 PM",
+   "done": true,
+   "paid": "Sun Nov 8, 11:50 AM"
+  }
+ ]
+}

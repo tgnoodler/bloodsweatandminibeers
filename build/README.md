@@ -120,3 +120,29 @@ The run differs from Monday's in one way: Monday's run will first refresh `data/
 `MBM_SITE` keeps `hub.py` read-only, and `site.py` skips `office.py` and the Rule Book. No file the two-minute job uses was changed.
 
 Every image the page references is already in `img/` on `main`.
+
+## For the cloud radar (added 2026-11-29)
+
+This branch now also carries what `iceradar.py` reads.
+
+**Photos**, all already on the public site or Sleeper's CDN:
+
+- `build/photos/owner-*.jpg`, `smirnoff-ice.png` and `scott-hanson.jpg`
+- the `players/` and `teams/` headshot caches
+
+**Data** (`data/`):
+
+- `radar_state.json`, `radar_hurt.json` and `ice_due.json`
+- `logs/radar_log_wk3.json` through `wk12`. The season totals read every week's log, so all of them are needed.
+- `raw/league.json`, with Sleeper's league chat fields (`last_message_*`, `last_author_*` and the like) removed. The radar reads only `roster_positions` from it.
+- A cut-down `season.json` with `ice_tally` and `alltime.ices`. Those are the only `season.json` keys `iceradar.py` reads. `radarlook.py` reads no data files, and `icedue.py` reads only `ice_due.json`.
+
+**Besides the list the cloud session already has:**
+
+- **The noindex tag:** `iceradar.py` doesn't add it. `publish.sh --radar` puts `<meta name="robots" content="noindex">` into `radar.html` as it copies the page in.
+- **The status file:** `radar_status.json` is also copied in by `publish.sh` (`data/radar_status.json` to `site/`). `iceradar.py` writes only into `data/` and `issues/`.
+- **`--check`:** it prints `CHANGED` by comparing the new page with the existing `issues/iceradar-week{W}.html`, so the first run on a fresh machine always says `CHANGED`.
+- **`MBM_RADAR_OLD=1`** skips `radarlook.py` and gives the pre-2026-11-16 look.
+- **`radar2_status.json`:** no page on the site reads it. It can just stop being published.
+- **Network:** Sleeper is called with a plain `User-Agent: Mozilla/5.0` header. The `scores/nfl/regular` endpoint is Sleeper's unofficial one.
+- **Clock:** `datetime.now()` and `strftime` are used for the page's times, so the Central time zone matters, as you said.

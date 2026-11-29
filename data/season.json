@@ -1,0 +1,77 @@
+{
+ "_note": "Cut down for the cloud radar: only what build/iceradar.py reads.",
+ "ice_tally": {
+  "Will": {
+   "DEF": 1,
+   "total": 2,
+   "WR": 1
+  },
+  "Ethan": {
+   "TE": 2,
+   "total": 4,
+   "WR": 2
+  },
+  "Sko": {
+   "TE": 1,
+   "total": 7,
+   "WR": 3,
+   "RB": 1,
+   "DEF": 1,
+   "QB": 1
+  },
+  "Ian": {
+   "DEF": 3,
+   "total": 4,
+   "K": 1
+  },
+  "Pelan": {
+   "WR": 3,
+   "total": 5,
+   "DEF": 1,
+   "K": 1
+  },
+  "PJ": {
+   "DEF": 1,
+   "total": 3,
+   "K": 1,
+   "RB": 1
+  },
+  "Hayden": {
+   "WR": 3,
+   "total": 3
+  },
+  "Brad": {
+   "TE": 1,
+   "total": 1
+  },
+  "Craig": {
+   "WR": 1,
+   "total": 1
+  },
+  "John T": {
+   "WR": 1,
+   "total": 2,
+   "RB": 1
+  },
+  "Ty": {
+   "DEF": 1,
+   "total": 1
+  }
+ },
+ "alltime": {
+  "ices": {
+   "Ian": 15,
+   "Tanner": 12,
+   "Brad": 8,
+   "Will": 9,
+   "Craig": 9,
+   "Ty": 7,
+   "Hayden": 15,
+   "PJ": 7,
+   "Ethan": 12,
+   "Sko": 17,
+   "John T": 12,
+   "Pelan": 17
+  }
+ }
+}
