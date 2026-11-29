@@ -6,7 +6,8 @@ computer pushes a build. GitHub starts scheduled runs hours late, so a run that 
 stays up and carries the watch itself: it naps until game time, then every 20 seconds reads the NFL scores, the
 league's lineups and Sleeper's player stats, hands them to the engine, and commits the Rundown
 (scoreboard/wire.json), the Ice status (scoreboard/status.json) and its own memory (scoreboard/state.json) whenever
-they change. Near GitHub's six-hour limit it starts its own replacement, checks that it came up, and steps aside.
+they change. Near GitHub's six-hour limit it starts its own replacement, checks that it came up, and steps aside;
+if the replacement does not come up it keeps the watch and keeps trying.
 Only the oldest run keeps the watch; any other steps aside. With nothing within 16 hours it makes one pass and stops.
 
 Run from the repo root:  python3 scoreboard/live.py [--once] [--no-push]
@@ -28,6 +29,8 @@ COOL_MS = 12 * 60 * 1000        # and this long after the last one ends, for the
 SETTLE = 40                     # seconds a push is given to finish building on the site before the next one
 PUSH_EVERY_MS = 60 * 1000       # and the least time between our own pushes
 BEAT_MS = 10 * 60 * 1000        # with nothing to report, still refresh the status this often while games are on
+HARD_RUN = MAX_RUN + 29 * 60    # GitHub ends the job at 5 hours 50 minutes whatever it is doing
+RETRY_S = 120                   # after a handover that did not take, keep the watch and try again this much later
 STATS = '/stats/nfl/%s/%d?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K&position[]=DEF'
 REPO, TOKEN = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_TOKEN')
 WORKFLOW = 'scoreboard-live.yml'
@@ -71,21 +74,22 @@ def older_copy_running():
 
 
 def hand_over():
-    """Start the next copy and make sure it really started. GitHub's own schedule cannot be trusted to do it in time."""
+    """Start the next copy and make sure it really started. True once a newer copy is up. GitHub's own schedule
+    cannot be trusted to start one in time, so on False the caller keeps the watch and tries again. Asking twice
+    is harmless: of two copies started this way, the younger steps aside."""
     if not (REPO and TOKEN):
-        return
+        return True                                 # run by hand: there is nothing to hand over to
     me = int(os.environ.get('GITHUB_RUN_ID') or 0)
-    for attempt in range(4):
-        try:
-            api('POST', '/repos/%s/actions/workflows/%s/dispatches' % (REPO, WORKFLOW), {'ref': 'main', 'inputs': {'takeover': '1'}})
-            for _ in range(8):
-                time.sleep(6)
-                if any(int(r.get('id') or 0) > me for r in active_runs()):
-                    print('handed over to a new run'); return
-        except Exception as e:
-            print('handover attempt', attempt + 1, 'failed:', repr(e))
-        time.sleep(5)
-    print('could not hand over; the next scheduled or push-triggered run will pick the watch up')
+    newer = lambda: any(int(r.get('id') or 0) > me and r.get('event') == 'workflow_dispatch' for r in active_runs())
+    try:
+        api('POST', '/repos/%s/actions/workflows/%s/dispatches' % (REPO, WORKFLOW), {'ref': 'main', 'inputs': {'takeover': '1'}})
+        for _ in range(8):
+            time.sleep(6)
+            if newer():
+                print('handed over to a new run'); return True
+    except Exception as e:
+        print('handover failed:', repr(e))
+    return False
 
 
 def plan(now, games, ahead, last_live):
@@ -163,7 +167,7 @@ def main():
     injury = lambda pid: get('/v1/players/nfl/' + pid, tries=1)
     E, W, season, ahead = None, {}, None, []
     last_live = last_build = last_guard = last_push = 0     # so whatever the first pass finds is published straight away
-    passes, relay, why = 0, False, 'starting'
+    passes, handover_at, why = 0, MAX_RUN, 'starting'
     while True:
         now = now_ms()
         stay, nap = True, 60
@@ -229,9 +233,18 @@ def main():
             print('pass skipped:', repr(e))
         if once or not stay:
             break
-        if time.time() - started > MAX_RUN:
-            relay = True
-            break
+        ran = time.time() - started
+        if ran > handover_at:
+            if E is not None:                       # everything saved first, so the next copy starts from it
+                write_json(HERE + 'state.json', E.s)
+                publish(['.'], 'Rundown', push)
+            if hand_over():
+                break
+            if ran > HARD_RUN:
+                print('could not hand over before the time limit; the next scheduled or push-triggered run will pick the watch up')
+                break
+            print(time.strftime('%H:%M:%S'), 'could not hand over; keeping the watch and trying again shortly')
+            handover_at = ran + RETRY_S
         if now - last_guard >= 5 * 60 * 1000 and (not takeover or time.time() - started > 180):
             last_guard = now
             if older_copy_running():
@@ -240,8 +253,6 @@ def main():
     if E is not None:
         write_json(HERE + 'state.json', E.s)        # leave the clock where the next copy can pick it up
         publish(['.'], 'Rundown', push)
-    if relay:                                       # only once everything is saved, so the next copy starts from it
-        hand_over()
     print('done after', passes, 'passes:', why)
 
 
