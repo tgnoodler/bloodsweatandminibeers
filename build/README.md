@@ -102,3 +102,19 @@ Redacted in the included code:
 - the fallback passphrases in `peanut.py` and `ghost.py`, which are used only when the config file is missing
 - the Mac's home path, in `launchd/com.bloodsweatandminibeers.radar.plist`
 - a scratch path, in a `valuemodel.py` docstring
+
+## `preview/index.html`
+
+This is a dry run of the home page the weekend step will write after Monday's game. It ran on 2026-11-29 at 7:57 AM with:
+
+```
+MBM_SITE=<scratch> MBM_SEASON=data/season_weekend.json MBM_RB_SRC=data/records_src.html python3 build/site.py
+```
+
+A copy of `imgout.py`, pointed at the same scratch folder, then swapped the embedded images for `img/` files, as a publish would.
+
+The run differs from Monday's in one way: Monday's run will first refresh `data/season_weekend.json` through Week 12, so the standings and numbers will move. The page will have the same structure.
+
+`MBM_SITE` keeps `hub.py` read-only, and `site.py` skips `office.py` and the Rule Book. No file the two-minute job uses was changed.
+
+Every image the page references is already in `img/` on `main`.
