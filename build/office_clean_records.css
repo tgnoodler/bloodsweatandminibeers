@@ -1,0 +1,56 @@
+/* the Record Book inside the Front Office, fitted to the Clean look (2026-11-16) */
+.fbody *{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;letter-spacing:-.005em!important}
+.fbody{background:#f4f4f6!important;color:#111!important}.pg{background:none!important;padding-left:0!important;padding-right:0!important}
+.tabs{gap:6px!important;border:0!important;background:none!important}
+.tabs a{border-radius:99px!important;border:1px solid #e2e2e7!important;background:#f4f4f6!important;color:#111!important;text-transform:none!important;font-weight:600!important;font-size:12px!important}
+.tabs a.on{background:#111!important;color:#fff!important;border-color:#111!important}
+h2.bar{background:none!important;border:0!important;height:auto!important;align-items:baseline!important;margin-top:26px!important}
+h2.bar b{background:none!important;clip-path:none!important;padding:0!important;color:#111!important;font-weight:800!important;font-size:22px!important;text-transform:none!important}
+h2.bar span{color:#8a8a93!important;text-transform:none!important;font-weight:500!important;font-size:12.5px!important;white-space:normal!important}
+.sub{color:#111!important;text-transform:none!important;font-weight:700!important;font-size:15px!important}
+.rec{border:0!important;border-radius:16px!important;box-shadow:0 1px 2px #0000000d!important;overflow:hidden!important;background:#fff!important}.rec .ph{border:0!important}.rec .bd{background:#fff!important}
+.rl{background:#fff!important;border:0!important;color:#8a8a93!important;text-transform:none!important;font-weight:600!important;font-size:13px!important;padding-top:10px!important}
+.rl:after{border-radius:99px!important;transform:none!important;text-transform:none!important}
+.plate{transform:none!important;border-radius:99px!important;border:0!important;text-transform:none!important}.plate i{transform:none!important}
+.rec .plate{background:#111!important;color:#fff!important;font-weight:700!important;font-size:14px!important;padding:4px 11px!important}.rec.fresh .ln.fresh .plate,.rec.fresh .ln:only-child .plate{background:#b3261e!important}
+.rh .ln>i{color:#8a8a93!important;text-transform:none!important;font-weight:500!important;font-size:12.5px!important}
+.rm b{color:#111!important;text-shadow:none!important;font-weight:800!important;letter-spacing:-.03em!important}.rec.fresh .rm b{color:#b3261e!important}.rm i{color:#8a8a93!important;text-transform:none!important}
+.rn{color:#55555e!important}.rd{background:#f4f4f6!important;color:#111!important;border-color:#e2e2e7!important}.rd .dh{color:#8a8a93!important;text-transform:none!important;font-weight:600!important}.rd .bx span,.ld .lr i{color:#55555e!important}
+.feeds,.wall{background:none!important;box-shadow:none!important;gap:6px!important}.feed,.stk{border-radius:14px!important;overflow:hidden!important}.feed .tag{transform:none!important;border-radius:99px!important;text-transform:none!important}
+.lg3{background:#fff!important;border-radius:12px!important;margin-bottom:4px!important;color:#111!important}.lg3 em,.lg3.tot em{color:#111!important}
+
+/* signage polish: black plates for the section heads */
+h2.bar{background:#111!important;border-radius:10px!important;padding:9px 13px!important;align-items:center!important}h2.bar b{color:#fff!important;font-size:16.5px!important;font-weight:700!important}h2.bar span{color:#b5b5bd!important}
+
+/* polish, second pass: the number strip, the all-time table, who owns whom, the wall */
+.strip{gap:6px!important;margin:4px 0 12px!important}.strip span{background:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 1px 2px #0000000d!important;color:#8a8a93!important;text-transform:none!important;font-weight:600!important;font-size:12px!important;flex-direction:column!important;align-items:center!important;gap:0!important;padding:9px 4px 8px!important}.strip span b{color:#111!important;font-weight:800!important;font-size:21px!important}
+.st{background:#fff!important;border:0!important;border-radius:12px!important;margin-bottom:4px!important;color:#111!important;text-transform:none!important;font-weight:700!important;font-size:16px!important;font-variant-numeric:tabular-nums}
+.st.hd{background:none!important;color:#8a8a93!important;font-weight:600!important;font-size:12px!important;height:24px!important}
+.st:not(.hd) .n{width:26px!important;height:26px!important;border-radius:50%!important;background:#111!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:12px!important;font-weight:800!important}
+.st .dimd{color:#8a8a93!important;font-weight:600!important}
+.pan{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 1px 2px #0000000d!important;color:#111!important}
+.h2p button{box-shadow:0 0 0 2px #e2e2e7!important}.h2p button.on{box-shadow:0 0 0 3px #111!important}.h2p .who{text-transform:none!important;font-weight:800!important;font-size:15px!important;color:#111!important}
+.h2r{text-transform:none!important;font-size:15px!important;border-top:1px solid #ececf0!important;color:#111!important}.h2r .bar{background:#e2e2e7!important;border-radius:99px!important;overflow:hidden!important;height:10px!important}.h2r .bar i{background:#111!important;border-radius:99px!important}
+.h2r em{font-variant-numeric:tabular-nums}.h2r.dn em{color:#d2342a!important}.h2r.ev em{color:#8a8a93!important}
+.h2g td{background:#f4f4f6!important;color:#8a8a93!important;border-radius:6px}.h2g td.up,.h2g td.up.s{background:#111!important;color:#fff!important}.h2g td.dn,.h2g td.dn.s{background:#f6d9d6!important;color:#b3261e!important}.h2g th.r{text-transform:none!important}
+.wall{gap:8px!important}.stk{background:#fff!important;border-radius:14px!important;box-shadow:0 1px 2px #0000000d!important;transform:none!important;padding:0 0 8px!important;overflow:hidden!important}.stk .pp{border-radius:0!important}
+.stk .no{background:#111!important;color:#fff!important;border-radius:99px!important;transform:none!important;font-weight:700!important}.stk b{text-transform:none!important;font-weight:700!important;padding:0 8px!important;display:block}.stk span{text-transform:none!important;color:#55555e!important;padding:0 8px!important;display:block}
+.rl:after{background:#b3261e!important;color:#fff!important;border:0!important}
+details.owed summary{text-transform:none!important;color:#111!important;font-weight:700!important}
+.fbody .pan .h2p .h2r span.bar{height:10px!important;min-height:0!important;align-self:center!important}.fbody .pan .h2p .h2r span.bar i{height:10px!important}
+.pan .key{color:#8a8a93!important}.pan .key i:first-of-type{background:#111!important}.pan .key i:last-of-type{background:#e2e2e7!important}
+/* clean pass 3: the Jacket and Jumpsuit strips, photo overlays, last bits of the broadcast look */
+.feeds{gap:8px!important}.feed{border-radius:16px!important;aspect-ratio:1/1.1!important}.feed img,.feed .bp{filter:none!important}
+.feed:after,.rec .ph:after,.stk .pp:after{display:none!important}
+.feed .fb{padding:0 10px 10px!important;gap:4px!important}
+.feed .sc{font-weight:800!important;font-size:27px!important;letter-spacing:-.03em!important;line-height:1!important;text-shadow:0 1px 10px #000c!important;color:#fff!important}
+.feed .plate{background:#fff!important;color:#111!important;font-size:12.5px!important;font-weight:700!important;padding:3px 9px!important}
+.feed .tag{background:#fff!important;color:#111!important;font-weight:700!important;font-size:10.5px!important;padding:3px 8px!important;top:8px!important;left:8px!important}
+.feeds.lost .feed img,.feeds.lost .feed .bp{filter:grayscale(1) brightness(.75)!important}.feeds.lost .tag{background:#111!important;color:#fff!important}.feeds.lost .sc{color:#fff!important}
+.rec .ph img{filter:none!important}.rec .ph{background:#f4f4f6!important}
+.sub{margin:18px 0 8px!important}.recs{gap:8px!important}
+.h2p button{opacity:.45}.h2p button.on{opacity:1}
+.feeds{border:0!important;outline:0!important;padding:0!important;background:none!important}.feed{box-shadow:none!important;border:0!important;outline:0!important}
+/* no sideways scroll: the chapter tabs used to reach past the edges of the page */
+.tabs{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;max-width:100%!important}
+.fbody,.pg{max-width:100%!important;overflow-x:clip!important}
