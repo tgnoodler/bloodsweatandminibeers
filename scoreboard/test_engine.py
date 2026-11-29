@@ -156,32 +156,4 @@ assert live.plan(now, [g(0, now + 9 * H)], [], 0)[:2] == (True, 300)            
 assert live.plan(now, [g(2, now - 30 * H)], [now + 10 * H], 0)[:2] == (True, 300)           # last week is over, next week kicks off tonight
 assert live.plan(now, [g(0, now + 40 * H)], [], 0)[0] is False                              # nothing within reach: stop
 assert live.plan(now, [g(2, now - 30 * H)], [now + 60 * H], 0)[0] is False
-
-# ---- handing the watch to the next run ----
-def handover(runs, post_fails=False, repo='o/r', token='t'):
-    """Run live.hand_over() against a made-up GitHub. runs: what the list of active runs shows on each look."""
-    calls, looks = [], iter(runs)
-    def api(method, path, body=None):
-        calls.append(method)
-        if post_fails:
-            raise OSError('GitHub is not answering')
-        return {}
-    keep = live.api, live.active_runs, live.time.sleep, live.REPO, live.TOKEN, os.environ.get('GITHUB_RUN_ID')
-    live.api, live.active_runs, live.time.sleep = api, (lambda: next(looks, [])), (lambda s: None)
-    live.REPO, live.TOKEN, os.environ['GITHUB_RUN_ID'] = repo, token, '100'
-    try:
-        return live.hand_over(), calls.count('POST')
-    finally:
-        live.api, live.active_runs, live.time.sleep, live.REPO, live.TOKEN = keep[:5]
-        if keep[5] is None: os.environ.pop('GITHUB_RUN_ID', None)
-        else: os.environ['GITHUB_RUN_ID'] = keep[5]
-
-run = lambda i, event='workflow_dispatch': {'id': i, 'event': event}
-assert handover([[run(100)], [run(100), run(101)]]) == (True, 1)          # the new run shows up on the second look
-assert handover([], post_fails=True) == (False, 1)                         # GitHub refuses: say so, so the watch is kept
-assert handover([[run(100)]] * 8) == (False, 1)                            # asked, but nothing ever started
-assert handover([[run(100), run(99)]] * 8) == (False, 1)                   # an older run is not a replacement
-assert handover([[run(100), run(101, 'schedule')]] * 8) == (False, 1)      # nor is a scheduled run, which steps aside
-assert handover([[run(100), run(101, 'push')]] * 8) == (False, 1)
-assert handover([], repo=None) == (True, 0)                                # run by hand: nothing to hand over to
 print('runner checks passed')

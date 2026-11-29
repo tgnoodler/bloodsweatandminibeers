@@ -28,8 +28,7 @@ those two files on every run, so they cannot be fixed in place from here.
   late (in this repo, about one run every six to ten hours whatever the schedule says), so the live watch does not
   depend on the schedule. A run that finds a kickoff within 16 hours stays up: it naps until game time, reads Sleeper
   every 20 seconds while games are on, commits the Rundown as things happen, and before GitHub's six-hour limit
-  starts its own replacement and checks that it came up; if it did not, it keeps the watch and tries again every
-  two minutes. It is started three ways: the schedule, the Scoreboard
+  starts its own replacement and checks that it came up. It is started three ways: the schedule, the Scoreboard
   week job, and every push of a build from the home computer. Only the oldest run keeps the watch.
 
 `report.py` is called by `build.py`; it needs Chrome, which GitHub's runners have, to take the card's picture.
