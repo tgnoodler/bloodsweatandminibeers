@@ -53,10 +53,10 @@ def run():
         print('radar failed:', (r.stderr or r.stdout).strip()[-400:]); return False
     pages = sorted(glob.glob(os.path.join(HOME, 'issues/iceradar-week*.html')), key=lambda f: int(re.findall(r'week(\d+)', f)[0]))
     status = os.path.join(HOME, 'data/radar_status.json')
-    if os.path.exists(status) and (not os.path.exists('radar_status.json') or open(status).read() != open('radar_status.json').read()):
-        shutil.copy(status, 'radar_status.json')
     if not pages or (last == 'UNCHANGED' and os.path.exists('radar.html')):
-        return False
+        return False                                             # only the clock moved: nothing to publish
+    if os.path.exists(status):
+        shutil.copy(status, 'radar_status.json')
     h = open(pages[-1]).read()
     if '<head>' in h and TAG not in h:
         h = h.replace('<head>', '<head>' + TAG, 1)

@@ -100,10 +100,10 @@ def week_data(H, week, ms, sc, sc_next, players_db, proj):
         for tm in (m.get('home_team'), m.get('away_team')):
             if tm:
                 kick[tm] = g['start_time']
-    old = dict(H.get('hsl') or {}); old.update(H.get('heads') or {})
+    old = {k: v for k, v in list((H.get('hsl') or {}).items()) + list((H.get('heads') or {}).items()) if v and (v.startswith('http') or os.path.exists(v))}
     heads = {}
     for pid in players:
-        if (H.get('heads') or {}).get(pid):
+        if (H.get('heads') or {}).get(pid) and (H['heads'][pid].startswith('http') or os.path.exists(H['heads'][pid])):   # a picture pruned from img/ is no use
             heads[pid] = H['heads'][pid]
         elif pos[pid] == 'DEF':
             heads[pid] = old.get(pid) or 'https://sleepercdn.com/images/team_logos/nfl/%s.png' % pid.lower()
@@ -111,7 +111,7 @@ def week_data(H, week, ms, sc, sc_next, players_db, proj):
             heads[pid] = 'https://sleepercdn.com/content/nfl/players/thumb/%s.jpg' % pid
     H2 = dict(H)
     H2.update(week=week, games=games, players=players, pos=pos, kick=kick, heads=heads,
-              hsl={k: v for k, v in (H.get('hsl') or {}).items() if k in players and v},
+              hsl={k: v for k, v in (H.get('hsl') or {}).items() if k in players and v and (v.startswith('http') or os.path.exists(v))},
               wire=[], tds=0, iced=[], built=now_ms(), cloud=True, cloudv=BUILD)
     starts = [g['start_time'] for g in sc_next if g.get('start_time')]
     if starts:

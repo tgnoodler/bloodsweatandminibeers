@@ -1,6 +1,6 @@
 """The bar across the top of every public page: one charcoal line, "BS&MB | Bad moves get iced.", then Scoreboard, Ice Radar, The Minute,
 Front Office (behind a menu button on a phone). Changed 2026-11-16.
-Scoreboard is the live hub (still served at sunday.html). The Front Office (office.html, build/office.py) holds the owners, the Record Book
+Scoreboard is the cloud build's scoreboard.html since 2026-11-29 (sunday.html is a redirect to it). The Front Office (office.html, build/office.py) holds the owners, the Record Book
 and the Rule Book; the old pages for those still exist and sit under it. Safe to run repeatedly."""
 import glob, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -63,7 +63,7 @@ def run():
             if MARK in h: continue         # not a shape this script wrote; leave the page alone
         sub = (os.sep + 'issues' + os.sep in f) or (os.sep + 'owners' + os.sep in f)
         prefix = '../' if sub else ''
-        here = ('home' if base == 'index.html' and not sub else 'n-live' if base in ('scoreboard.html', 'sunday.html') else 'n-rdr' if base in ('radar.html', 'radar2.html') else 'n-min' if os.sep + 'issues' + os.sep in f
+        here = ('home' if base == 'index.html' and not sub else 'n-live' if base in ('sunday.html', 'scoreboard.html') else 'n-rdr' if base in ('radar.html', 'radar2.html') else 'n-min' if os.sep + 'issues' + os.sep in f
                 else 'n-fo' if os.sep + 'owners' + os.sep in f or base in ('office.html', 'records.html', 'frontoffice.html', 'rules.html') else '')
         row2 = ''
         # strip the old floating home button

@@ -1,14 +1,14 @@
 #!/bin/sh
 # Push the site folder to GitHub Pages. Safe to run any time; does nothing when nothing changed.
 # Usage: sh build/publish.sh "message"        (from the handoff folder)
-#        sh build/publish.sh --radar          (scheduled runs: copies the current radar and Sunday pages in first)
+#        sh build/publish.sh --radar          (scheduled runs: copies the current radar page and status files in first)
 set -e
 cd "$(dirname "$0")/.."
 if [ "$1" = "--radar" ]; then
   python3 - <<'PY'
 import glob, re
 tag = '<meta name="robots" content="noindex">'
-for pat, dest in (('issues/iceradar-week*.html', 'site/radar.html'), ('issues/sunday-week*.html', 'site/sunday.html')):   # the End Zone page is retired; site/endzone.html is a redirect written by site.py
+for pat, dest in (('issues/iceradar-week*.html', 'site/radar.html'),):   # sunday.html belongs to the cloud build since 2026-11-29 (a redirect to scoreboard.html)   # the End Zone page is retired; site/endzone.html is a redirect written by site.py
     fs = sorted(glob.glob(pat), key=lambda f: int(re.findall(r'week(\d+)', f)[0]))
     if not fs: continue
     h = open(fs[-1]).read()
@@ -18,9 +18,7 @@ for pat, dest in (('issues/iceradar-week*.html', 'site/radar.html'), ('issues/su
 import os, shutil
 for src, dest in (('data/radar_status.json', 'site/radar_status.json'), ('data/radar2_status.json', 'site/radar2_status.json')):
     if os.path.exists(src): shutil.copy(src, dest)
-# the wire Sunday polls between builds: touchdowns, Ice events, counts
-ws = sorted(glob.glob('data/wire_wk*.json'), key=lambda f: int(re.findall(r'wk(\d+)', f)[0]))
-if ws: shutil.copy(ws[-1], 'site/wire.json')
+# wire.json is no longer published from here: the cloud build keeps the Rundown in scoreboard/wire.json (2026-11-29)
 PY
   MSG="Live pages $(date '+%a %-I:%M %p')"
 else
