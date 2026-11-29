@@ -102,9 +102,9 @@ if radars: open(os.path.join(SITE, 'radar.html'), 'w').write(noindex(open(radars
 # address just sends people on. build/endzone.py still runs every two minutes: Sunday and the Record Book read its logs.
 open(os.path.join(SITE, 'endzone.html'), 'w').write(
     '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">'
-    '<title>The End Zone has moved</title><meta http-equiv="refresh" content="0; url=sunday.html"><script>location.replace("sunday.html")</script>'
+    '<title>The End Zone has moved</title><meta http-equiv="refresh" content="0; url=scoreboard.html"><script>location.replace("scoreboard.html")</script>'
     '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#03050b;color:#f3f5f8;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#ffd400}</style></head>'
-    '<body><p>Touchdowns are on <a href="sunday.html">Sunday</a> now. The touchdown records are in the <a href="office.html#chIII">Record Book</a>.</p></body></html>')
+    '<body><p>Touchdowns are on the <a href="scoreboard.html">Scoreboard</a> now. The touchdown records are in the <a href="office.html#chIII">Record Book</a>.</p></body></html>')
 # ---- the old Front Office page is retired (2026-11-16): build/office.py writes office.html, which also holds the owners, the Record Book
 # and the Rule Book. gen3.py still writes the old page on issue day, so this puts the redirect back each time the site is assembled.
 open(os.path.join(SITE, 'records.html'), 'w').write(
@@ -120,8 +120,8 @@ open(os.path.join(SITE, 'frontoffice.html'), 'w').write(
 try: EZ = json.load(open(os.path.join(ROOT, 'data', 'endzone_status.json')))
 except Exception: EZ = {}
 
-# ---- Sunday: the live hub, and the wire file it polls ----
-sun = sorted(glob.glob(os.path.join(ISS, 'sunday-week*.html')), key=lambda f: int(re.findall(r'week(\d+)', f)[0]))
+# ---- Sunday: since 2026-11-29 the cloud build owns sunday.html (a redirect to scoreboard.html) and the Rundown, so nothing is written here ----
+sun = [] and sorted(glob.glob(os.path.join(ISS, 'sunday-week*.html')), key=lambda f: int(re.findall(r'week(\d+)', f)[0]))
 if sun:
     open(os.path.join(SITE, 'sunday.html'), 'w').write(noindex(open(sun[-1]).read()))
     _wire = os.path.join(ROOT, 'data', 'wire_wk' + re.findall(r'week(\d+)', sun[-1])[0] + '.json')
@@ -227,7 +227,7 @@ else: lastcall = ''
 # ---- Sunday on the front page: the game windows and the wall of fights, live. The full show is sunday.html ----
 sys.path.insert(0, HERE)
 import importlib; _hub = importlib.import_module('hub')
-liveboard = _hub.render('home', '') + '<p class="chalkline tklinks"><a href="sunday.html">Open the Scoreboard</a><a href="radar.html">The Ice Radar</a></p>'
+liveboard = _hub.render('home', '') + '<p class="chalkline tklinks"><a href="scoreboard.html">Open the Scoreboard</a><a href="radar.html">The Ice Radar</a></p>'
 KICK_JS = '<script>(function(){var b=document.querySelector("[data-kick]");if(!b)return;function t(){var l=+b.dataset.kick-Date.now();if(l<=0){b.textContent="kickoff";return}var s=Math.floor(l/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);b.textContent=(d?d+"d ":"")+h+"h "+m+"m"}t();setInterval(t,30000)})();</script>'
 
 def chalk_icon(name):

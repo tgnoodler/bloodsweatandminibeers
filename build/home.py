@@ -86,7 +86,7 @@ def render(S, RS, latest, issues, liveboard, IMG, lead_src, hs_o, hs_pf, ice_lea
     LW = int(RS.get('week') or W)      # the labels follow the week the radar is on: the season file can be a week ahead once the week-end build has run
     kick = ('<i class="dot live"></i>Live &middot; Week %d' % LW) if RS.get('in_play') else ('<i class="dot"></i>Next &middot; %s' % e(RS['next_when'])) if RS.get('next_when') else ('<i class="dot off"></i>Week %d' % LW)
     hero = ('<div class="hero">%s<div class="t"><span class="kk" id="hk">%s</span><h1 id="hh">%s leads the league at %d-%d.</h1><p id="hp">%s had the high score in Week %d with %.2f.</p>'
-            '<div class="btns"><a class="btn" href="sunday.html">Open the Scoreboard</a></div></div></div>'
+            '<div class="btns"><a class="btn" href="scoreboard.html">Open the Scoreboard</a></div></div></div>'
             % (('<div class="im" style="background-image:url(%s)"></div>' % photo) if photo else '', kick, e(leader['owner']), leader['w'], leader['l'], e(hs_o), lw, hs_pf))
     minute = ''
     if latest:
