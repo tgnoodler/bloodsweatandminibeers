@@ -1390,5 +1390,31 @@
 "empty": false,
 "low": 0,
 "low_at": "OT 10:00"
+},
+{
+"time": "2026-11-29 15:28",
+"clock": "3:28 PM",
+"kind": "outlook",
+"owner": "Ethan",
+"id": "11635",
+"player": "Ladd McConkey",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:15",
+"empty": false
+},
+{
+"time": "2026-11-29 15:28",
+"clock": "3:28 PM",
+"kind": "outlook",
+"owner": "Sko",
+"id": "12491",
+"player": "Corey Kiner",
+"pos": "RB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:15",
+"empty": false
 }
 ]
