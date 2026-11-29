@@ -1035,5 +1035,29 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 12:33",
+"clock": "12:33 PM",
+"kind": "cleared",
+"owner": "Brad",
+"id": "7569",
+"player": "Nico Collins",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-11-29 12:33",
+"clock": "12:33 PM",
+"kind": "cleared",
+"owner": "Ethan",
+"id": "12540",
+"player": "Chimere Dike",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
