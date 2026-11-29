@@ -997,5 +997,43 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 12:30",
+"clock": "12:30 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "11625",
+"player": "Adonai Mitchell",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:05",
+"empty": false
+},
+{
+"time": "2026-11-29 12:30",
+"clock": "12:30 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "8155",
+"player": "Breece Hall",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:05",
+"empty": false
+},
+{
+"time": "2026-11-29 12:30",
+"clock": "12:30 PM",
+"kind": "cleared",
+"owner": "Sko",
+"id": "11632",
+"player": "Malik Nabers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
