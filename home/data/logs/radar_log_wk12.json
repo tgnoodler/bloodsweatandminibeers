@@ -809,5 +809,31 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 12:22",
+"clock": "12:22 PM",
+"kind": "outlook",
+"owner": "PJ",
+"id": "8131",
+"player": "Isaiah Likely",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:22",
+"empty": false
+},
+{
+"time": "2026-11-29 12:22",
+"clock": "12:22 PM",
+"kind": "outlook",
+"owner": "Sko",
+"id": "11632",
+"player": "Malik Nabers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:22",
+"empty": false
 }
 ]
