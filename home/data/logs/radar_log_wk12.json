@@ -1272,5 +1272,18 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 13:34",
+"clock": "1:34 PM",
+"kind": "watch",
+"owner": "Pelan",
+"id": "4993",
+"player": "Mike Gesicki",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q3 15:00",
+"empty": false
 }
 ]
