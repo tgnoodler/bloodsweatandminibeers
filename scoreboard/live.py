@@ -162,8 +162,7 @@ def main():
         print('an older run is already watching; nothing to do'); return
     injury = lambda pid: get('/v1/players/nfl/' + pid, tries=1)
     E, W, season, ahead = None, {}, None, []
-    last_live = last_build = last_guard = 0
-    last_push = now_ms()
+    last_live = last_build = last_guard = last_push = 0     # so whatever the first pass finds is published straight away
     passes, relay, why = 0, False, 'starting'
     while True:
         now = now_ms()
