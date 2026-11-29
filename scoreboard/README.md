@@ -9,7 +9,8 @@ those two files on every run, so they cannot be fixed in place from here.
 | File | What it is | Written by |
 | --- | --- | --- |
 | `/scoreboard.html` | The Scoreboard page for the current week | `build.py` |
-| `/index.html` (its scoreboard only) | Kept on the same week, in place | `build.py` |
+| `/index.html` (parts of it) | Its scoreboard kept on the same week, in place; the week in its labels; and the newsletter card, when the newest issue was published from the cloud | `build.py` |
+| `scoreboard/issues.json` | The issues of the newsletter that were published from the cloud, with what their home-page card says | by hand, when one is published |
 | `scoreboard/week.json` | The week's matchups, lineups, projections, kickoffs | `build.py` |
 | `scoreboard/wire.json` | The Rundown: touchdowns, zeros, Ices, lead changes | `live.py` |
 | `scoreboard/status.json` | Ice count and warnings for the page's top bar | `live.py` |
@@ -21,9 +22,15 @@ those two files on every run, so they cannot be fixed in place from here.
 
 ## How it runs
 
-- **Scoreboard week** (`.github/workflows/scoreboard-week.yml`, twice an hour) runs `build.py`. It moves the page to
-  the new week 12 hours before the first kickoff, refreshes it when rosters or kickoff times change, and keeps every
-  Scoreboard link on the site pointed at `scoreboard.html`.
+- **Scoreboard week** (`.github/workflows/scoreboard-week.yml`, twice an hour, and straight after any push that
+  changes `index.html` or `office.html`) runs `build.py`. It moves the page to the new week 12 hours before the
+  first kickoff, refreshes it when rosters, kickoff times or projections change (a starter ruled out on Sunday
+  morning), and keeps every Scoreboard link on the site pointed at `scoreboard.html`.
+- **The home page has two writers.** The home computer rebuilds `index.html` and `office.html` from scratch when a
+  week's last game ends. That copy has last week's scoreboard, links to `sunday.html`, and only the issues of the
+  newsletter that were made on the home computer. `build.py` then puts its own pieces back: the scoreboard, the
+  links, the week in the labels, and any issue listed in `issues.json`. It changes nothing else on the page, and
+  running it twice changes nothing more.
 - **Scoreboard live** (`.github/workflows/scoreboard-live.yml`) runs `live.py`. GitHub starts scheduled runs hours
   late (in this repo, about one run every six to ten hours whatever the schedule says), so the live watch does not
   depend on the schedule. A run that finds a kickoff within 16 hours stays up: it naps until game time, reads Sleeper
@@ -35,7 +42,8 @@ those two files on every run, so they cannot be fixed in place from here.
 `report.py` is called by `build.py`; it needs Chrome, which GitHub's runners have, to take the card's picture.
 
 `engine.py` holds the rules and makes no network calls. `test_engine.py` replays a made-up game day through it:
-`python3 scoreboard/test_engine.py`.
+`python3 scoreboard/test_engine.py`. `test_build.py` checks what `build.py` puts back on a rebuilt home page:
+`python3 scoreboard/test_build.py`.
 
 ## The rules the engine applies
 

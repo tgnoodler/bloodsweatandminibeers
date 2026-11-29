@@ -13,6 +13,11 @@ The home page's scoreboard is kept in step the same way, in place. Every Scorebo
 on sunday.html and radar.html, which the regular build keeps rewriting, points at scoreboard.html, and sw.js sends
 anyone who lands on the old address there.
 
+The home computer still rebuilds the home page (index.html) and the Front Office from scratch when a week ends.
+Every run here puts its own pieces back on whatever it finds: the scoreboard, the links, the week in the labels, and
+any issue of the newsletter that was published from the cloud (scoreboard/issues.json), which the home computer
+does not know about. The Scoreboard week job runs straight after any push that changes those two pages.
+
 Run from the repo root:  python3 scoreboard/build.py [--force]
 """
 import glob, json, math, os, re, sys, time
@@ -179,9 +184,68 @@ def render(s, H, week, data, status):
     return wire_up(s), H2
 
 
+CARD = re.compile(r'<a class="sec" href="issues/(\d{3})\.html"><img class="ph" src="([^"]*)" alt=""><span class="k">The Mini Beer Minute &middot; '
+                  r'No\. \d{3} &middot; ([^<]*)</span><h2>(.*?)</h2><p>(.*?)</p><span class="lnk">Read the issue</span></a>', re.S)
+BACK = '<div class="back"><h3>Back issues</h3>'
+ROW = re.compile(r'<a href="issues/(\d{3})\.html"><span>No\. \d{3}</span><div>.*?<small>[^<]*</small></div></a>', re.S)
+
+
+def back_issue(s, n, headline, label):
+    """Add issue `n` to the home page's list of back issues, newest first, unless it is already there."""
+    a = s.find(BACK)
+    if a < 0:
+        return s
+    pos = a + len(BACK)
+    at = None
+    while True:
+        m = ROW.match(s, pos)
+        if not m:
+            break
+        if m.group(1) == n:
+            return s
+        if at is None and m.group(1) < n:
+            at = m.start()
+        pos = m.end()
+    at = pos if at is None else at
+    return s[:at] + '<a href="issues/%s.html"><span>No. %s</span><div>%s<small>%s</small></div></a>' % (n, n, headline, label) + s[at:]
+
+
+def issues(s):
+    """Put back any issue of the newsletter that was published from the cloud (scoreboard/issues.json).
+    The home computer rebuilds the home page from the issues it made itself, so one made elsewhere drops off:
+    the newest becomes the card again, and the rest take their place among the back issues."""
+    mine = [i for i in (read_json(HERE + 'issues.json') or []) if os.path.exists('issues/%s.html' % i['n'])]
+    m = CARD.search(s)
+    if not mine or not m:
+        return s
+    shown = m.group(1)
+    top = max(mine, key=lambda i: i['n'])
+    if top['n'] > shown:
+        card = ('<a class="sec" href="issues/%s.html"><img class="ph" src="%s" alt=""><span class="k">The Mini Beer Minute &middot; No. %s &middot; %s</span>'
+                '<h2>%s</h2><p>%s</p><span class="lnk">Read the issue</span></a>') % (top['n'], top['art'], top['n'], top['label'], top['headline'], top['deck'])
+        s = s[:m.start()] + card + s[m.end():]
+        s = back_issue(s, shown, m.group(4), m.group(3))        # the one it replaced joins the back issues
+        shown = top['n']
+    for i in mine:
+        if i['n'] < shown:
+            s = back_issue(s, i['n'], i['headline'], i['label'])
+    return s
+
+
+def home(s, week):
+    """The parts of the home page the regular build fills in from what it knows, set right: the week in its
+    labels (it can be a week behind), and the newsletter card."""
+    up = lambda m: m.group(1) + str(max(int(m.group(2)), week)) + m.group(3)
+    s = re.sub(r'(\(function\(\)\{var W=)(\d+)(,K=document\.getElementById\("hk"\))', up, s, count=1)
+    s = re.sub(r'(<span class="k" id="rk">Ice Radar &middot; Week )(\d+)(</span>)', up, s, count=1)
+    return issues(s)
+
+
 def repoint():
     """Send Scoreboard links to scoreboard.html and register the redirect, on every page the regular build leaves alone."""
     skip = {'sunday.html', 'radar.html', 'scoreboard.html', 'recap.html', 'report.html'}
+    nums = [m.group(1) for m in (re.fullmatch(r'issues/(\d{3})\.html', f) for f in glob.glob('issues/*.html')) if m]
+    newest = max(nums) if nums else None
     n = 0
     for f in glob.glob('**/*.html', recursive=True):
         if f in skip or f.startswith('recap/wk'):      # the report cards are pictures' sources, not pages
@@ -190,6 +254,8 @@ def repoint():
         u = t.replace('href="sunday.html"', 'href="scoreboard.html"').replace('href="../sunday.html"', 'href="../scoreboard.html"')
         u = u.replace('url=sunday.html"', 'url=scoreboard.html"').replace('location.replace("sunday.html")', 'location.replace("scoreboard.html")')
         u = u.replace('href="recap.html"', 'href="report.html"').replace('href="../recap.html"', 'href="../report.html"')
+        if newest:                                      # The Minute, in the bar across the top: the newest issue there is
+            u = re.sub(r'(class="n-min" href="(?:\.\./)?issues/)\d{3}(\.html")', lambda m: m.group(1) + newest + m.group(2), u)
         if '/sw.js' not in u and '</body>' in u:
             u = u.replace('</body>', SW_TAG + '</body>', 1)
         if u != t:
@@ -216,21 +282,19 @@ def main(force=False):
     target = week if due else week - 1
     wk = read_json(HERE + 'week.json') or {}
     if not due:
-        # between weeks: last week's final stays up. Only make sure there is a page at all.
-        if Hc:
-            try:
-                weekly.main()                       # last week's report card may still need drawing
-            except Exception as e:
-                print('weekly report skipped:', repr(e))
-            report(Hc['week'], season); repoint(); print('week', week, 'not due yet; page stays on week', Hc['week']); return
+        # between weeks: last week's final stays up, and is put right again if the home computer rebuilds a page
         sc = get('/scores/nfl/regular/%s/%d' % (season, target))
     ms = get('/v1/league/%s/matchups/%d' % (Hs['league'], target))
     ids = {p for t in ms for p in (t.get('players') or [])}
     kick = {tm: g['start_time'] for g in sc for tm in ((g.get('metadata') or {}).get('home_team'), (g.get('metadata') or {}).get('away_team')) if tm}
-    fresh = lambda H: bool(H) and H.get('week') == target and H.get('cloudv') == BUILD and ids == set(H.get('players') or {}) and kick == (H.get('kick') or {})
+    proj = {x['player_id']: ((x.get('stats') or {}).get('pts_ppr') or 0) for x in get(PROJ % (season, target))}
+    # a projection that has moved a point or more since the page was built: mostly a starter ruled out before kickoff
+    moved = lambda players: any(abs(round(proj.get(p, 0), 1) - ((players.get(p) or {}).get('pr') or 0)) >= 1 for p in ids)
+    same = lambda H: ids == set(H.get('players') or {}) and kick == (H.get('kick') or {}) and not moved(H.get('players') or {})
+    fresh = lambda H: bool(H) and H.get('week') == target and H.get('cloudv') == BUILD and same(H)
     want_board = force or not fresh(Hc)
     want_home = bool(Hi) and Hi.get('week', 0) <= target and (force or not fresh(Hi))
-    want_week = force or not (wk.get('week') == target and ids == set(wk.get('players') or {}) and kick == (wk.get('kick') or {}))
+    want_week = force or not (wk.get('week') == target and same(wk))
     print('week', week, '| page week', target, '| board', 'rebuild' if want_board else 'keep', '| home', 'rebuild' if want_home else 'keep')
 
     # a new week starts with an empty Rundown
@@ -249,7 +313,6 @@ def main(force=False):
         except Exception:
             sc_next = []
         players_db = get('/v1/players/nfl')
-        proj = {x['player_id']: ((x.get('stats') or {}).get('pts_ppr') or 0) for x in get(PROJ % (season, target))}
         data = (ms, sc, sc_next, players_db, proj)
         H2 = None
         if want_board:
@@ -264,10 +327,11 @@ def main(force=False):
         if H2 is None:
             H2 = week_data(Hs, target, *data)[0]
         write_json(HERE + 'week.json', {k: H2[k] for k in ('week', 'season', 'league', 'owners', 'players', 'pos', 'kick', 'games', 'built')})
-    # the home page between rebuilds: keep it wired to the cloud files
+    # the home page, whoever built it last: wired to the cloud files, on the right week, with every issue on it
     idx2 = read('index.html')
-    if gi and wire_up(idx2) != idx2:
-        open('index.html', 'w').write(wire_up(idx2))
+    if gi and home(wire_up(idx2), target) != idx2:
+        open('index.html', 'w').write(home(wire_up(idx2), target))
+        print('index.html set right')
     try:
         weekly.main()                               # the Weekly Report card and page
     except Exception as e:

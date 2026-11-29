@@ -1,11 +1,17 @@
 # Builds the cloud Scoreboard page (scoreboard.html) and keeps the home page's scoreboard on the right week.
 # It moves both to the new week 12 hours before its first kickoff, refreshes them when rosters or kickoff times
 # change, and keeps every Scoreboard link pointed at the live page. See scoreboard/build.py.
+# The home computer rebuilds the home page and the Front Office from scratch when a week ends, with last week's
+# scoreboard and its own links, so this also runs straight after any push that changes either page and puts the
+# cloud's pieces back. (A push made by this job itself does not start it again.)
 # Runs on its own; "Run workflow" on the Actions tab forces a check.
 name: Scoreboard week
 on:
   schedule:
     - cron: '7,37 * * * *'
+  push:
+    branches: [main]
+    paths: ['index.html', 'office.html']
   workflow_dispatch:
 permissions:
   contents: write
