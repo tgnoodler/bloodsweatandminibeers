@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Stands in for the Mac's `sips` where the home build resizes a downloaded picture:
+    sips -Z <longest side> -s formatOptions <quality> <in> --out <out>
+Uses Pillow when it is there; otherwise the picture is kept at its own size."""
+import shutil, sys
+a = sys.argv[1:]
+size = int(a[a.index('-Z') + 1]) if '-Z' in a else None
+out = a[a.index('--out') + 1]
+quality = int(a[a.index('formatOptions') + 1]) if 'formatOptions' in a else 70
+src = [x for i, x in enumerate(a) if not x.startswith('-') and (i == 0 or a[i - 1] not in ('-Z', '-s', '--out', 'formatOptions'))][0]
+try:
+    from PIL import Image
+    im = Image.open(src)
+    if size:
+        im.thumbnail((size, size))
+    if out.lower().endswith(('.jpg', '.jpeg')):
+        im.convert('RGB').save(out, 'JPEG', quality=quality)
+    else:
+        im.save(out)
+except Exception:
+    shutil.copy(src, out)

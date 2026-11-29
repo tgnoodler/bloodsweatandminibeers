@@ -14,7 +14,7 @@ Run from the repo root:  python3 scoreboard/live.py [--once] [--no-push]
 """
 import copy, json, os, subprocess, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build
+import build, radar
 from engine import Engine
 from sleeper import game_states, get, now_ms, read_json, write_json
 
@@ -28,6 +28,7 @@ BUILD_EVERY_MS = 30 * 60 * 1000 # how often to check the page and the week's dat
 COOL_MS = 12 * 60 * 1000        # and this long after the last one ends, for the Ice calls
 SETTLE = 40                     # seconds a push is given to finish building on the site before the next one
 PUSH_EVERY_MS = 60 * 1000       # and the least time between our own pushes
+RADAR_EVERY_MS = 60 * 1000      # how often the Ice Radar is rebuilt while this is up
 BEAT_MS = 10 * 60 * 1000        # with nothing to report, still refresh the status this often while games are on
 HARD_RUN = MAX_RUN + 29 * 60    # GitHub ends the job at 5 hours 50 minutes whatever it is doing
 RETRY_S = 120                   # after a handover that did not take, keep the watch and try again this much later
@@ -108,7 +109,7 @@ def plan(now, games, ahead, last_live):
     return True, (20 if nxt <= 10 * 60000 else 60 if nxt <= 75 * 60000 else 300), 'next kickoff in %d minutes' % (nxt // 60000)
 
 
-OWN = ['scoreboard', 'scoreboard.html', 'report.html', 'sw.js']     # written only by the cloud build
+OWN = ['scoreboard', 'scoreboard.html', 'report.html', 'sw.js', 'home', 'radar.html', 'radar_status.json', 'img']     # written by the cloud build
 
 
 def publish(paths, msg, push=True):
@@ -166,7 +167,7 @@ def main():
         print('an older run is already watching; nothing to do'); return
     injury = lambda pid: get('/v1/players/nfl/' + pid, tries=1)
     E, W, season, ahead = None, {}, None, []
-    last_live = last_build = last_guard = last_push = 0     # so whatever the first pass finds is published straight away
+    last_live = last_build = last_guard = last_push = last_radar = 0     # so whatever the first pass finds is published straight away
     passes, handover_at, why = 0, MAX_RUN, 'starting'
     while True:
         now = now_ms()
@@ -188,6 +189,12 @@ def main():
                 if E is not None and cur.get('season_type') == 'regular' and int(cur['week']) != E.week:
                     ahead = [g['start_time'] for g in get('/scores/nfl/regular/%s/%d' % (cur['season'], int(cur['week']))) if g.get('start_time')]
                 publish(['.'], 'Scoreboard week roll', push)
+            if now - last_radar >= RADAR_EVERY_MS:       # the Ice Radar page, the home build's own script
+                last_radar = now
+                try:
+                    radar.run()
+                except Exception as e:
+                    print('radar skipped:', repr(e))
             if E is None:
                 print('no week data yet'); break
             week = E.week

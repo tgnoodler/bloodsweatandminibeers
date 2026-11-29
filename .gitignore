@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+home/site
+home/issues/
+home/data/raw/players.json
+*.dl

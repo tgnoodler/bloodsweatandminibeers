@@ -24,6 +24,7 @@ import glob, json, math, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sleeper import get, now_ms, phi, read_json, write_json, SD
 import report as weekly
+import radar
 
 LEAD_MS = 12 * 3600 * 1000      # move to the new week this long before its first kickoff
 BUILD = 4                       # bump to make the job rebuild pages it built earlier
@@ -244,12 +245,12 @@ def home(s, week):
 
 def repoint():
     """Send Scoreboard links to scoreboard.html and register the redirect, on every page the regular build leaves alone."""
-    skip = {'sunday.html', 'radar.html', 'scoreboard.html', 'recap.html', 'report.html'}
+    skip = {'sunday.html', 'scoreboard.html', 'recap.html', 'report.html'}
     nums = [m.group(1) for m in (re.fullmatch(r'issues/(\d{3})\.html', f) for f in glob.glob('issues/*.html')) if m]
     newest = max(nums) if nums else None
     n = 0
     for f in glob.glob('**/*.html', recursive=True):
-        if f in skip or f.startswith('recap/wk') or f.startswith(HERE):      # the report cards are pictures' sources, not pages
+        if f in skip or f.startswith(('recap/wk', HERE, 'home/')):      # the report cards are pictures' sources, not pages
             continue
         t = read(f)
         u = t.replace('href="sunday.html"', 'href="scoreboard.html"').replace('href="../sunday.html"', 'href="../scoreboard.html"')
@@ -338,6 +339,10 @@ def main(force=False):
     except Exception as e:
         print('weekly report skipped:', repr(e))
     report(target, season, sc)
+    try:
+        radar.run()                                 # the Ice Radar, between the live engine's own runs of it
+    except Exception as e:
+        print('radar skipped:', repr(e))
     repoint()
 
 
