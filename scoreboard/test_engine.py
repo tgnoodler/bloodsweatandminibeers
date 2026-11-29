@@ -129,6 +129,18 @@ f = E.feed()
 assert f['tds'] == sum(1 for e in f['ev'] if e['kind'] == 'td') == 8 and f['ev'][0]['t'] >= f['ev'][-1]['t']
 print('\nall checks passed:', len(log), 'entries written,', f['tds'], 'touchdowns,', len(f['iced']), 'Iced')
 
+# ---- a player picked up after the week's data was built ----
+print('a starter the engine has never heard of is not treated as a bye-week player')
+E3 = Engine(12, W)
+quiet = sched(game('BBB', 'AAA', K, 1, '14:00'))
+n = E3.tick(K + MIN, quiet, [roster(1, ['q1', 'new9'], {}), roster(2, bob, {}), roster(3, ['x1'], {}), roster(4, ['x2'], {})], [])
+assert not n and not E3.s['iced'], n
+print('an Ice called on a player whose game has not finished is withdrawn on the next pass')
+E3.s['iced'].append({'owner': 'Cy', 'id': 'x1', 'p': 'x1', 'pts': 0})
+E3.ev.insert(0, {'t': K, 'kind': 'confirmed', 'owner': 'Cy', 'id': 'x1', 'text': 'Cy is Iced. x1 finished at 0.', 'p': 'x1', 'pts': 0, 'g': 'BYE'})
+E3.tick(K + 2 * MIN, quiet, [roster(1, ['q1', 'new9'], {}), roster(2, bob, {}), roster(3, ['x1'], {}), roster(4, ['x2'], {})], [])
+assert not E3.s['iced'] and not any(e['kind'] == 'confirmed' for e in E3.ev)
+
 # ---- the live runner's decision to stay up or stop ----
 import live
 H, M = 3600000, 60000

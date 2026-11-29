@@ -215,10 +215,12 @@ class Engine:
                         confirm(owner, fid, '', 0.0, 'EMPTY')
                     continue
                 pts = round(float(pp.get(pid) or 0), 2)
+                if pid not in players and pid not in by:
+                    continue    # just picked up and not in the week's data yet: we do not know his team, so say nothing
                 g = G.get(team(pid))
                 f = flags.get(key)
                 if g is None:   # his team is off this week
-                    if now >= first_kick and not is_iced(owner, fid):
+                    if pid in players and now >= first_kick and not is_iced(owner, fid):
                         confirm(owner, fid, name(pid), 0, 'BYE')
                     continue
                 if g['st'] == 0:
@@ -270,11 +272,15 @@ class Engine:
                         p = name(pid)
                         add('overturned', owner, pid, '%s was Iced when %s finished at %s. A stat correction took it back.' % (owner, p, num(was['pts'])), p=p)
                         add('averted', owner, pid, 'Stat correction: %s now has %s. %s is not Iced.' % (p, trim(pts), owner), p=p, pts=pts, g='', fix=1)
-        # a lineup change takes its flags, and any Ice called on it, with it
+        # A lineup change takes its flags, and any Ice called on it, with it. So does finding out that the player's
+        # game has not finished after all: nobody can be Iced by a player who still has football to play.
+        def unfinished(x):
+            g = None if x['id'].startswith('empty-') else G.get(team(x['id']))
+            return bool(g) and g['st'] < 2
         if len(ms) >= len(owners):
             for key in [k for k in flags if k not in seen]:
                 flags.pop(key)
-            for x in [x for x in iced if (x['owner'] + '|' + x['id']) not in seen]:
+            for x in [x for x in iced if (x['owner'] + '|' + x['id']) not in seen or unfinished(x)]:
                 iced.remove(x)
                 self.ev = [e for e in self.ev if not (e['kind'] == 'confirmed' and e['owner'] == x['owner'] and e['id'] == x['id'])]
                 new[:] = [e for e in new if not (e['kind'] == 'confirmed' and e['owner'] == x['owner'] and e['id'] == x['id'])]
