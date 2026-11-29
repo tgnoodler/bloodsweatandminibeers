@@ -184,7 +184,7 @@ def render(s, H, week, data, status):
     return wire_up(s), H2
 
 
-CARD = re.compile(r'<a class="sec" href="issues/(\d{3})\.html"><img class="ph" src="([^"]*)" alt=""><span class="k">The Mini Beer Minute &middot; '
+CARD = re.compile(r'<a class="sec" href="issues/(\d{3})\.html">(?:<img class="ph" src="([^"]*)" alt="">)?<span class="k">The Mini Beer Minute &middot; '
                   r'No\. \d{3} &middot; ([^<]*)</span><h2>(.*?)</h2><p>(.*?)</p><span class="lnk">Read the issue</span></a>', re.S)
 BACK = '<div class="back"><h3>Back issues</h3>'
 ROW = re.compile(r'<a href="issues/(\d{3})\.html"><span>No\. \d{3}</span><div>.*?<small>[^<]*</small></div></a>', re.S)
@@ -221,8 +221,9 @@ def issues(s):
     shown = m.group(1)
     top = max(mine, key=lambda i: i['n'])
     if top['n'] > shown:
-        card = ('<a class="sec" href="issues/%s.html"><img class="ph" src="%s" alt=""><span class="k">The Mini Beer Minute &middot; No. %s &middot; %s</span>'
-                '<h2>%s</h2><p>%s</p><span class="lnk">Read the issue</span></a>') % (top['n'], top['art'], top['n'], top['label'], top['headline'], top['deck'])
+        art = ('<img class="ph" src="%s" alt="">' % top['art']) if top.get('art') else ''     # the card's picture is optional
+        card = ('<a class="sec" href="issues/%s.html">%s<span class="k">The Mini Beer Minute &middot; No. %s &middot; %s</span>'
+                '<h2>%s</h2><p>%s</p><span class="lnk">Read the issue</span></a>') % (top['n'], art, top['n'], top['label'], top['headline'], top['deck'])
         s = s[:m.start()] + card + s[m.end():]
         s = back_issue(s, shown, m.group(4), m.group(3))        # the one it replaced joins the back issues
         shown = top['n']

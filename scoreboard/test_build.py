@@ -45,6 +45,9 @@ with tempfile.TemporaryDirectory() as tmp:
         assert build.issues(page(13, [])) == page(13, [12])
         print('an older cloud issue takes its place in the back issues, newest first')
 
+        bare = lambda s: s.replace('<img class="ph" src="img/a11.jpg" alt="">', '')   # an issue with no picture on its card
+        assert build.issues(bare(page(11, [10, 9]))) == page(12, [11, 10, 9])
+
         site([12, 13], range(1, 14))                                            # two in a row from the cloud
         assert build.issues(page(11, [10])) == page(13, [12, 11, 10])
         site([12], range(1, 12))                                                # the issue's own page is not there: say nothing
