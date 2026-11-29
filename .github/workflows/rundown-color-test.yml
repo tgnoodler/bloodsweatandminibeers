@@ -1,0 +1,13 @@
+# Try the Rundown's color on the newest lines, without publishing anything. Run it from the Actions tab.
+name: Rundown color test
+on:
+  workflow_dispatch:
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet --user --break-system-packages anthropic
+      - run: python3 scoreboard/color.py --try
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

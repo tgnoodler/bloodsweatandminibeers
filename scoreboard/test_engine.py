@@ -184,4 +184,46 @@ assert handover([[run(100), run(99)]] * 8) == (False, 1)                   # an 
 assert handover([[run(100), run(101, 'schedule')]] * 8) == (False, 1)      # nor is a scheduled run, which steps aside
 assert handover([[run(100), run(101, 'push')]] * 8) == (False, 1)
 assert handover([], repo=None) == (True, 0)                                # run by hand: nothing to hand over to
+
+# ---- Rundown color: a rewrite is used only if it says exactly the same thing ----
+import color
+OWN = ['Ann', 'Bob', 'Cy', 'Dee', 'Ty']
+lead = 'Bob takes the lead over Ann, 39.00 to 34.80. Bob is 55% to win.'
+ok = lambda new, plain=lead, names=OWN: color.passes(plain, new, names)
+assert ok('Bob edges past Ann, 39.00 to 34.80, and is now 55% to win.')
+assert not ok('Bob edges past Ann, 39.00 to 34.80, and is now 56% to win.')          # a number changed
+assert not ok('Bob edges past Ann, 39.00 to 34.80.')                                 # a number dropped
+assert not ok('Bob edges past Ann, 39.00 to 34.80, his 3rd lead; 55% to win.')       # a number added
+assert not ok('Bob edges past Ann for the third time, 39.00 to 34.80, 55% to win.')  # ... as a word
+assert not ok('Bob edges past Cy, 39.00 to 34.80, and is now 55% to win.')           # wrong owner
+assert not ok('Bob edges past his rival, 39.00 to 34.80, and is now 55% to win.')    # an owner dropped
+assert not ok('Bob edges past Ann, 39.00 to 34.80, and is 55% to win!')
+td = 'Tyreek Hill catches a touchdown for Ann, 40+ yards. AAA 6, BBB 0, Q1 9:30.'
+head, tail = color.split(td)
+assert (head, tail) == ('Tyreek Hill catches a touchdown for Ann, 40+ yards.', ' AAA 6, BBB 0, Q1 9:30.')
+assert color.passes(head, 'Tyreek Hill goes 40+ yards for Ann and nobody is near him.', OWN + ['Tyreek Hill'])   # "Ty" is not in "Tyreek"
+assert not color.passes(head, 'Hill goes 40+ yards for Ann.', OWN + ['Tyreek Hill'])                              # the player's name must stay whole
+assert color.eligible({'kind': 'lead', 'text': lead}) and color.eligible({'kind': 'td', 'text': td})
+assert not color.eligible({'kind': 'td', 'text': 'Rex Lead runs one in for Bob. AAA 34, BBB 0, Q3 2:00.'}) and not color.eligible({'kind': 'warning', 'text': 'x'})
+
+class Fake:                                     # a stand-in for the API: says what it is told to
+    def __init__(self, text, stop='end_turn', boom=False):
+        self.text, self.stop, self.boom = text, stop, boom; self.beta = self; self.messages = self
+    def create(self, **kw):
+        if self.boom: raise TimeoutError('too slow')
+        self.asked = kw['messages'][0]['content']
+        return type('R', (), {'stop_reason': self.stop, 'content': [type('B', (), {'type': 'text', 'text': self.text})()]})()
+os.environ['ANTHROPIC_API_KEY'] = 'test'
+def colored(e, fake):
+    color._client = fake; e = dict(e); n = color.apply([e], OWN); return n, e
+n, e = colored({'kind': 'td', 'text': td, 'p': 'Tyreek Hill'}, Fake('Tyreek Hill goes 40+ yards for Ann and nobody is near him.'))
+assert n == 1 and e['text'] == 'Tyreek Hill goes 40+ yards for Ann and nobody is near him. AAA 6, BBB 0, Q1 9:30.' and e['plain'] == td
+assert color._client.asked == head                                                   # the score and clock are never sent or rewritten
+assert colored({'kind': 'lead', 'text': lead}, Fake('Bob leads Ann by a mile, 99% to win.'))[1]['text'] == lead      # fails the check: plain stands
+assert colored({'kind': 'lead', 'text': lead}, Fake('x', boom=True))[1]['text'] == lead                               # an error: plain stands
+assert colored({'kind': 'lead', 'text': lead}, Fake('Bob edges past Ann, 39.00 to 34.80, and is now 55% to win.', stop='refusal'))[1]['text'] == lead
+del os.environ['ANTHROPIC_API_KEY']
+assert colored({'kind': 'lead', 'text': lead}, Fake('Bob edges past Ann, 39.00 to 34.80, and is now 55% to win.'))[0] == 0   # no key: does nothing
+color._client = None
+print('color checks passed')
 print('runner checks passed')

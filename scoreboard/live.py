@@ -14,7 +14,7 @@ Run from the repo root:  python3 scoreboard/live.py [--once] [--no-push]
 """
 import copy, json, os, subprocess, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build, radar
+import build, color, radar
 from engine import Engine
 from sleeper import game_states, get, now_ms, read_json, write_json
 
@@ -218,6 +218,8 @@ def main():
                 except Exception:
                     E.s, E.ev = keep                 # a pass that fails half way must not leave half its work behind
                     raise
+                if new:                             # a livelier line for the big ones, if a key is set; never more than three a pass
+                    color.apply(new, list((W.get('owners') or {}).values()))
                 for e in new:
                     print(time.strftime('%H:%M:%S'), e['kind'], '|', e['text'])
                 if E.feed() != read_json(HERE + 'wire.json'):

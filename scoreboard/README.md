@@ -39,6 +39,8 @@ those two files on every run, so they cannot be fixed in place from here.
   two minutes. It is started three ways: the schedule, the Scoreboard
   week job, and every push of a build from the home computer. Only the oldest run keeps the watch.
 
+`color.py` gives the Rundown's big moments a livelier line written by Claude (lead changes, games ended, Ices called or dodged, tagged touchdowns). It needs the repository secret `ANTHROPIC_API_KEY` and does nothing without it. A rewrite is used only if it has the same names and exactly the same numbers as the engine's line; the engine's own line is kept on the event as `plain`. The workflow **Rundown color test** tries it on the newest lines without publishing.
+
 `report.py` is called by `build.py`; it needs Chrome, which GitHub's runners have, to take the card's picture.
 
 `engine.py` holds the rules and makes no network calls. `test_engine.py` replays a made-up game day through it:
