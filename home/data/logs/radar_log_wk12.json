@@ -1248,5 +1248,17 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 13:16",
+"clock": "1:16 PM",
+"kind": "cleared",
+"owner": "Ty",
+"id": "7839",
+"player": "Evan McPherson",
+"pos": "K",
+"pts": -1.0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
