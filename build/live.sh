@@ -7,7 +7,8 @@ cd "$(dirname "$0")/.."
 A=$(python3 build/iceradar.py --html --check 2>&1 | tail -1)
 B=$(python3 build/endzone.py --html --check 2>&1 | tail -1)
 C=$(python3 build/iceradar2.py --html --check --shadow 2>&1 | tail -1)   # radar2 was retired 2026-11-15 and its page is not published; this still runs for the event log Sunday reads
-F=$(python3 build/weekend.py 2>&1 | tail -1)                            # the Front Office, rebuilt once when the week ends and Sleeper has scored it
-# the radar (A) is the cloud's to publish since 2026-11-29; the Mac keeps building it for weekend.py and the checker
-if [ "$F" = "CHANGED" ]; then sh build/publish.sh --radar; else echo "unchanged $(date '+%H:%M')"; fi
+# Since 2026-11-29 the cloud build runs the radar and the weekend step (home page, Front Office, Record Book) from home/ on main.
+# This job publishes nothing now. The radar still runs here for radarcheck.py; endzone.py and iceradar2.py still keep their logs here.
+# Fallback if the cloud has not rebuilt the home page within 30 minutes of the week's last game: python3 build/weekend.py, then sh build/publish.sh "Weekend"
+echo "built $(date '+%H:%M')"
 python3 build/radarcheck.py >/dev/null 2>&1   # the Mac's radar against the cloud's, this week only (stops itself after Monday night); report on the radar-check branch
