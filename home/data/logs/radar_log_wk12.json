@@ -1555,5 +1555,31 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-11-29 17:05",
+"clock": "5:05 PM",
+"kind": "watch",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q3 14:56",
+"empty": false
+},
+{
+"time": "2026-11-29 17:05",
+"clock": "5:05 PM",
+"kind": "watch",
+"owner": "Hayden",
+"id": "2216",
+"player": "Mike Evans",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q3 14:56",
+"empty": false
 }
 ]
