@@ -1505,5 +1505,17 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-11-29 15:51",
+"clock": "3:51 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "8122",
+"player": "Zonovan Knight",
+"pos": "RB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
