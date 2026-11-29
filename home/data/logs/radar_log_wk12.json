@@ -1480,5 +1480,30 @@
 "win": "SUN 3PM",
 "game": "Q1 6:50",
 "empty": false
+},
+{
+"time": "2026-11-29 15:48",
+"clock": "3:48 PM",
+"kind": "adv",
+"owner": "Sko",
+"id": "12491",
+"player": "Corey Kiner",
+"pos": "RB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-11-29 15:48",
+"clock": "3:48 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "8130",
+"player": "Trey McBride",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
