@@ -1,5 +1,7 @@
 # The home build
 
+> **Tanner, Sunday 2026-11-29 at 8:07 AM: he wants the combined build in effect before kickoff today.** That means the home build and the cloud build running as one, with each page owned by one side, live before the noon games. It replaces "nothing changes today." The home side is ready to make its part of the change as soon as the split is agreed.
+
 This branch is a read-only copy of the code that runs on Tanner's Mac, taken on 2026-11-29. Nothing here runs from
 this branch. The live copy lives in `~/BSMB` on the Mac:
 
