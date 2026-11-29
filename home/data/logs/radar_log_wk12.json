@@ -1187,5 +1187,17 @@
 "win": "SUN NOON",
 "game": "Q2 9:07",
 "empty": false
+},
+{
+"time": "2026-11-29 12:50",
+"clock": "12:50 PM",
+"kind": "cleared",
+"owner": "Craig",
+"id": "7564",
+"player": "Ja'Marr Chase",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
