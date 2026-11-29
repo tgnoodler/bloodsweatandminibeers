@@ -1149,5 +1149,30 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 12:47",
+"clock": "12:47 PM",
+"kind": "adv",
+"owner": "John T",
+"id": "9997",
+"player": "Zay Flowers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-11-29 12:47",
+"clock": "12:47 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "11625",
+"player": "Adonai Mitchell",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
