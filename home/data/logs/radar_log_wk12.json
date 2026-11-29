@@ -1124,5 +1124,30 @@
 "win": "SUN NOON",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-11-29 12:44",
+"clock": "12:44 PM",
+"kind": "adv",
+"owner": "PJ",
+"id": "8131",
+"player": "Isaiah Likely",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 14:54",
+"empty": false
+},
+{
+"time": "2026-11-29 12:44",
+"clock": "12:44 PM",
+"kind": "cleared",
+"owner": "Craig",
+"id": "5947",
+"player": "Jakobi Meyers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
