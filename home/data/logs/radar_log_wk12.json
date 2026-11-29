@@ -1059,5 +1059,44 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 12:38",
+"clock": "12:38 PM",
+"kind": "adv",
+"owner": "Craig",
+"id": "7564",
+"player": "Ja'Marr Chase",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-11-29 12:38",
+"clock": "12:38 PM",
+"kind": "adv",
+"owner": "Ty",
+"id": "7839",
+"player": "Evan McPherson",
+"pos": "K",
+"pts": -1.0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-11-29 12:38",
+"clock": "12:38 PM",
+"kind": "adv",
+"owner": "Pelan",
+"id": "4993",
+"player": "Mike Gesicki",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
