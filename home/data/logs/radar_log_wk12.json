@@ -797,5 +797,17 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-11-29 12:21",
+"clock": "12:21 PM",
+"kind": "cleared",
+"owner": "Ethan",
+"id": "5844",
+"player": "T.J. Hockenson",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
