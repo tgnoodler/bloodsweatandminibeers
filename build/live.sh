@@ -10,3 +10,4 @@ C=$(python3 build/iceradar2.py --html --check --shadow 2>&1 | tail -1)   # radar
 F=$(python3 build/weekend.py 2>&1 | tail -1)                            # the Front Office, rebuilt once when the week ends and Sleeper has scored it
 # the radar (A) is the cloud's to publish since 2026-11-29; the Mac keeps building it for weekend.py and the checker
 if [ "$F" = "CHANGED" ]; then sh build/publish.sh --radar; else echo "unchanged $(date '+%H:%M')"; fi
+python3 build/radarcheck.py >/dev/null 2>&1   # the Mac's radar against the cloud's, this week only (stops itself after Monday night); report on the radar-check branch
