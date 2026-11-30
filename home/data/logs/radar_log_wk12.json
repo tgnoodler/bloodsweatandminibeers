@@ -1659,5 +1659,17 @@
 "win": "SUN NIGHT",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-11-29 20:08",
+"clock": "8:08 PM",
+"kind": "cleared",
+"owner": "Brad",
+"id": "12469",
+"player": "Dylan Sampson",
+"pos": "RB",
+"pts": -0.1,
+"win": "SUN NIGHT",
+"game": ""
 }
 ]
