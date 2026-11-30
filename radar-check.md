@@ -2,8 +2,8 @@
 
 The Mac's Ice Radar (built on the Mac, not published) against the cloud's (published from GitHub). A difference is listed once it has lasted 4 minutes over two checks or more.
 
-- Checks so far: 362. Last check: Sunday 9:18 PM. Games on: yes.
-- Mac built Sunday 9:17 PM; cloud last published Sunday 8:30 PM (it republishes only when the page changes; commit 1323260).
+- Checks so far: 377. Last check: Sunday 9:49 PM. Games on: yes.
+- Mac built Sunday 9:49 PM; cloud last published Sunday 9:37 PM (it republishes only when the page changes; commit dcfdc52).
 - Ices confirmed: Mac 1, cloud 1. Events this week: Mac 134, cloud 130.
 - Event timing, cloud minus Mac: average -1.0 min, worst -3 min over 130 matched events.
 
