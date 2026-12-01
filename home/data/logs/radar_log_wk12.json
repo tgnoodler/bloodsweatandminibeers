@@ -1761,5 +1761,31 @@
 "win": "MON NIGHT",
 "game": "Q4 12:38",
 "empty": false
+},
+{
+"time": "2026-11-30 22:16",
+"clock": "10:16 PM",
+"kind": "confirmed",
+"owner": "Tanner",
+"id": "6650",
+"player": "Chase McLaughlin",
+"pos": "K",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "FINAL",
+"empty": false
+},
+{
+"time": "2026-11-30 22:16",
+"clock": "10:16 PM",
+"kind": "confirmed",
+"owner": "Brad",
+"id": "TB",
+"player": "TB DEF",
+"pos": "DEF",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "FINAL",
+"empty": false
 }
 ]
