@@ -237,10 +237,11 @@ html.hub-witch .ctr{background:linear-gradient(180deg,#8a1b26 0,#560f17 50%,#3d0
 .hub .cd.averted .ct span{color:#7ff0b3}
 .hub .cd.averted .ct small{color:#d7ffe9}
 .hub .cd.averted .num{color:var(--grn);font-size:46px}
-/* each kind of Rundown event has its own card (2026-11-16). Colors follow the Ice Radar's tiers: red warning, magenta injury, orange watch, ice blue Iced, green averted. */
+/* each kind of Rundown event has its own card (2026-11-16). Colors follow the Ice Radar's tiers: red warning, magenta injury, orange watch and below zero, ice blue Iced, green averted. */
 .hub .cd{background:#211e1b;box-shadow:0 0 0 1px #44403c}
 .hub .cd.td{box-shadow:inset 4px 0 0 #f5efe3,0 0 0 1px #44403c}.hub .cd.td .ch u{background:#f5efe3;color:#1c1917}.hub .cd.td .ct span{color:#f5efe3}
 .hub .cd.warning{box-shadow:inset 4px 0 0 #ff5a4d,0 0 0 1px #ff5a4d88}.hub .cd.warning .cb{background:linear-gradient(90deg,#b3261e33,#0000 70%)}.hub .cd.warning .ch u{background:#b3261e;color:#fff}.hub .cd.warning .ct span{color:#ff8a80}.hub .cd.warning img.hs{border-color:#ff5a4d}
+.hub .cd.negative{box-shadow:inset 4px 0 0 #ee7d35,0 0 0 1px #ee7d3588}.hub .cd.negative .cb{background:linear-gradient(90deg,#b8551a33,#0000 70%)}.hub .cd.negative .ch u{background:#e07a1e;color:#1c1917}.hub .cd.negative .ct span{color:#ffb27a}.hub .cd.negative img.hs{border-color:#ee7d35}.hub .cd.negative .num{color:#ff9a57}
 .hub .cd.injury{box-shadow:inset 4px 0 0 #c94aa2,0 0 0 1px #c94aa288}.hub .cd.injury .cb{background:linear-gradient(90deg,#8e1b5e44,#0000 70%)}.hub .cd.injury .ch u{background:#8e1b5e;color:#fff}.hub .cd.injury .ct span{color:#f0a3d6}.hub .cd.injury img.hs{border-color:#c94aa2}
 .hub .cd.lead .cb,.hub .cd.swing .cb{background:#f5efe3;color:#1c1917}.hub .cd.lead .ch u,.hub .cd.swing .ch u{background:#1c1917;color:#f5efe3;box-shadow:inset 0 0 0 1px #f5efe3}
 .hub .cd.lead .ct span,.hub .cd.swing .ct span{color:#b3261e}.hub .cd.lead .ct small,.hub .cd.swing .ct small,.hub .cd.swing .num small{color:#57534e}.hub .cd.lead img.ow,.hub .cd.swing img.ow{border-color:#1c1917}.hub .cd.swing .num{color:#b3261e}
@@ -284,7 +285,7 @@ html.hub-witch .ctr{background:linear-gradient(180deg,#8a1b26 0,#560f17 50%,#3d0
 .hub .tick .it img.bt{height:32px;width:auto;margin-right:-3px}
 .hub .tick .it b{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .hub .tick .it i{font-style:italic;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--silver)}
-.hub .tick .it.rz u,.hub .tick .it.confirmed u,.hub .tick .it.warning u,.hub .tick .it.injury u{background:var(--red);color:#fff}.hub .tick .it.lead u,.hub .tick .it.swing u,.hub .tick .it.ender u{background:var(--blu)}.hub .tick .it.cleared u,.hub .tick .it.averted u{background:var(--grn)}.hub .tick .it.overturned u{background:#78716c;color:#fff}.hub .tick .it.watch u{background:#e07a1e}
+.hub .tick .it.rz u,.hub .tick .it.confirmed u,.hub .tick .it.warning u,.hub .tick .it.injury u{background:var(--red);color:#fff}.hub .tick .it.lead u,.hub .tick .it.swing u,.hub .tick .it.ender u{background:var(--blu)}.hub .tick .it.cleared u,.hub .tick .it.averted u{background:var(--grn)}.hub .tick .it.overturned u{background:#78716c;color:#fff}.hub .tick .it.watch u,.hub .tick .it.negative u{background:#e07a1e}
 /* lower-thirds */
 .hub .lt{--gut:max(12px,calc((100vw - 1200px)/2 + 12px));pointer-events:auto;-webkit-appearance:none;appearance:none;position:relative;width:100%;margin:0;border:0;border-radius:0;font:inherit;text-align:left;color:#fff;display:flex;align-items:stretch;height:92px;padding:0 var(--gut);transform:translateY(105%);transition:transform .2s cubic-bezier(.2,.9,.2,1);box-shadow:0 -14px 34px #000c}
 .hub .lt.in{transform:none}
@@ -545,7 +546,7 @@ function paintRows(el,A,B,g,T){var box=el.querySelector('.lu');if(!box)return;va
 function status(){var live=liveList(),rs=H.rs||{},done=weekOver();
  return{live:live,done:done,mode:done?'sign':live.length>=4?'octo':live.length===1?'solo':'list',witch:!!(live.length&&rs.witching&&rs.witching.length&&(rs.week==null||+rs.week===+H.week))}}
 function iceCount(){var rs=H.rs||{};return (rs.confirmed!=null&&(rs.week==null||+rs.week===+H.week))?(+rs.confirmed||0):iced.length}
-var FEED={},EL=[],TAG={td:'Touchdown',rz:'Red zone',confirmed:'Iced',warning:'Warning',injury:'Injury',watch:'Ice watch',cleared:'Off zero',lead:'Lead change',swing:'Swing',ender:'Lead change',averted:'Cr-Ice-is averted',overturned:'Overturned'};
+var FEED={},EL=[],TAG={td:'Touchdown',rz:'Red zone',confirmed:'Iced',warning:'Warning',injury:'Injury',watch:'Ice watch',negative:'Below zero',cleared:'Off zero',lead:'Lead change',swing:'Swing',ender:'Lead change',averted:'Cr-Ice-is averted',overturned:'Overturned'};
 H.games.forEach(function(g,i){var el=R.querySelector('.fgt[data-i="'+i+'"]');if(!el){EL.push(null);return}function q(s){return el.querySelector(s)}
  EL.push({el:el,sa:q('.feed.a .sc'),sb:q('.feed.b .sc'),pa:q('.feed.a .pj'),pb:q('.feed.b .pj'),ta:q('.feed.a .tdn'),tb:q('.feed.b .tdn'),ra:q('.feed.a .rzs'),rb:q('.feed.b .rzs'),wa:q('.wp.a'),wb:q('.wp.b'),tug:q('.tug'),st:q('.st'),need:q('.need'),nb:q('.now em'),nw:q('.now span')});
  FEED[g.a]=q('.feed.a img.ph').src;FEED[g.b]=q('.feed.b img.ph').src});
@@ -571,7 +572,7 @@ var ICON={td:SV+'<path d="M5 3v9h14V3M12 12v9"'+LN,
  rz:SV+'<path d="M6 21V4l13 4.500-13 4.500"'+LN,warning:SV+'<path d="M12 2.500l10.500 18.500h-21z" fill="currentColor"/><path d="M12 9.500v5M12 17.800v.2" fill="none" stroke="#b3261e" stroke-width="2.600" stroke-linecap="round"/></svg>',
  watch:SV+'<ellipse cx="12" cy="12" rx="6.500" ry="8.500"'+LN,cleared:SV+'<path d="M4 12.500l5.500 5.500L20 6.500"'+LN,lead:SV+'<path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"'+LN,
  swing:SV+'<path d="M14 2L4 14h6l-1 8 10-12h-6z" fill="currentColor"/></svg>',overturned:SV+'<path d="M8 6L3 11l5 5M3 11h11a6 6 0 0 1 6 6v2"'+LN};
-ICON.injury=ICON.warning;ICON.averted=ICON.cleared;ICON.ender=ICON.lead;
+ICON.injury=ICON.warning;ICON.averted=ICON.cleared;ICON.ender=ICON.lead;ICON.negative=SV+'<path d="M12 4v15M6 13l6 6 6-6"'+LN;
 /* one line of the crawl: what it is, whose face, what happened, when */
 function tickItem(e){var own=FEED[e.owner]||H.faces[e.owner]||'',hs=e.id&&H.heads[e.id]?H.heads[e.id]:'',mid;
  if(e.kind==='td'&&e.p)mid=(hs?'<img class="av" src="'+hs+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+esc(e.p)+(e.d?', '+esc(e.d.toLowerCase()):'')+'</span>'+(own?'<img class="ow" src="'+own+'" alt="" loading="lazy" decoding="async">':'')+'<b>'+esc(e.owner)+'</b>';
@@ -590,7 +591,8 @@ function evWin(e,S){var p=e.id&&H.players[e.id],k=(p&&p.t&&H.kick[p.t])||(e.id&&
 function evHTML(e){var k=e.kind,own=function(o){return FEED[o]||H.faces[o]||''},big=(H.hsl&&H.hsl[e.id])||H.heads[e.id]||'',sm=H.heads[e.id]||H.faces[e.owner]||'';
  var top='<div class="ch"><u>'+(ICON[k]||'')+(TAG[k]||'News')+'</u><i>'+hhmm(e.t)+'</i></div>',open='<div class="cd '+k+(e.fresh?' fresh':'')+' ',pic=function(src,c){return src?'<img class="'+c+'" src="'+src+'" alt="" loading="lazy" decoding="async">':''},nm=e.p?short(e.p):'';
  if(k==='cleared'&&e.p)return open+'S">'+pic(sm,'')+'<b>'+esc(nm)+'</b><span>off zero for '+esc(e.owner)+'</span><i>'+hhmm(e.t)+'</i></div>';
- if(k==='watch'&&e.p)return open+'S">'+pic(sm,'')+'<b>'+esc(nm)+'</b><span>still at zero for '+esc(e.owner)+(e.g?', '+esc(e.g):'')+'</span><i>'+hhmm(e.t)+'</i></div>';
+ if(k==='watch'&&e.p)return open+'S">'+pic(sm,'')+'<b>'+esc(nm)+'</b><span>still at '+(+e.pts<0?fmt(+e.pts):'zero')+' for '+esc(e.owner)+(e.g?', '+esc(e.g):'')+'</span><i>'+hhmm(e.t)+'</i></div>';
+ if(k==='negative'&&e.p)return open+'M">'+top+'<div class="cb">'+pic(big,'hs')+'<div class="ct"><b>'+esc(e.p)+'</b><span>'+esc(e.why||'Under zero')+'</span><small>'+esc(e.owner)+(e.g?', '+esc(e.g):'')+'</small></div><em class="num z">'+fmt(+e.pts||0)+'</em></div></div>';
  if(k==='td'&&e.p)return open+'M">'+top+'<div class="cb">'+pic(big,'hs')+'<div class="ct"><b>'+esc(e.p)+'</b><span>'+esc(e.d||'Touchdown')+'</span><small>'+esc([e.sc,e.g].filter(Boolean).join(' · '))+'</small></div></div>'
   +'<div class="co">'+pic(own(e.owner),'')+'<b>'+esc(e.owner)+'</b>'+(e.n?'<span>'+ordn(+e.n)+' this week</span>':'')+'</div></div>';
  if(k==='confirmed')return open+'L">'+top+'<div class="cb">'+pic(H.ice,'bt')+pic(own(e.owner),'ow')+'<div class="ct"><b>'+esc(e.owner)+' is Iced</b><span>'+(e.p?esc(e.p)+' finished at '+fmt(+e.pts||0):'A starting slot sat empty')+'</span></div></div></div>';
@@ -598,7 +600,7 @@ function evHTML(e){var k=e.kind,own=function(o){return FEED[o]||H.faces[o]||''},
  if(k==='lead'&&e.vs)return open+'M">'+top+'<div class="cb">'+pic(own(e.owner),'ow')+'<div class="ct"><b>'+esc(e.owner)+' takes the lead</b><span>'+esc(e.sc||'')+'</span><small>over '+esc(e.vs)+(e.pct?', '+e.pct+'% to win':'')+'</small></div></div></div>';
  if(k==='swing'&&e.vs)return open+'M">'+top+'<div class="cb">'+pic(own(e.owner),'ow')+'<div class="ct"><b>'+esc(e.owner)+'</b><span>now the favorite</span><small>over '+esc(e.vs)+'</small></div><em class="num">'+e.pct+'%<small>was '+e.was+'%</small></em></div></div>';
  if(k==='rz'&&e.spot)return open+'M">'+top+'<div class="cb"><div class="ct"><b>'+esc(e.spot)+'</b><em class="dd">'+esc(e.dd||'')+'</em></div></div><div class="cw">'+(e.who||[]).map(function(x){return '<span>'+pic(H.heads[x.pid],'')+'<b>'+esc(x.n)+'</b> '+esc(x.o)+'</span>'}).join('')+'</div></div>';
- if((k==='warning'||k==='injury')&&e.p)return open+'M">'+top+'<div class="cb">'+pic(big,'hs')+'<div class="ct"><b>'+esc(e.p)+'</b><span>'+(k==='injury'?'Hurt and at zero':'At zero late')+'</span><small>'+esc(e.owner)+(e.g?', '+esc(e.g):'')+'</small></div><em class="num z">'+fmt(+e.pts||0)+'</em></div></div>';
+ if((k==='warning'||k==='injury')&&e.p)return open+'M">'+top+'<div class="cb">'+pic(big,'hs')+'<div class="ct"><b>'+esc(e.p)+'</b><span>'+(k==='injury'?'Hurt and at '+(+e.pts<0?fmt(+e.pts):'zero'):'At '+(+e.pts<0?fmt(+e.pts):'zero')+' late')+'</span><small>'+esc(e.owner)+(e.g?', '+esc(e.g):'')+'</small></div><em class="num z">'+fmt(+e.pts||0)+'</em></div></div>';
  if(k==='averted'&&e.p)return open+'M">'+top+'<div class="cb">'+pic(big,'hs')+'<div class="ct"><b>'+esc(e.p)+'</b><span>'+(e.fix?'Stat correction':'Off zero late')+'</span><small>'+esc(e.owner)+' is not Iced</small></div><em class="num">'+(+e.pts||0)+'</em></div></div>';
  if(k==='overturned'&&e.p)return open+'M">'+top+'<div class="cb">'+pic(own(e.owner),'ow out')+'<div class="ct"><b>'+esc(e.owner)+'’s Ice is off</b><span>'+esc(e.p)+' was at 0 at the final</span><small>A stat correction took it back</small></div></div></div>';
  return open+'M">'+top+'<div class="cx">'+e.text+'</div></div>'}

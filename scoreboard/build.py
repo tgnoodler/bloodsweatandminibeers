@@ -27,7 +27,7 @@ import report as weekly
 import radar
 
 LEAD_MS = 12 * 3600 * 1000      # move to the new week this long before its first kickoff
-BUILD = 4                       # bump to make the job rebuild pages it built earlier
+BUILD = 5                       # bump to make the job rebuild pages it built earlier
 HERE = 'scoreboard/'
 PROJ = '/projections/nfl/%s/%d?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K&position[]=DEF'
 SW_TAG = "<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}</script>"

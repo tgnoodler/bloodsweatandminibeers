@@ -1,7 +1,7 @@
 """The Rundown engine.
 
 Feed it a snapshot of the week (NFL scores, the league's matchups, Sleeper's player stats) and it works out what just
-happened: touchdowns, starters stuck at zero and getting off it, Ices, lead changes and swings. Each call to tick()
+happened: touchdowns, starters stuck at zero, dropping under it and getting off it, Ices, lead changes and swings. Each call to tick()
 compares the snapshot with what it saw last time and returns the new Rundown entries, worded the way the Scoreboard
 page expects them.
 
@@ -19,6 +19,10 @@ TD = {'pass': ('throws a touchdown', 'Passing', '40+ yard pass'),
       'ret': ('returns one for a touchdown', 'Return', 'Return'),
       'def': ('scores', 'Defense', 'Defense')}
 HURT = ('Out', 'IR', 'Doubtful')
+# the mistakes that take points off a player in this league: how the Rundown says it, and the label on the card
+SLIP = {'fgmiss': ('misses a field goal', 'Missed field goal'), 'xpmiss': ('misses an extra point', 'Missed extra point'),
+        'pass_int': ('throws an interception', 'Interception'), 'fum_lost': ('loses a fumble', 'Fumble lost')}
+SLIP_WINDOW = 3 * 60 * 1000     # a mistake this recent is taken as the reason a starter has just gone under zero
 
 
 def num(v):
@@ -37,7 +41,7 @@ class Engine:
         self.week, self.W = week, W
         ok = bool(state) and state.get('week') == week
         self.s = state if ok else {'week': week, 'td': {}, 'own_td': {}, 'tdw': 0, 'flags': {},
-                                   'iced': [], 'lead': {}, 'fav': {}, 'last': 0}
+                                   'iced': [], 'lead': {}, 'fav': {}, 'neg': {}, 'bad': {}, 'last': 0}
         self.ev = list((feed or {}).get('ev') or []) if (feed or {}).get('week') == week else []
         self.hist = {}          # matchup -> [(t, pct for the first owner)], last few minutes only
         self.inj_at = {}        # player -> when we last asked about an injury
@@ -179,7 +183,43 @@ class Engine:
 
         # ---------- starters at zero ----------
         flags, iced = s['flags'], s['iced']
+        neg, bad = s.setdefault('neg', {}), s.setdefault('bad', {})     # under zero right now; mistakes on the stat line
         seen = set()
+
+        def slips(key, pid):
+            """Keep his point-costing mistakes, each with the time its count last went up."""
+            x = by.get(pid)
+            if x is None:
+                return
+            st, mine = x.get('stats') or {}, bad.get(key) or {}
+            for k in SLIP:
+                n, had = int(st.get(k) or 0), mine.get(k)
+                if n > (had[0] if had else 0):
+                    mine[k] = [n, now]
+                elif had and n < had[0]:        # one was taken back
+                    mine[k] = [n, had[1]]
+                    if not n:
+                        mine.pop(k)
+            if mine:
+                bad[key] = mine
+            else:
+                bad.pop(key, None)
+
+        def dip(owner, pid, key, pts, g):
+            """A starter has just dropped under zero, or further under it."""
+            p, how, why = name(pid), '', ''
+            if posn(pid) == 'DEF':
+                gave = int(((by.get(pid) or {}).get('stats') or {}).get('pts_allow') or 0)
+                if gave:
+                    how, why = 'has allowed %d points' % gave, 'Points allowed'
+            else:
+                recent = [(at, -i, k) for i, k in enumerate(SLIP) for c, at in [(bad.get(key) or {}).get(k) or (0, 0)]
+                          if c and now - at <= SLIP_WINDOW]
+                if recent:
+                    how, why = SLIP[max(recent)[2]]
+            lab = '' if late else g['lab']
+            text = '%s %sdrops to %s for %s%s.' % (p, how + ' and ' if how else '', num(pts), owner, ', ' + lab if lab else '')
+            add('negative', owner, pid, text, p=p, pts=pts, g=lab, why=why)
 
         def is_iced(owner, fid):
             return any(x['owner'] == owner and x['id'] == fid for x in iced)
@@ -233,8 +273,20 @@ class Engine:
                         phase = 'outlook' if g['secs'] <= 450 else None
                     else:
                         phase = 'watch' if g['q'] == 3 else 'warning'
+                    slips(key, pid)
+                    fell = False
+                    if pts < 0:
+                        if key not in neg or pts < neg[key]:
+                            dip(owner, pid, key, pts, g)
+                            fell = True
+                        neg[key] = pts
+                        phase = phase or 'outlook'      # under zero puts him on the radar at any point in the game
+                    else:
+                        neg.pop(key, None)
                     if pts <= 0:
                         if not phase:
+                            if f:
+                                f['pts'] = pts
                             continue
                         if f is None:
                             f = flags[key] = {'lvl': phase, 'pts': pts, 'said': [], 'tm': team(pid)}
@@ -243,13 +295,15 @@ class Engine:
                         f.pop('final_at', None)
                         if RANK[phase] > RANK[f['lvl']]:
                             f['lvl'] = phase
-                        p = name(pid)
+                        p, at = name(pid), ('zero' if pts == 0 else num(pts))
+                        if fell and f['lvl'] == 'watch' and 'watch' not in f['said']:
+                            f['said'].append('watch')   # the card just written says it; "still at" would not be true
                         if f['lvl'] == 'watch' and 'watch' not in f['said']:
                             f['said'].append('watch')
-                            add('watch', owner, pid, '%s still at zero for %s, %s.' % (p, owner, g['lab']), p=p, pts=(0 if pts == 0 else pts), g=g['lab'])
+                            add('watch', owner, pid, '%s still at %s for %s, %s.' % (p, at, owner, g['lab']), p=p, pts=(0 if pts == 0 else pts), g=g['lab'])
                         if f['lvl'] == 'warning' and 'warning' not in f['said']:
                             f['said'].append('warning')
-                            add('warning', owner, pid, 'Warning: %s is at zero for %s with the game nearly done.' % (p, owner), p=p, pts=(0 if pts == 0 else pts), g=g['lab'])
+                            add('warning', owner, pid, 'Warning: %s is at %s for %s with the game nearly done.' % (p, at, owner), p=p, pts=(0 if pts == 0 else pts), g=g['lab'])
                     elif f:
                         clear(owner, pid, f, pts, g)
                     continue

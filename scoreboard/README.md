@@ -55,6 +55,10 @@ those two files on every run, so they cannot be fixed in place from here.
   quarter), garbage time (4th quarter, 22 or more apart).
 - **Zeros:** a starter at zero or below goes on the radar late in the 1st quarter (7:30 left). Ice watch at the
   start of the 3rd, Warning at the start of the 4th, Off zero when he scores, Ice averted if that was after a warning.
+- **Below zero:** a starter's score drops and lands under zero, at any point in his game. A card each time, with
+  the mistake that did it when his stat line shows one from the last three minutes (a missed field goal or extra
+  point, an interception, a lost fumble; for a defense, the points it has allowed). It puts him on the radar at
+  once, and the Ice watch and Warning lines carry his number instead of "zero".
 - **Iced:** zero or below 90 seconds after his game goes final. A starter on a bye counts from the week's first
   kickoff, an empty slot from the last. A lineup change withdraws it; a later stat correction overturns it.
 - **Injury:** a starter at zero whom Sleeper lists as Out, Doubtful or on IR during his game.

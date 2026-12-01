@@ -141,6 +141,94 @@ E3.ev.insert(0, {'t': K, 'kind': 'confirmed', 'owner': 'Cy', 'id': 'x1', 'text':
 E3.tick(K + 2 * MIN, quiet, [roster(1, ['q1', 'new9'], {}), roster(2, bob, {}), roster(3, ['x1'], {}), roster(4, ['x2'], {})], [])
 assert not E3.s['iced'] and not any(e['kind'] == 'confirmed' for e in E3.ev)
 
+# ---- starters below zero ----
+print('a kicker misses early in the first quarter: a card at once, with the cause, the number and the clock')
+bobk = ['r1', 'k1', 'BBB']
+ahead = {'q1': 30.0, 'r2': 10.0, 'w1': 20.0}        # Ann stays far in front, so no lead change gets into these checks
+def below(b, a=None):
+    return [roster(1, ann, a or ahead), roster(2, bobk, b), roster(3, ['x1'], {}), roster(4, ['x2'], {})]
+def day(q, clock, over=False, half=False):
+    return sched(game('BBB', 'AAA', K, q, clock, over=over, half=half))
+def kick_stats(**st):
+    return [stat('k1', 'BBB', 'K', **st)]
+up = {'r1': 1.2, 'BBB': 10.0}
+E4 = Engine(12, W)
+E4.tick(K - 20 * MIN, sched(game('BBB', 'AAA', K)), below({}), [])
+n = E4.tick(K + 4 * MIN, day(1, '11:20'), below(dict(up, k1=-1.0)), kick_stats(fgmiss=1))
+assert [e['kind'] for e in n] == ['negative'], n
+assert n[0]['text'] == 'Kit Kicker misses a field goal and drops to -1.0 for Bob, Q1 11:20.', n[0]['text']
+assert (n[0]['owner'], n[0]['id'], n[0]['p'], n[0]['pts'], n[0]['g'], n[0]['why']) == ('Bob', 'k1', 'Kit Kicker', -1.0, 'Q1 11:20', 'Missed field goal'), n[0]
+print('he is on the radar from that moment, and the same number on the next pass is not news')
+assert E4.s['flags']['Bob|k1']['lvl'] == 'outlook'
+assert not E4.tick(K + 5 * MIN, day(1, '10:20'), below(dict(up, k1=-1.0)), kick_stats(fgmiss=1))
+print('a second miss takes him lower: another card')
+n = E4.tick(K + 9 * MIN, day(1, '6:00'), below(dict(up, k1=-2.0)), kick_stats(fgmiss=2))
+assert [e['text'] for e in n] == ['Kit Kicker misses a field goal and drops to -2.0 for Bob, Q1 6:00.'], n
+print('an extra point brings him up a point, which is not news; missing the next one is, and the card says which kick')
+assert not E4.tick(K + 30 * MIN, day(2, '10:00'), below(dict(up, k1=-1.0)), kick_stats(fgmiss=2, xpm=1))
+n = E4.tick(K + 35 * MIN, day(2, '5:00'), below(dict(up, k1=-2.0)), kick_stats(fgmiss=2, xpm=1, xpmiss=1))
+assert [(e['kind'], e['text'], e['why']) for e in n] == [('negative', 'Kit Kicker misses an extra point and drops to -2.0 for Bob, Q2 5:00.', 'Missed extra point')], n
+print('the third and fourth quarter lines carry his real number, not zero')
+late2 = kick_stats(fgmiss=2, xpm=1, xpmiss=1)
+n = E4.tick(K + 75 * MIN, day(3, '15:00'), below(dict(up, k1=-2.0)), late2)
+assert [(e['kind'], e['text']) for e in n] == [('watch', 'Kit Kicker still at -2.0 for Bob, Q3 15:00.')], n
+n = E4.tick(K + 110 * MIN, day(4, '14:50'), below(dict(up, k1=-2.0)), late2)
+assert [(e['kind'], e['text']) for e in n] == [('warning', 'Warning: Kit Kicker is at -2.0 for Bob with the game nearly done.')], n
+print('a second engine picking up the saved state does not say any of it again')
+E5 = Engine(12, W, copy.deepcopy(E4.s), copy.deepcopy(E4.feed()))
+assert not E5.tick(K + 111 * MIN, day(4, '13:50'), below(dict(up, k1=-2.0)), late2)
+print('a field goal gets him off zero; two more misses put him back under, and that is news again')
+n = E4.tick(K + 115 * MIN, day(4, '9:00'), below(dict(up, k1=1.0)), kick_stats(fgmiss=2, xpm=1, xpmiss=1, fgm=1))
+assert [e['kind'] for e in n] == ['cleared', 'averted'], n
+n = E4.tick(K + 125 * MIN, day(4, '3:00'), below(dict(up, k1=-1.0)), kick_stats(fgmiss=4, xpm=1, xpmiss=1, fgm=1))
+assert [(e['kind'], e['text']) for e in n] == [('negative', 'Kit Kicker misses a field goal and drops to -1.0 for Bob, Q4 3:00.'),
+                                               ('warning', 'Warning: Kit Kicker is at -1.0 for Bob with the game nearly done.')], n
+print('after the final a lower number is the Ice call\'s business, not a card of its own')
+over4 = kick_stats(fgmiss=5, xpm=1, xpmiss=1, fgm=1)
+assert not E4.tick(K + 150 * MIN, day(4, '0:00', over=True), below(dict(up, k1=-2.0)), over4)
+n = E4.tick(K + 152 * MIN, day(4, '0:00', over=True), below(dict(up, k1=-2.0)), over4)
+assert [(e['kind'], e['text']) for e in n] == [('confirmed', 'Bob is Iced. Kit Kicker finished at -2.0.')], n
+
+print('an interception, a lost fumble, and a back who just lost yards: each says what it knows')
+E6 = Engine(12, W)
+E6.tick(K - 20 * MIN, sched(game('BBB', 'AAA', K)), below({}), [])
+slips = [stat('q1', 'AAA', 'QB', pass_int=1), stat('r1', 'AAA', 'RB', fum_lost=1), stat('r2', 'AAA', 'RB', rush_att=2, rush_yd=-3)]
+def six(q1, r2, r1, d=10.0):
+    return below({'r1': r1, 'k1': 3.0, 'BBB': d}, {'q1': q1, 'r2': r2, 'w1': 40.0})
+n = E6.tick(K + 2 * MIN, day(1, '13:00'), six(-0.8, -0.3, -1.6), slips)
+assert [(e['text'], e['why']) for e in n] == [('Quinn One throws an interception and drops to -0.8 for Ann, Q1 13:00.', 'Interception'),
+                                              ('Ray Backup drops to -0.3 for Ann, Q1 13:00.', ''),
+                                              ('Rex Lead loses a fumble and drops to -1.6 for Bob, Q1 13:00.', 'Fumble lost')], n
+print('a dip that early still gets its off-zero line when he climbs out')
+n = E6.tick(K + 4 * MIN, day(1, '11:00'), six(-0.8, 0.9, -1.6), slips)
+assert [(e['kind'], e['text']) for e in n] == [('cleared', 'Ray Backup climbs off zero for Ann.')], n
+print('a mistake from earlier in the game is not blamed for a later dip')
+n = E6.tick(K + 30 * MIN, day(2, '10:00'), six(1.5, 0.9, 2.0), slips)
+assert sorted(e['kind'] for e in n) == ['cleared', 'cleared'], n
+n = E6.tick(K + 40 * MIN, day(2, '2:00'), six(1.5, 0.9, -0.4), slips)
+assert [(e['text'], e['why']) for e in n] == [('Rex Lead drops to -0.4 for Bob, Q2 2:00.', '')], n
+n = E6.tick(K + 60 * MIN, day(2, '0:00', half=True), six(1.5, 0.9, 2.0), slips)
+assert [e['kind'] for e in n] == ['cleared'], n
+print('a defense that drops under zero in the third quarter gets the card, not a "still at" line on top of it')
+dstats = slips + [stat('BBB', 'BBB', 'DEF', pts_allow=35, sack=1)]
+n = E6.tick(K + 90 * MIN, day(3, '4:00'), six(1.5, 0.9, 2.0, -3.0), dstats)
+assert [(e['kind'], e['text'], e['why']) for e in n] == [('negative', 'BBB DEF has allowed 35 points and drops to -3.0 for Bob, Q3 4:00.', 'Points allowed')], n
+assert 'watch' in E6.s['flags']['Bob|BBB']['said']
+print('the fourth quarter warning still follows')
+n = E6.tick(K + 110 * MIN, day(4, '14:00'), six(1.5, 0.9, 2.0, -3.0), dstats)
+assert [(e['kind'], e['text']) for e in n] == [('warning', 'Warning: BBB DEF is at -3.0 for Bob with the game nearly done.')], n
+
+print('after a long gap the card is written without a game clock, like everything else that was missed')
+keep_gap = engine.LATE_GAP
+engine.LATE_GAP = 10 * MIN
+E7 = Engine(12, W)
+E7.tick(K - 20 * MIN, sched(game('BBB', 'AAA', K)), below({}), [])
+E7.tick(K + 1 * MIN, day(1, '14:00'), below(dict(up, k1=0)), [])
+n = E7.tick(K + 40 * MIN, day(2, '6:00'), below(dict(up, k1=-1.0)), kick_stats(fgmiss=1))
+engine.LATE_GAP = keep_gap
+assert [(e['kind'], e['text'], e['g']) for e in n] == [('negative', 'Kit Kicker misses a field goal and drops to -1.0 for Bob.', '')], n
+print('below-zero checks passed')
+
 # ---- the live runner's decision to stay up or stop ----
 import live
 H, M = 3600000, 60000
