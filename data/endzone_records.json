@@ -1,7 +1,7 @@
 {
 "season": "2026",
 "first_season": "2023",
-"through_week": 11,
+"through_week": 12,
 "week_owner": [
 {
 "n": 13,
@@ -104,6 +104,38 @@
 ]
 },
 {
+"n": 12,
+"owner": "Ty",
+"season": "2026",
+"week": 12,
+"scorers": [
+[
+"Chris Rodriguez Jr.",
+3
+],
+[
+"Javonte Williams",
+3
+],
+[
+"PIT DEF",
+2
+],
+[
+"Rome Odunze",
+2
+],
+[
+"Kyren Williams",
+1
+],
+[
+"Trevor Lawrence",
+1
+]
+]
+},
+{
 "n": 11,
 "owner": "Brad",
 "season": "2023",
@@ -127,38 +159,6 @@
 ],
 [
 "Stefon Diggs",
-1
-]
-]
-},
-{
-"n": 11,
-"owner": "Ty",
-"season": "2024",
-"week": 11,
-"scorers": [
-[
-"Joe Mixon",
-3
-],
-[
-"Cooper Kupp",
-2
-],
-[
-"Saquon Barkley",
-2
-],
-[
-"Brock Purdy",
-2
-],
-[
-"De'Von Achane",
-1
-],
-[
-"HOU DEF",
 1
 ]
 ]
@@ -242,7 +242,7 @@
 ],
 "lifetime": {
 "Ian": {
-"tds": 314,
+"tds": 318,
 "shutouts": 0,
 "top": 11,
 "haul": 11,
@@ -251,13 +251,13 @@
 "cooler": 6,
 "kicked": 5,
 "vulture": 5,
-"hat": 15,
+"hat": 16,
 "slam": 8,
 "fist": 1,
 "six": 1
 },
 "Tanner": {
-"tds": 280,
+"tds": 283,
 "shutouts": 1,
 "top": 8,
 "haul": 8,
@@ -272,7 +272,7 @@
 "six": 0
 },
 "Brad": {
-"tds": 276,
+"tds": 280,
 "shutouts": 0,
 "top": 4,
 "haul": 6,
@@ -281,13 +281,13 @@
 "cooler": 9,
 "kicked": 5,
 "vulture": 9,
-"hat": 19,
+"hat": 20,
 "slam": 1,
 "fist": 1,
 "six": 0
 },
 "Will": {
-"tds": 267,
+"tds": 273,
 "shutouts": 1,
 "top": 6,
 "haul": 5,
@@ -302,44 +302,44 @@
 "six": 0
 },
 "Craig": {
-"tds": 281,
+"tds": 283,
 "shutouts": 0,
 "top": 7,
 "haul": 4,
 "low": 3,
 "shut": 0,
-"cooler": 7,
+"cooler": 8,
 "kicked": 3,
-"vulture": 5,
+"vulture": 6,
 "hat": 14,
 "slam": 4,
 "fist": 3,
 "six": 0
 },
 "Ty": {
-"tds": 307,
+"tds": 311,
 "shutouts": 0,
 "top": 7,
-"haul": 7,
+"haul": 8,
 "low": 4,
 "shut": 0,
 "cooler": 2,
 "kicked": 6,
-"vulture": 3,
-"hat": 21,
+"vulture": 4,
+"hat": 23,
 "slam": 5,
 "fist": 0,
 "six": 0
 },
 "Hayden": {
-"tds": 276,
+"tds": 279,
 "shutouts": 0,
 "top": 10,
 "haul": 1,
 "low": 4,
 "shut": 0,
 "cooler": 7,
-"kicked": 9,
+"kicked": 10,
 "vulture": 5,
 "hat": 12,
 "slam": 10,
@@ -347,11 +347,11 @@
 "six": 1
 },
 "PJ": {
-"tds": 235,
+"tds": 236,
 "shutouts": 0,
 "top": 4,
 "haul": 2,
-"low": 8,
+"low": 9,
 "shut": 0,
 "cooler": 11,
 "kicked": 7,
@@ -362,7 +362,7 @@
 "six": 0
 },
 "Ethan": {
-"tds": 259,
+"tds": 260,
 "shutouts": 0,
 "top": 6,
 "haul": 4,
@@ -377,7 +377,7 @@
 "six": 0
 },
 "Sko": {
-"tds": 272,
+"tds": 273,
 "shutouts": 1,
 "top": 8,
 "haul": 9,
@@ -392,22 +392,22 @@
 "six": 1
 },
 "John T": {
-"tds": 295,
+"tds": 301,
 "shutouts": 0,
-"top": 11,
+"top": 12,
 "haul": 6,
 "low": 3,
 "shut": 0,
 "cooler": 1,
-"kicked": 6,
+"kicked": 7,
 "vulture": 6,
 "hat": 10,
-"slam": 10,
+"slam": 11,
 "fist": 2,
 "six": 0
 },
 "Pelan": {
-"tds": 312,
+"tds": 313,
 "shutouts": 0,
 "top": 10,
 "haul": 3,
@@ -416,101 +416,101 @@
 "cooler": 16,
 "kicked": 7,
 "vulture": 9,
-"hat": 17,
+"hat": 18,
 "slam": 6,
 "fist": 3,
 "six": 0
 }
 },
 "season_tds": {
-"Ian": 75,
-"Tanner": 83,
-"Brad": 63,
-"Will": 56,
-"Craig": 52,
-"Ty": 73,
-"Hayden": 69,
-"PJ": 55,
-"Ethan": 52,
-"Sko": 49,
-"John T": 55,
-"Pelan": 75
+"Ian": 79,
+"Tanner": 86,
+"Brad": 67,
+"Will": 62,
+"Craig": 54,
+"Ty": 77,
+"Hayden": 72,
+"PJ": 56,
+"Ethan": 53,
+"Sko": 50,
+"John T": 61,
+"Pelan": 76
 },
 "season_ledger": {
 "Ian": {
-"total": 75,
-"pts": 398.0,
-"QB": 27,
-"RB": 29,
+"total": 79,
+"pts": 418.0,
+"QB": 29,
+"RB": 31,
 "WR": 16,
 "TE": 3,
 "K": 0,
 "DEF": 0
 },
 "Tanner": {
-"total": 83,
-"pts": 452.0,
+"total": 86,
+"pts": 470.0,
 "QB": 24,
-"RB": 35,
-"WR": 19,
+"RB": 36,
+"WR": 21,
 "TE": 5,
 "K": 0,
 "DEF": 0
 },
 "Brad": {
-"total": 63,
-"pts": 342.0,
+"total": 67,
+"pts": 366.0,
 "QB": 19,
-"RB": 25,
+"RB": 28,
 "WR": 13,
-"TE": 5,
+"TE": 6,
 "K": 0,
 "DEF": 1
 },
 "Will": {
-"total": 56,
-"pts": 298.0,
-"QB": 23,
-"RB": 13,
+"total": 62,
+"pts": 332.0,
+"QB": 24,
+"RB": 18,
 "WR": 15,
 "TE": 4,
 "K": 0,
 "DEF": 1
 },
 "Craig": {
-"total": 52,
-"pts": 276.0,
+"total": 54,
+"pts": 288.0,
 "QB": 21,
-"RB": 17,
+"RB": 19,
 "WR": 9,
 "TE": 5,
 "K": 0,
 "DEF": 0
 },
 "Ty": {
-"total": 73,
-"pts": 392.0,
-"QB": 23,
-"RB": 27,
+"total": 77,
+"pts": 416.0,
+"QB": 24,
+"RB": 30,
 "WR": 17,
 "TE": 3,
 "K": 0,
 "DEF": 3
 },
 "Hayden": {
-"total": 69,
-"pts": 350.0,
-"QB": 36,
-"RB": 19,
+"total": 72,
+"pts": 366.0,
+"QB": 38,
+"RB": 20,
 "WR": 10,
 "TE": 4,
 "K": 0,
 "DEF": 0
 },
 "PJ": {
-"total": 55,
-"pts": 282.0,
-"QB": 26,
+"total": 56,
+"pts": 286.0,
+"QB": 27,
 "RB": 9,
 "WR": 10,
 "TE": 9,
@@ -518,19 +518,19 @@
 "DEF": 1
 },
 "Ethan": {
-"total": 52,
-"pts": 284.0,
+"total": 53,
+"pts": 290.0,
 "QB": 16,
 "RB": 14,
 "WR": 15,
-"TE": 5,
+"TE": 6,
 "K": 0,
 "DEF": 2
 },
 "Sko": {
-"total": 49,
-"pts": 260.0,
-"QB": 18,
+"total": 50,
+"pts": 264.0,
+"QB": 19,
 "RB": 13,
 "WR": 14,
 "TE": 4,
@@ -538,82 +538,82 @@
 "DEF": 0
 },
 "John T": {
-"total": 55,
-"pts": 300.0,
+"total": 61,
+"pts": 336.0,
 "QB": 27,
-"RB": 13,
-"WR": 9,
-"TE": 5,
+"RB": 17,
+"WR": 10,
+"TE": 6,
 "K": 0,
 "DEF": 1
 },
 "Pelan": {
-"total": 75,
-"pts": 396.0,
+"total": 76,
+"pts": 402.0,
 "QB": 31,
 "RB": 18,
 "WR": 17,
-"TE": 8,
+"TE": 9,
 "K": 0,
 "DEF": 1
 }
 },
 "season_by": {
 "2026": {
-"Ian": 72,
-"Tanner": 82,
-"Brad": 61,
-"Will": 56,
-"Craig": 51,
-"Ty": 65,
-"Hayden": 68,
-"PJ": 55,
-"Ethan": 51,
-"Sko": 47,
-"John T": 54,
-"Pelan": 70
+"Ian": 79,
+"Tanner": 86,
+"Brad": 67,
+"Will": 62,
+"Craig": 54,
+"Ty": 77,
+"Hayden": 72,
+"PJ": 56,
+"Ethan": 53,
+"Sko": 50,
+"John T": 61,
+"Pelan": 76
 },
 "2025": {
-"PJ": 67,
-"Ty": 70,
-"Brad": 71,
 "Tanner": 65,
-"Craig": 74,
+"PJ": 67,
+"Sko": 70,
 "Pelan": 71,
-"Ian": 78,
-"John T": 83,
 "Hayden": 67,
-"Ethan": 85,
+"Brad": 71,
 "Will": 83,
-"Sko": 70
+"Ty": 70,
+"Ethan": 85,
+"John T": 83,
+"Ian": 78,
+"Craig": 74
 },
 "2024": {
-"PJ": 60,
-"Ty": 86,
-"Brad": 67,
 "Tanner": 57,
-"Craig": 84,
+"PJ": 60,
+"Sko": 82,
 "Pelan": 83,
-"Ian": 84,
-"John T": 77,
 "Hayden": 67,
-"Ethan": 64,
+"Brad": 67,
 "Will": 61,
-"Sko": 82
+"Ty": 86,
+"Ethan": 64,
+"John T": 77,
+"Ian": 84,
+"Craig": 84
 },
 "2023": {
-"PJ": 53,
-"Ty": 78,
-"Brad": 75,
 "Tanner": 75,
-"Craig": 71,
+"PJ": 53,
+"Sko": 71,
 "Pelan": 83,
-"Ian": 77,
-"John T": 80,
 "Hayden": 73,
-"Ethan": 58,
+"Brad": 75,
 "Will": 67,
-"Sko": 71
+"Ty": 78,
+"Ethan": 58,
+"John T": 80,
+"Ian": 77,
+"Craig": 71
 }
 }
 }
