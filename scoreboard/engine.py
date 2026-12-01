@@ -155,7 +155,7 @@ class Engine:
             if f['long']:
                 fl.append('40+ yards')
             if f['first']:
-                fl.append('first score of the game')
+                fl.append('first touchdown of the game')
             if scorer and live and first_scorer_of_week:
                 fl.append('first of the week')
                 first_scorer_of_week = False

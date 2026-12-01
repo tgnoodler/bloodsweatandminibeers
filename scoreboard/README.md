@@ -49,7 +49,7 @@ those two files on every run, so they cannot be fixed in place from here.
 
 ## The rules the engine applies
 
-- **Touchdown:** a starter's touchdown count goes up in Sleeper's stats. Tags: 40+ yards, first score of the game
+- **Touchdown:** a starter's touchdown count goes up in Sleeper's stats. Tags: 40+ yards, first touchdown of the game
   (Sleeper's own flag), first of the week, hat trick / grand slam / fistful (3 / 4 / 5 by one player), vulture (a
   back who is not his team's lead rusher in that game), off the schneid (an owner's first of the week, in the 4th
   quarter), garbage time (4th quarter, 22 or more apart).

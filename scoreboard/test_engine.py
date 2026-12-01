@@ -66,7 +66,7 @@ n = tick(6, sched(game('BBB', 'AAA', K, 1, '9:30', 0, 6)), lineups({'q1': 5.8, '
 td = [e for e in n if e['kind'] == 'td']
 assert len(td) == 2 and all(e['n'] == 2 for e in td)
 catch = [e for e in td if e['id'] == 'w1'][0]; throw = [e for e in td if e['id'] == 'q1'][0]
-assert catch['text'] == 'Wes Wide catches a touchdown for Ann, 40+ yards, first score of the game, first of the week. AAA 6, BBB 0, Q1 9:30.', catch['text']
+assert catch['text'] == 'Wes Wide catches a touchdown for Ann, 40+ yards, first touchdown of the game, first of the week. AAA 6, BBB 0, Q1 9:30.', catch['text']
 assert throw['text'] == 'Quinn One throws a touchdown for Ann, 40+ yards. AAA 6, BBB 0, Q1 9:30.', throw['text']
 assert catch['d'] == '40+ yard catch' and catch['sc'] == 'AAA 6, BBB 0' and catch['g'] == 'Q1 9:30'
 print('late first quarter: starters still at zero go on the radar quietly; the backup back vultures one')
