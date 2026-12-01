@@ -96,4 +96,30 @@ for label in both:
     assert card[label] == ladder[label] or (card[label], ladder[label]) in SAME_COUNT, \
         '%s: the Record Book card counts "%s", the Front Office next four counts "%s"' % (label, card[label], ladder[label])
 print('the Front Office next four come from the same counts as the Record Book cards')
+
+# The Record Book's touchdown count (home/build/endzone.py). A team defense's touchdowns include its returns: Sleeper
+# files a defense's kick, punt and blocked-kick return touchdowns under def_st_td and never puts st_td on a defense.
+# endzone.py is one long script that reads Sleeper as it loads, so only the functions that hold the rule are run here.
+import ast
+want = ('tds', 'tdpts', 'td_kinds', 'kinds_of')
+rule = [n for n in ast.parse(open(os.path.join(HOME_BUILD, 'endzone.py')).read()).body if isinstance(n, ast.FunctionDef) and n.name in want]
+assert sorted(n.name for n in rule) == sorted(want), [n.name for n in rule]
+POS = {'MIN': 'DEF', 'qb': 'QB', 'wr': 'WR'}
+ez = {'ppos': lambda pid: POS[pid], 'STATS': {},
+      '_SCORE': {'def_td': 6.0, 'def_st_td': 6.0, 'st_td': 6.0, 'pass_td': 4.0, 'rush_td': 6.0, 'rec_td': 6.0}}
+exec(compile(ast.Module(body=rule, type_ignores=[]), 'endzone.py', 'exec'), ez)
+ret = {'def_st_td': 1.0, 'td': 4.0, 'pts_std': 19.0}             # Minnesota's defense, Week 12 of 2026, as Sleeper has it
+assert ez['tds']('MIN', ret) == 1, ez['tds']('MIN', ret)
+assert ez['tdpts']('MIN', ret) == 6, ez['tdpts']('MIN', ret)
+assert ez['td_kinds']('MIN', ret) == ['1 return'], ez['td_kinds']('MIN', ret)
+both_ways = {'def_td': 1.0, 'def_st_td': 2.0, 'kr_td': 1.0, 'pr_td': 1.0, 'rush_td': 2.0}     # the team's own lines are not counted twice
+assert ez['tds']('MIN', both_ways) == 3 and ez['tdpts']('MIN', both_ways) == 18
+assert ez['td_kinds']('MIN', both_ways) == ['1 defensive', '2 return']
+ez['STATS']['MIN'] = both_ways
+assert ez['kinds_of']('MIN') == {'def': 1, 'ret': 2, 'long': 0, 'first': 0}, ez['kinds_of']('MIN')
+assert ez['tds']('MIN', {'def_td': 2.0}) == 2 and ez['tds']('MIN', {}) == 0
+# everyone else is counted as before: a passing touchdown is the quarterback's alone, a player's own return is his
+assert ez['tds']('qb', {'pass_td': 3.0, 'rush_td': 1.0}) == 4 and ez['tdpts']('qb', {'pass_td': 3.0, 'rush_td': 1.0}) == 18
+assert ez['tds']('wr', {'pass_td': 1.0, 'rec_td': 2.0, 'kr_td': 1.0}) == 3
+print('a defense is credited with its return touchdowns')
 print('\nall build checks passed')

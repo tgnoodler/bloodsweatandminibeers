@@ -28,9 +28,10 @@ def pteam(i): return i if ppos(i) == 'DEF' else P.get(i, {}).get('team')
 POS_ORDER = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF']
 
 def tds(pid, st):
-    """Touchdowns credited to a starter under the league's End Zone rule."""
+    """Touchdowns credited to a starter under the league's End Zone rule. A defense gets its own scores and its
+    returns: Sleeper files a team defense's kick, punt and blocked-kick returns under def_st_td, never st_td."""
     n = lambda k: int(st.get(k) or 0); pos = ppos(pid)
-    if pos == 'DEF': return n('def_td') + n('st_td')
+    if pos == 'DEF': return n('def_td') + n('def_st_td')
     own = n('rush_td') + n('rec_td') + n('kr_td') + n('pr_td')
     return own + (n('pass_td') if pos == 'QB' else 0)
 try: _SCORE = json.load(open(os.path.join(ROOT, 'data', 'raw', 'league.json')))['scoring_settings']
@@ -38,13 +39,13 @@ except Exception: _SCORE = {}
 def tdpts(pid, st):
     """Fantasy points a starter's touchdowns were worth, under the same rule the End Zone counts them by."""
     n = lambda k: int(st.get(k) or 0); v = lambda k, d=6: _SCORE.get(k, d); pos = ppos(pid)
-    if pos == 'DEF': return n('def_td') * v('def_td') + n('st_td') * v('st_td')
+    if pos == 'DEF': return n('def_td') * v('def_td') + n('def_st_td') * v('def_st_td')
     return n('rush_td') * v('rush_td') + n('rec_td') * v('rec_td') + (n('kr_td') + n('pr_td')) * v('st_td') + (n('pass_td') * v('pass_td', 4) if pos == 'QB' else 0)
 def td_kinds(pid, st):
     n = lambda k: int(st.get(k) or 0); pos = ppos(pid); out = []
     if pos == 'DEF':
         if n('def_td'): out.append(f'{n("def_td")} defensive')
-        if n('st_td'): out.append(f'{n("st_td")} return')
+        if n('def_st_td'): out.append(f'{n("def_st_td")} return')
         return out
     if pos == 'QB' and n('pass_td'): out.append(f'{n("pass_td")} passing')
     if n('rush_td'): out.append(f'{n("rush_td")} rushing')
@@ -165,7 +166,7 @@ KIND = {'pass': ('&#127919;', 'Passing'), 'rush': ('&#127939;', 'Rushing'), 'rec
 TIER_TAG = {3: ('&#127913;', 'Hat trick'), 4: ('&#9918;', 'Grand slam'), 5: ('&#9994;', 'Fistful'), 6: ('&#127866;', 'Six-pack')}
 def kinds_of(pid):
     st = STATS.get(pid) or {}; n = lambda k: int(st.get(k) or 0); pos = ppos(pid)
-    if pos == 'DEF': return {'def': n('def_td'), 'ret': n('st_td'), 'long': 0, 'first': 0}
+    if pos == 'DEF': return {'def': n('def_td'), 'ret': n('def_st_td'), 'long': 0, 'first': 0}
     return {'pass': n('pass_td') if pos == 'QB' else 0, 'rush': n('rush_td'), 'rec': n('rec_td'), 'ret': n('kr_td') + n('pr_td'),
             'long': n('pass_td_40p') + n('rec_td_40p') + (1 if n('rush_td_lng') >= 40 else 0), 'first': n('first_td')}
 for o in board:
