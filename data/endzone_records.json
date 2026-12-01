@@ -242,14 +242,14 @@
 ],
 "lifetime": {
 "Ian": {
-"tds": 318,
+"tds": 319,
 "shutouts": 0,
 "top": 11,
 "haul": 11,
 "low": 4,
 "shut": 0,
 "cooler": 6,
-"kicked": 5,
+"kicked": 4,
 "vulture": 5,
 "hat": 16,
 "slam": 8,
@@ -257,13 +257,13 @@
 "six": 1
 },
 "Tanner": {
-"tds": 283,
+"tds": 288,
 "shutouts": 1,
 "top": 8,
 "haul": 8,
 "low": 6,
 "shut": 1,
-"cooler": 3,
+"cooler": 2,
 "kicked": 7,
 "vulture": 7,
 "hat": 19,
@@ -287,14 +287,14 @@
 "six": 0
 },
 "Will": {
-"tds": 273,
+"tds": 277,
 "shutouts": 1,
 "top": 6,
 "haul": 5,
 "low": 7,
 "shut": 1,
 "cooler": 4,
-"kicked": 2,
+"kicked": 3,
 "vulture": 8,
 "hat": 14,
 "slam": 4,
@@ -302,14 +302,14 @@
 "six": 0
 },
 "Craig": {
-"tds": 283,
+"tds": 284,
 "shutouts": 0,
 "top": 7,
 "haul": 4,
 "low": 3,
 "shut": 0,
 "cooler": 8,
-"kicked": 3,
+"kicked": 2,
 "vulture": 6,
 "hat": 14,
 "slam": 4,
@@ -317,11 +317,11 @@
 "six": 0
 },
 "Ty": {
-"tds": 311,
+"tds": 312,
 "shutouts": 0,
 "top": 7,
-"haul": 8,
-"low": 4,
+"haul": 7,
+"low": 5,
 "shut": 0,
 "cooler": 2,
 "kicked": 6,
@@ -332,7 +332,7 @@
 "six": 0
 },
 "Hayden": {
-"tds": 279,
+"tds": 283,
 "shutouts": 0,
 "top": 10,
 "haul": 1,
@@ -347,13 +347,13 @@
 "six": 1
 },
 "PJ": {
-"tds": 236,
+"tds": 238,
 "shutouts": 0,
 "top": 4,
 "haul": 2,
 "low": 9,
 "shut": 0,
-"cooler": 11,
+"cooler": 10,
 "kicked": 7,
 "vulture": 0,
 "hat": 15,
@@ -362,11 +362,11 @@
 "six": 0
 },
 "Ethan": {
-"tds": 260,
+"tds": 262,
 "shutouts": 0,
 "top": 6,
 "haul": 4,
-"low": 6,
+"low": 7,
 "shut": 0,
 "cooler": 8,
 "kicked": 6,
@@ -377,14 +377,14 @@
 "six": 0
 },
 "Sko": {
-"tds": 273,
+"tds": 277,
 "shutouts": 1,
 "top": 8,
 "haul": 9,
-"low": 12,
+"low": 11,
 "shut": 1,
-"cooler": 10,
-"kicked": 6,
+"cooler": 9,
+"kicked": 5,
 "vulture": 8,
 "hat": 10,
 "slam": 5,
@@ -392,13 +392,13 @@
 "six": 1
 },
 "John T": {
-"tds": 301,
+"tds": 302,
 "shutouts": 0,
 "top": 12,
 "haul": 6,
-"low": 3,
+"low": 2,
 "shut": 0,
-"cooler": 1,
+"cooler": 0,
 "kicked": 7,
 "vulture": 6,
 "hat": 10,
@@ -407,10 +407,10 @@
 "six": 0
 },
 "Pelan": {
-"tds": 313,
+"tds": 318,
 "shutouts": 0,
 "top": 10,
-"haul": 3,
+"haul": 5,
 "low": 5,
 "shut": 0,
 "cooler": 16,
@@ -424,17 +424,17 @@
 },
 "season_tds": {
 "Ian": 79,
-"Tanner": 86,
+"Tanner": 88,
 "Brad": 67,
 "Will": 62,
 "Craig": 54,
 "Ty": 77,
 "Hayden": 72,
-"PJ": 56,
+"PJ": 57,
 "Ethan": 53,
 "Sko": 50,
 "John T": 61,
-"Pelan": 76
+"Pelan": 78
 },
 "season_ledger": {
 "Ian": {
@@ -448,14 +448,14 @@
 "DEF": 0
 },
 "Tanner": {
-"total": 86,
-"pts": 470.0,
+"total": 88,
+"pts": 482.0,
 "QB": 24,
 "RB": 36,
 "WR": 21,
 "TE": 5,
 "K": 0,
-"DEF": 0
+"DEF": 2
 },
 "Brad": {
 "total": 67,
@@ -508,14 +508,14 @@
 "DEF": 0
 },
 "PJ": {
-"total": 56,
-"pts": 286.0,
+"total": 57,
+"pts": 292.0,
 "QB": 27,
 "RB": 9,
 "WR": 10,
 "TE": 9,
 "K": 0,
-"DEF": 1
+"DEF": 2
 },
 "Ethan": {
 "total": 53,
@@ -548,72 +548,72 @@
 "DEF": 1
 },
 "Pelan": {
-"total": 76,
-"pts": 402.0,
+"total": 78,
+"pts": 414.0,
 "QB": 31,
 "RB": 18,
 "WR": 17,
 "TE": 9,
 "K": 0,
-"DEF": 1
+"DEF": 3
 }
 },
 "season_by": {
 "2026": {
 "Ian": 79,
-"Tanner": 86,
+"Tanner": 88,
 "Brad": 67,
 "Will": 62,
 "Craig": 54,
 "Ty": 77,
 "Hayden": 72,
-"PJ": 56,
+"PJ": 57,
 "Ethan": 53,
 "Sko": 50,
 "John T": 61,
-"Pelan": 76
+"Pelan": 78
 },
 "2025": {
-"Tanner": 65,
-"PJ": 67,
-"Sko": 70,
-"Pelan": 71,
-"Hayden": 67,
-"Brad": 71,
-"Will": 83,
-"Ty": 70,
-"Ethan": 85,
+"Tanner": 67,
 "John T": 83,
+"Pelan": 73,
+"Will": 84,
+"Ty": 71,
+"PJ": 68,
+"Sko": 72,
 "Ian": 78,
-"Craig": 74
+"Craig": 74,
+"Brad": 71,
+"Ethan": 86,
+"Hayden": 69
 },
 "2024": {
-"Tanner": 57,
-"PJ": 60,
-"Sko": 82,
+"Tanner": 58,
+"John T": 78,
 "Pelan": 83,
-"Hayden": 67,
-"Brad": 67,
-"Will": 61,
+"Will": 63,
 "Ty": 86,
+"PJ": 60,
+"Sko": 84,
+"Ian": 85,
+"Craig": 84,
+"Brad": 67,
 "Ethan": 64,
-"John T": 77,
-"Ian": 84,
-"Craig": 84
+"Hayden": 68
 },
 "2023": {
 "Tanner": 75,
+"John T": 80,
+"Pelan": 84,
+"Will": 68,
+"Ty": 78,
 "PJ": 53,
 "Sko": 71,
-"Pelan": 83,
-"Hayden": 73,
-"Brad": 75,
-"Will": 67,
-"Ty": 78,
-"Ethan": 58,
-"John T": 80,
 "Ian": 77,
-"Craig": 71
+"Craig": 72,
+"Brad": 75,
+"Ethan": 59,
+"Hayden": 74
 }
 }
 }
