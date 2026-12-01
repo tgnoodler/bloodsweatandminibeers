@@ -651,7 +651,7 @@ def enrich_records(h):
         specs.append(('Most touchdowns in a season', [{'v': v, 'who': o, 'sn': str(sn), 'wk': 0} for sn, d in EZR.get('season_by', {}).items() for o, v in d.items()], True, ival, 1))
         life = EZR.get('lifetime', {})
         specs.append(('Most 3-touchdown games by a starter', [{'v': sum(d.get(k, 0) for k in ('hat', 'slam', 'fist', 'six')), 'who': o, 'sn': '', 'wk': 0} for o, d in life.items()], True, ival, 1))   # three, four, five and six
-        for lab, key in (('Most touchdowns, all time', 'tds'), ('Most weeks with the most touchdowns', 'top'), ('Most weeks with the most touchdowns left on the bench', 'cooler'),
+        for lab, key in (('Most touchdowns, all time', 'tds'), ('Most weeks with the most touchdowns', 'haul'), ('Most weeks with the most touchdowns left on the bench', 'cooler'),
                          ('Most times kicked to death', 'kicked'), ('Most weeks with the fewest touchdowns', 'low'), ('Most weeks without a touchdown', 'shut')):
             specs.append((lab, [{'v': d.get(key, 0), 'who': o, 'sn': '', 'wk': 0} for o, d in life.items()], True, ival, 1))
     def lineup(r):

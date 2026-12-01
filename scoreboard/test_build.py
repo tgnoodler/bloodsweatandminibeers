@@ -79,4 +79,21 @@ with tempfile.TemporaryDirectory() as tmp:
         print('links point at the cloud pages and the newest issue')
     finally:
         os.chdir(here)
+
+# The Front Office adds "The next four" under each career touchdown card the Record Book draws, and only when its own
+# top number matches the card's. Both read the owner's lifetime counts in data/endzone_records.json, so a card and its
+# next four have to come from the same count, or the four names belong to a different record.
+import re
+HOME_BUILD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'home', 'build')
+book = open(os.path.join(HOME_BUILD, 'gen3.py')).read(); office = open(os.path.join(HOME_BUILD, 'office.py')).read()
+card = {label: key for key, label in re.findall(r"top_of\('(\w+)', '([^']+)'", book)}
+loop = re.search(r"for lab, key in \((\('Most touchdowns, all time'.*?)\):\n", office, re.S).group(1)
+ladder = dict(re.findall(r"\('([^']+)', '(\w+)'\)", loop))
+both = sorted(set(card) & set(ladder))
+assert 'Most weeks with the most touchdowns' in both and len(both) >= 5, both
+SAME_COUNT = {('shutouts', 'shut')}      # two names endzone.py keeps for one count; they agree once a week is final
+for label in both:
+    assert card[label] == ladder[label] or (card[label], ladder[label]) in SAME_COUNT, \
+        '%s: the Record Book card counts "%s", the Front Office next four counts "%s"' % (label, card[label], ladder[label])
+print('the Front Office next four come from the same counts as the Record Book cards')
 print('\nall build checks passed')
