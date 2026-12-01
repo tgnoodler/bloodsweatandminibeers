@@ -29,7 +29,7 @@ COOL_MS = 12 * 60 * 1000        # and this long after the last one ends, for the
 SETTLE = 40                     # seconds a push is given to finish building on the site before the next one
 PUSH_EVERY_MS = 60 * 1000       # and the least time between our own pushes
 RADAR_EVERY_MS = 60 * 1000      # how often the Ice Radar is rebuilt while this is up
-BEAT_MS = 10 * 60 * 1000        # with nothing to report, still refresh the status this often while games are on
+BEAT_MS = 10 * 60 * 1000        # with nothing new in it, still refresh the status file this often while games are on
 HARD_RUN = MAX_RUN + 29 * 60    # GitHub ends the job at 5 hours 50 minutes whatever it is doing
 RETRY_S = 120                   # after a handover that did not take, keep the watch and try again this much later
 STATS = '/stats/nfl/%s/%d?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K&position[]=DEF'
@@ -156,6 +156,19 @@ def strip(d, *keys):
     return {k: v for k, v in (d or {}).items() if k not in keys}
 
 
+def beat(now, live, E):
+    """While a game is on, keep the 'built' time in status.json no more than BEAT_MS old, whatever else is or is not
+    being pushed: the checker reads it to tell that the watch is alive. It goes by the file's own stamp, not by the
+    time of the last push, which on a night when the Ice Radar is republished every minute is never ten minutes ago.
+    Returns True if it refreshed the stamp."""
+    if not live or now - int((read_json(HERE + 'status.json') or {}).get('built') or 0) < BEAT_MS:
+        return False
+    E.status['built'] = now
+    write_json(HERE + 'status.json', E.status)
+    write_json(HERE + 'state.json', E.s)
+    return True
+
+
 def main():
     once, push = '--once' in sys.argv, '--no-push' not in sys.argv
     started = time.time()
@@ -229,10 +242,7 @@ def main():
                 if strip(E.s, 'last') != strip(read_json(HERE + 'state.json'), 'last'):
                     write_json(HERE + 'state.json', E.s)
                 passes += 1
-                if live and now - last_push >= BEAT_MS:     # a quiet stretch: prove we are still watching
-                    E.status['built'] = now
-                    write_json(HERE + 'status.json', E.status)
-                    write_json(HERE + 'state.json', E.s)
+                if beat(now, live, E):                      # nothing new to report: prove we are still watching
                     print(time.strftime('%H:%M:%S'), 'still watching:', sum(1 for g in games if g['st'] == 1), 'live,', len(E.ev), 'entries')
                 if now - last_push >= PUSH_EVERY_MS and publish(['.'], 'Rundown', push):
                     last_push = now_ms()

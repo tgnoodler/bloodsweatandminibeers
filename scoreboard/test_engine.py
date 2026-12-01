@@ -245,6 +245,27 @@ assert live.plan(now, [g(2, now - 30 * H)], [now + 10 * H], 0)[:2] == (True, 300
 assert live.plan(now, [g(0, now + 40 * H)], [], 0)[0] is False                              # nothing within reach: stop
 assert live.plan(now, [g(2, now - 30 * H)], [now + 60 * H], 0)[0] is False
 
+# ---- the "still watching" stamp ----
+# While a game is on, status.json's 'built' time is what tells the checker the watch is alive. It has to be refreshed
+# every ten minutes whatever else is being pushed: on a night when the Ice Radar is republished every minute, a stamp
+# tied to "time since the last push" never gets refreshed at all (Week 12, Monday night).
+import shutil, tempfile
+class Stub:
+    status, s = {'week': 12, 'built': 0}, {'week': 12, 'last': 0}
+tmp, keep_here = tempfile.mkdtemp(), live.HERE
+live.HERE = tmp + '/'
+stamp = lambda: live.read_json(live.HERE + 'status.json')['built']
+live.write_json(live.HERE + 'status.json', {'week': 12, 'built': now - 11 * M})
+try:
+    assert live.beat(now, True, Stub) and stamp() == now                             # eleven minutes old with a game on: refreshed
+    assert live.read_json(live.HERE + 'state.json') == Stub.s                         # and the engine's state is saved with it
+    assert not live.beat(now + 9 * M, True, Stub) and stamp() == now                 # fresh enough: left alone
+    assert live.beat(now + 10 * M, True, Stub) and stamp() == now + 10 * M
+    assert not live.beat(now + 60 * M, False, Stub) and stamp() == now + 10 * M      # no game on: nothing to prove
+finally:
+    live.HERE = keep_here
+    shutil.rmtree(tmp)
+
 # ---- handing the watch to the next run ----
 def handover(runs, post_fails=False, repo='o/r', token='t'):
     """Run live.hand_over() against a made-up GitHub. runs: what the list of active runs shows on each look."""
