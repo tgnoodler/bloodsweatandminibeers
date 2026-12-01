@@ -1709,5 +1709,18 @@
 "pts": 0,
 "win": "MON NIGHT",
 "game": ""
+},
+{
+"time": "2026-11-30 19:51",
+"clock": "7:51 PM",
+"kind": "adv",
+"owner": "Tanner",
+"id": "6650",
+"player": "Chase McLaughlin",
+"pos": "K",
+"pts": -1.0,
+"win": "MON NIGHT",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
