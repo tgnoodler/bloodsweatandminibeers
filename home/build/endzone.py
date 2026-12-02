@@ -312,7 +312,7 @@ for h in json.load(open(os.path.join(RAW, 'history.json'))):
     first_season = min(first_season, h['season'])
     u = {x['user_id']: DISPLAY.get(x['display_name'], x['display_name']) for x in h['users']}
     rid_owner = {r['roster_id']: u.get(r['owner_id']) for r in h['rosters']}
-    names = [o for o in set(rid_owner.values()) if o]
+    names = sorted(o for o in set(rid_owner.values()) if o)      # a fixed order: a set's own order changes from run to run, and owners level on a mark swapped places
     for w in range(1, int(h.get('playoff_week_start') or 15)):
         mp = os.path.join(HIST, f'{h["season"]}_m{w}.json')
         if not os.path.exists(mp): continue

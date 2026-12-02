@@ -211,4 +211,11 @@ moved = [n for n in ez_top if isinstance(n, ast.If) and 'STATE = ' in seg(n) and
 assert len(moved) == 1 and 'RECORDS_ONLY' in seg(moved[0].test) and "'--week' in sys.argv" in seg(moved[0].test), [seg(n) for n in moved]
 assert "RECORDS_ONLY = bool(os.environ.get('MBM_EZ_RECORDS'))" in ez_src
 print('the end-of-week step writes the touchdown records itself and falls back to the home-build copy')
+
+# endzone.py lists a past season's owners in a fixed order. It took them from a set, whose order changes from one run
+# to the next, so owners level on a mark swapped places in the Front Office's lists from build to build.
+past = [n for n in ast.walk(ast.parse(ez_src)) if isinstance(n, ast.Assign) and seg(n).startswith('names = ') and 'rid_owner' in seg(n)]
+assert len(past) == 1, [seg(n) for n in past]
+assert isinstance(past[0].value, ast.Call) and getattr(past[0].value.func, 'id', '') == 'sorted', 'past seasons\' owners come in no fixed order: ' + seg(past[0])
+print('the touchdown records come out in the same order every run')
 print('\nall build checks passed')
