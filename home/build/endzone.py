@@ -154,8 +154,9 @@ for t in m:
 board = sorted(owners, key=lambda o: (-owners[o]['tds'], -owners[o]['tdpts'], o))   # touchdowns first, then the points they were worth
 
 # ---------------- the ticker: memory between runs ----------------
+RECORDS_ONLY = bool(os.environ.get('MBM_EZ_RECORDS'))   # the end-of-week step (weekend.py): write data/endzone_records.json and stop there
 STATE = os.path.join(ROOT, 'data', 'endzone_state.json'); LOG = os.path.join(ROOT, 'data', 'logs', f'endzone_log_wk{W}.json')
-if '--week' in sys.argv: STATE = '/tmp/endzone_preview_state.json'; LOG = f'/tmp/endzone_preview_log_wk{W}.json'
+if '--week' in sys.argv or RECORDS_ONLY: STATE = '/tmp/endzone_preview_state.json'; LOG = f'/tmp/endzone_preview_log_wk{W}.json'   # neither touches the ticker's own memory
 try: st_ = json.load(open(STATE))
 except Exception: st_ = {}
 if st_.get('week') != W: st_ = {'week': W, 'counts': {}, 'fingerprint': ''}
@@ -340,6 +341,7 @@ if '--week' not in sys.argv:
                'season_ledger': {o: {k: season_tot[o].get(k, 0) for k in ('total', 'pts', 'QB', 'RB', 'WR', 'TE', 'K', 'DEF')} for o in OWNERS.values()},   # this season by position, for the Record Book's End Zone chapter
                'season_by': {k: dict(v) for k, v in season_by.items()}},
               open(os.path.join(ROOT, 'data', 'endzone_records.json'), 'w'), indent=0)
+if RECORDS_ONLY: print('touchdown records written through week %d' % last_scored); sys.exit()
 
 # ---------------- images ----------------
 IMG = os.path.join(HERE, 'photos'); PL = os.path.join(IMG, 'players'); TM = os.path.join(IMG, 'teams')

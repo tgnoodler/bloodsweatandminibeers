@@ -10,6 +10,27 @@ MARK = os.path.join(ROOT, 'data', 'office_week.json'); SEASON = os.path.join(ROO
 def load(p, d=None):
     try: return json.load(open(p))
     except Exception: return d
+def touchdown_records(path, week, write):
+    """Have endzone.py write the touchdown records (`write` runs it) and check they are through `week`. If it fails, or
+    what it leaves does not hold up, the copy that was there before is put back. Returns one line for the log."""
+    try:
+        with open(path, 'rb') as f: before = f.read()
+    except Exception: before = None
+    why = ''
+    try:
+        r = write()
+        if r.returncode: why = 'endzone.py failed: ' + ((r.stdout or '').strip().splitlines() or ['no output'])[-1][:100]
+        else:
+            with open(path) as f: new = json.load(f)
+            if new.get('through_week') != week: why = 'endzone.py wrote them through week %s, not %s' % (new.get('through_week'), week)
+            elif not new.get('lifetime') or not sum((new.get('season_tds') or {}).values()): why = 'endzone.py wrote them with nothing in them'
+    except Exception as e: why = 'endzone.py did not run or left a file that cannot be read: %r' % (e,)
+    if not why: return 'touchdown records: written here through week %d, %d this season' % (week, sum(new['season_tds'].values()))
+    if before is not None:
+        with open(path, 'wb') as f: f.write(before)
+        return 'touchdown records: kept the copy from home-build, because ' + why[:160]
+    if os.path.exists(path): os.remove(path)
+    return 'touchdown records: none, and no copy from home-build to keep, because ' + why[:160]
 RS = load(os.path.join(ROOT, 'data', 'radar_status.json'), {}) or {}; M = load(MARK, {}) or {}; W = int(RS.get('week') or 0)
 cur = (load(os.path.join(ROOT, 'data', 'season.json'), {}) or {}).get('league', {}).get('last_scored_week', 0)
 if not TEST and (not RS.get('over') or W <= max(M.get('week', 0), cur)): print('unchanged'); sys.exit()
@@ -23,6 +44,10 @@ def run(*a):
     return r.stdout
 run(os.path.join(B, 'pull.py')); run(os.path.join(B, 'season.py'))
 if not TEST and (load(SEASON, {}) or {}).get('league', {}).get('last_scored_week', 0) < W: print('weekend: the season file does not have week', W); print('unchanged'); sys.exit()
+# the touchdown records the Record Book and the Front Office read: endzone.py writes them here from the pull above, so they
+# are through this week whether or not the home computer has sent its own copy to home-build. A failure here stops nothing.
+print(touchdown_records(os.path.join(ROOT, 'data', 'endzone_records.json'), W, lambda: subprocess.run(
+    [sys.executable, os.path.join(B, 'endzone.py')], cwd=ROOT, env=dict(env, MBM_EZ_RECORDS='1'), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True, timeout=600)))
 dest = TEST or os.path.join(ROOT, 'site'); tmp = tempfile.mkdtemp(prefix='office-'); import glob
 # the Record Book first (the Front Office carries it), built alone by gen3's MBM_RB switch; the newest editorial file stands in for the week's, which is not written until Wednesday
 eds = sorted(glob.glob(os.path.join(ROOT, 'data', 'editorial', 'editorial_wk*.py')), key=lambda f: int(''.join(c for c in os.path.basename(f) if c.isdigit()) or 0))

@@ -156,4 +156,59 @@ assert '%d' % ordered[0]['v'] == cards['Most touchdowns in a season'][2]        
 nxt = [(r['who'], r['sn'], r['v']) for r in ordered if r['v'] != ordered[0]['v']][:4]
 assert nxt == [('Ian', '2024', 85), ('Will', '2025', 84), ('Craig', '2024', 84), ('Pelan', '2023', 84)], nxt
 print('the season touchdown record shows every tied holder, and its next four are finished seasons')
+
+# The end-of-week step (home/build/weekend.py) has endzone.py write the touchdown records itself, from the pull it has
+# just made, so the Record Book is through the week whether or not the home computer sent its copy to home-build.
+# If that goes wrong in any way the copy that was there is put back and the build carries on with it.
+weekend = open(os.path.join(HOME_BUILD, 'weekend.py')).read()
+wk_fn = [n for n in ast.parse(weekend).body if isinstance(n, ast.FunctionDef) and n.name == 'touchdown_records']
+assert wk_fn, 'weekend.py does not write the touchdown records (no touchdown_records)'
+wk = {'json': json, 'os': os}
+exec(compile(ast.Module(body=wk_fn, type_ignores=[]), 'weekend.py', 'exec'), wk)
+td = wk['touchdown_records']
+class Ran:                                       # what subprocess.run hands back
+    def __init__(self, code, out=''): self.returncode, self.stdout = code, out
+book_of = lambda week, n: {'through_week': week, 'season_tds': {'Ann': n, 'Bob': 1}, 'lifetime': {'Ann': {'tds': n}, 'Bob': {'tds': 1}}}
+with tempfile.TemporaryDirectory() as d:
+    p = os.path.join(d, 'endzone_records.json')
+    def put(x):
+        with open(p, 'w') as f: f.write(x if isinstance(x, str) else json.dumps(x))
+    def got():
+        with open(p) as f: return json.load(f)
+    def writes(x, code=0, out=''):               # an endzone.py that leaves x in the file and exits with code
+        def go(): put(x); return Ran(code, out)
+        return go
+    stale = book_of(12, 798)
+    put(stale); line = td(p, 13, writes(book_of(13, 850)))
+    assert got() == book_of(13, 850) and 'through week 13' in line and '851' in line, line           # it worked: the new records stay
+    put(stale); line = td(p, 13, writes('{"through_w', 1, 'Traceback\nKeyError: 7'))
+    assert got() == stale and 'KeyError: 7' in line and 'home-build' in line, line                   # died after spoiling the file
+    put(stale); line = td(p, 13, writes(book_of(12, 800)))
+    assert got() == stale and 'week 12' in line and 'home-build' in line, line                       # clean exit, wrong week
+    put(stale); line = td(p, 13, writes('{"through_week": 13'))
+    assert got() == stale and 'home-build' in line, line                                             # clean exit, half a file
+    put(stale); line = td(p, 13, writes({'through_week': 13, 'season_tds': {}, 'lifetime': {}}))
+    assert got() == stale and 'home-build' in line, line                                             # clean exit, nothing in it
+    def no_python(): raise OSError('no python here')
+    put(stale); line = td(p, 13, no_python)
+    assert got() == stale and 'no python here' in line, line                                         # could not be run at all
+    os.remove(p); line = td(p, 13, writes('{"thr', 1, 'boom'))
+    assert not os.path.exists(p) and 'boom' in line, line                                            # no copy to fall back on: nothing left behind
+    line = td(p, 13, writes(book_of(13, 5)))
+    assert got() == book_of(13, 5), line                                                             # and no copy is no bar to a good run
+# it runs after the week's pull and season file and before the Record Book is built, in endzone.py's records-only mode
+assert weekend.index("run(os.path.join(B, 'season.py'))") < weekend.index('print(touchdown_records(') < weekend.index("os.path.join(B, 'gen3.py')")
+assert "MBM_EZ_RECORDS='1'" in weekend
+# endzone.py in that mode: it stops as soon as the records are written (no pictures, no page, no status file), and its
+# ticker memory and log go to scratch files, so nothing lands in home/data/logs for the watch to commit
+ez_src = open(os.path.join(HOME_BUILD, 'endzone.py')).read(); ez_top = ast.parse(ez_src).body
+seg = lambda n: ast.get_source_segment(ez_src, n)
+dump = [i for i, n in enumerate(ez_top) if isinstance(n, ast.If) and 'endzone_records.json' in seg(n) and 'json.dump' in seg(n)]
+assert len(dump) == 1, dump
+after = ez_top[dump[0] + 1]
+assert isinstance(after, ast.If) and seg(after.test) == 'RECORDS_ONLY' and 'sys.exit()' in seg(after), seg(after)
+moved = [n for n in ez_top if isinstance(n, ast.If) and 'STATE = ' in seg(n) and 'LOG = ' in seg(n)]
+assert len(moved) == 1 and 'RECORDS_ONLY' in seg(moved[0].test) and "'--week' in sys.argv" in seg(moved[0].test), [seg(n) for n in moved]
+assert "RECORDS_ONLY = bool(os.environ.get('MBM_EZ_RECORDS'))" in ez_src
+print('the end-of-week step writes the touchdown records itself and falls back to the home-build copy')
 print('\nall build checks passed')
