@@ -1164,8 +1164,10 @@ def endzone_records():
         rows += reccard('Most by one starter in a week', who, '; '.join(f'{r["season"]}, wk {r["week"]}' for r in top), wp[0]['n'], any(str(r['season']) == CUR_ for r in top), [hs(r['id'], r['pos'], 30) for r in top], 'star')
     lo = sorted(L, key=lambda o: -L[o]['tds']); span = f'{E["first_season"]} to now'
     rows += row('Most touchdowns, all time', lo[0], span, L[lo[0]]['tds'], False, av(lo[0], 30), 'infinity')
-    sb = E.get('season_by', {}); best = max(((sn, o, n) for sn in sb for o, n in sb[sn].items() if sn != CUR_), key=lambda x: x[2], default=None)
-    if best: rows += row('Most touchdowns in a season', best[1], best[0], best[2], False, av(best[1], 30), 'gem')
+    sb = E.get('season_by', {}); done = [(sn, o, n) for sn in sb for o, n in sb[sn].items() if sn != CUR_]      # finished seasons: the one in play is not a season yet
+    if done:
+        mark = max(n for _, _, n in done); best = sorted(x for x in done if x[2] == mark)      # everyone level on the mark, oldest season first
+        rows += row('Most touchdowns in a season', plist(o for _, o, _ in best), '; '.join(sn for sn, _, _ in best), mark, False, [av(o, 30) for _, o, _ in best], 'gem')
     def top_of(key, label, icon='medal'):
         m = max(L[o][key] for o in L); who = sorted(o for o in L if L[o][key] == m)
         return row(label, plist(who), span, f'{m}', False, [av(o, 30) for o in who], icon)

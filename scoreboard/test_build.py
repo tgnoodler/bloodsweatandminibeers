@@ -122,4 +122,38 @@ assert ez['tds']('MIN', {'def_td': 2.0}) == 2 and ez['tds']('MIN', {}) == 0
 assert ez['tds']('qb', {'pass_td': 3.0, 'rush_td': 1.0}) == 4 and ez['tdpts']('qb', {'pass_td': 3.0, 'rush_td': 1.0}) == 18
 assert ez['tds']('wr', {'pass_td': 1.0, 'rec_td': 2.0, 'kr_td': 1.0}) == 3
 print('a defense is credited with its return touchdowns')
+
+# "Most touchdowns in a season": the card in the Record Book (gen3.py) and the next four the Front Office puts under
+# it (office.py). The record is for finished seasons, so the season in play is left out of both. Every tied holder is
+# on the card, oldest first, and the next four stay when this season's leader has already passed the record.
+RECORDS = {'season': '2026', 'first_season': '2023', 'through_week': 12, 'week_owner': [], 'week_player': [], 'six_club': [],
+           'season_by': {'2026': {'Tanner': 88, 'Ty': 70}, '2025': {'Ethan': 86, 'Will': 84, 'Ty': 71},
+                         '2024': {'Ty': 86, 'Ian': 85, 'Craig': 84}, '2023': {'Pelan': 84, 'John T': 80}},
+           'lifetime': {o: dict.fromkeys(('tds', 'shutouts', 'top', 'haul', 'low', 'shut', 'cooler', 'kicked', 'vulture', 'hat', 'slam', 'fist', 'six'), n)
+                        for n, o in enumerate(('Tanner', 'Ty', 'Ethan', 'Will', 'Ian', 'Craig', 'Pelan', 'John T'), 1)}}
+book_fn = [n for n in ast.parse(book).body if isinstance(n, ast.FunctionDef) and n.name in ('endzone_records', 'plist')]
+assert len(book_fn) == 2, [n.name for n in book_fn]
+cards = {}
+def reccard(label, holders, when, mark, fresh, pic='', icon='medal', detail=''):
+    cards[label] = (str(holders), str(when), str(mark), len(pic) if isinstance(pic, list) else 1); return ''
+with tempfile.TemporaryDirectory() as root:
+    os.makedirs(os.path.join(root, 'data'))
+    with open(os.path.join(root, 'data', 'endzone_records.json'), 'w') as f:
+        json.dump(RECORDS, f)
+    g3 = {'os': os, 'json': json, 'ROOT': root, 'reccard': reccard, 'av': lambda o, *a: '<%s>' % o, 'hs': lambda *a: ''}
+    exec(compile(ast.Module(body=book_fn, type_ignores=[]), 'gen3.py', 'exec'), g3)
+    g3['endzone_records']()
+assert cards['Most touchdowns in a season'] == ('Ty and Ethan', '2024; 2025', '86', 2), cards['Most touchdowns in a season']
+fo_fn = [n for n in ast.parse(office).body if isinstance(n, ast.FunctionDef) and n.name == 'season_td_rows']
+assert fo_fn, 'office.py still lists the season in play under "Most touchdowns in a season" (no season_td_rows)'
+fo = {}
+exec(compile(ast.Module(body=fo_fn, type_ignores=[]), 'office.py', 'exec'), fo)
+assert "specs.append(('Most touchdowns in a season', season_td_rows(EZR)," in office      # and enrich_records() uses it
+rows = fo['season_td_rows'](RECORDS)
+assert rows and all(r['sn'] != '2026' for r in rows), rows
+ordered = sorted(rows, key=lambda r: r['v'], reverse=True)                                # as enrich_records() orders them
+assert '%d' % ordered[0]['v'] == cards['Most touchdowns in a season'][2]                   # top matches the card: the next four are drawn
+nxt = [(r['who'], r['sn'], r['v']) for r in ordered if r['v'] != ordered[0]['v']][:4]
+assert nxt == [('Ian', '2024', 85), ('Will', '2025', 84), ('Craig', '2024', 84), ('Pelan', '2023', 84)], nxt
+print('the season touchdown record shows every tied holder, and its next four are finished seasons')
 print('\nall build checks passed')

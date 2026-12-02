@@ -557,6 +557,11 @@ def _divend(h, i):
         depth += 1 if m.group(0) != '</div>' else -1
         if depth == 0: return i + m.end()
     return len(h)
+def season_td_rows(EZR):
+    """Each owner's touchdowns in each finished season. The Record Book's "Most touchdowns in a season" card leaves the
+    season in play out, so the next four under it do too; otherwise they vanish once this season's leader passes the mark."""
+    cur = str(EZR.get('season'))
+    return [{'v': v, 'who': o, 'sn': str(sn), 'wk': 0} for sn, d in EZR.get('season_by', {}).items() if str(sn) != cur for o, v in d.items()]
 def enrich_records(h):
     raw = {(str(g['season']), g['week'], g['owner']): g for g in load('data/raw/history/allgames.json', []) if not g.get('playoff')}
     G = []
@@ -648,7 +653,7 @@ def enrich_records(h):
     if EZR:
         specs.append(('Most touchdowns in a week', [{'v': x['n'], 'who': x['owner'], 'sn': str(x['season']), 'wk': x['week']} for x in EZR.get('week_owner', [])], True, ival, 1))
         specs.append(('Most by one starter in a week', [{'v': x['n'], 'who': '%s for %s' % (x['player'], x['owner']), 'sn': str(x['season']), 'wk': x['week']} for x in EZR.get('week_player', [])], True, ival, 1))
-        specs.append(('Most touchdowns in a season', [{'v': v, 'who': o, 'sn': str(sn), 'wk': 0} for sn, d in EZR.get('season_by', {}).items() for o, v in d.items()], True, ival, 1))
+        specs.append(('Most touchdowns in a season', season_td_rows(EZR), True, ival, 1))
         life = EZR.get('lifetime', {})
         specs.append(('Most 3-touchdown games by a starter', [{'v': sum(d.get(k, 0) for k in ('hat', 'slam', 'fist', 'six')), 'who': o, 'sn': '', 'wk': 0} for o, d in life.items()], True, ival, 1))   # three, four, five and six
         for lab, key in (('Most touchdowns, all time', 'tds'), ('Most weeks with the most touchdowns', 'haul'), ('Most weeks with the most touchdowns left on the bench', 'cooler'),
