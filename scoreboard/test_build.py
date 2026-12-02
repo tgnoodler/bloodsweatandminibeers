@@ -218,4 +218,38 @@ past = [n for n in ast.walk(ast.parse(ez_src)) if isinstance(n, ast.Assign) and 
 assert len(past) == 1, [seg(n) for n in past]
 assert isinstance(past[0].value, ast.Call) and getattr(past[0].value.func, 'id', '') == 'sorted', 'past seasons\' owners come in no fixed order: ' + seg(past[0])
 print('the touchdown records come out in the same order every run')
+
+# The Front Office's "His roster" is the roster each owner carried into the last scored week: his starters, then his
+# bench, as season.py writes them into the season file from Sleeper's matchups. office.py used to look first for a
+# file only the GM desk's engine wrote (data/gm/gm_page_wk<N>.json). The cloud never had that file, so the season file
+# is what every published page was drawn from; the GM desk is gone (2026-12-02) and the page must not lean on it again.
+fo_fn = [n for n in ast.parse(office).body if isinstance(n, ast.FunctionDef) and n.name == 'roster_ids']
+assert fo_fn, 'office.py does not take rosters from the season file (no roster_ids)'
+fo = {}
+exec(compile(ast.Module(body=fo_fn, type_ignores=[]), 'office.py', 'exec'), fo)
+two_weeks = [{'teams': {'Ann': {'starters': [{'id': '11'}], 'bench': [{'id': '12'}]}, 'Bob': {'starters': [{'id': '21'}], 'bench': []}}},
+             {'teams': {'Ann': {'starters': [{'id': '4046'}, {'id': 'MIN'}], 'bench': [{'id': 7564}, {'id': '9'}]},
+                        'Bob': {'starters': [{'id': '21'}], 'bench': [{'id': '12'}]}}}]
+assert fo['roster_ids'](two_weeks, 'Ann') == ['4046', 'MIN', '7564', '9'], fo['roster_ids'](two_weeks, 'Ann')   # the last week, starters first
+assert fo['roster_ids'](two_weeks, 'Bob') == ['21', '12']                                # a player cut by one owner and claimed by another
+assert 'ids = roster_ids(WEEKS, o)' in office                                            # and the roster on the page is drawn from it
+for gone in ('data/gm', 'gm_page', 'gm2.py', 'power.py', 'data/power'):
+    assert gone not in office, 'office.py still mentions %s, which went with the GM desk' % gone
+# the season file the cloud keeps on main has what that needs: every owner, with players, in the last scored week
+season_file = os.path.join(os.path.dirname(HOME_BUILD), 'data', 'season.json')
+if os.path.exists(season_file):
+    with open(season_file) as f: season = json.load(f)
+    owners = list(season['owners'].values())
+    assert len(owners) == 12, owners
+    for o in owners:
+        ids = [i for i in fo['roster_ids'](season['weeks'], o) if i != '0']              # '0' is an empty starting slot
+        assert len(ids) >= 12 and len(set(ids)) == len(ids), '%s: %s' % (o, ids)         # a full roster, nobody on it twice
+# nothing the build still runs calls a script that went with the Ghost Desk or the GM desk
+for name in ('weekend.py', 'site.py', 'gen3.py', 'live.sh', 'week.sh', 'publish.sh'):
+    src = open(os.path.join(HOME_BUILD, name)).read()
+    for gone in ('ghost.py', 'gm2.py', 'gm_page.py', 'power.py'):
+        assert gone not in src, '%s still calls %s' % (name, gone)
+for gone in ('ghost.py', 'gm2.py', 'gm_page.py', 'power.py'):
+    assert not os.path.exists(os.path.join(HOME_BUILD, gone)), 'home/build/%s is back' % gone
+print('the Front Office rosters come from the season file, not from the GM desk')
 print('\nall build checks passed')

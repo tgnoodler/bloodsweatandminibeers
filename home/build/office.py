@@ -5,7 +5,7 @@
   The Twelve  an office per owner (the four reasons, his weeks, his picks, his claims) and a two-owner comparison
   Players     any player: who drafted him, for what, who claimed him and when
 
-Standalone. Reads data/season.json and data/gm/gm_page_wk<N>.json for current rosters.
+Standalone. Reads data/season.json; each owner's roster is the one he carried into the last scored week, from that file.
 Writes office.html and an fo/ folder of photos into the directory given by --out. It never writes into site/ by default:
 
   python3 build/office.py --out /some/scratch/site
@@ -23,7 +23,10 @@ def load(p, d=None):
 
 S = load(os.environ.get('MBM_SEASON') or 'data/season.json'); W = S['league']['last_scored_week']; NXT = S['league']['current_week']; FAAB = S['league'].get('faab', 100)
 OWNERS = list(S['owners'].values()); ST = {r['owner']: r for r in S['standings']}; WEEKS = S['weeks']; AT = S['alltime']
-GM = load('data/gm/gm_page_wk%d.json' % NXT) or load('data/gm/gm_page_wk%d.json' % W)
+def roster_ids(weeks, o):
+    """The players on an owner's roster: his starters, then his bench, in the last scored week of the season file."""
+    t = weeks[-1]['teams'][o]
+    return [str(x['id']) for x in t['starters'] + t['bench']]
 
 def slug(n): return n.lower().replace(' ', '-')
 def e(t): return html.escape(str(t), quote=False)
@@ -60,7 +63,7 @@ def gr(g): return '<span class="gr g%s"><b>%s</b></span>' % (g or 'N', g or '&nd
 
 # ---------------- the ranking: all-play ----------------
 # Every week each team is scored against the other eleven. The rank is that record for the season, points for as the tiebreak.
-# (The usage model in build/power.py stays on the private /gm/ page: it ranked a 6-12 team second on what his players should have scored.)
+# (A usage model was tried and dropped: it ranked a 6-12 team second on what his players should have scored.)
 REC = {o: '%d-%d' % (ST[o]['w'], ST[o]['l']) for o in OWNERS}; SRANK = {o: ST[o]['rank'] for o in OWNERS}
 AP = {o: ST[o]['allplay'] for o in OWNERS}; LUCK = {o: ST[o]['luck'] for o in OWNERS}
 def ap_order(weeks):
@@ -432,7 +435,7 @@ def radar(o):
     say = '<p class="say">His %s rank %s in the league and his %s rank %s.</p>' % (W_[P6[best]], ordn(rk[best]), W_[P6[worst]], ordn(rk[worst]))
     return say + '<svg class="radar" viewBox="0 0 320 272" role="img" aria-label="Position strength">%s%s%s%s%s</svg><p class="key">The shape reaches the outer ring where his starters at a position have outscored every other team&rsquo;s, and sits at the center where they rank last.</p>' % (rings, spokes, shape, dots, labs)
 def roster(o):
-    ids = [str(i) for i in ((GM or {}).get('rosters', {}).get(o) or [x['id'] for x in WEEKS[-1]['teams'][o]['starters'] + WEEKS[-1]['teams'][o]['bench']])]
+    ids = roster_ids(WEEKS, o)
     rows = []
     for pid in ids:
         d = PSEA.get(pid) or {'name': pname(pid), 'pos': 'DEF' if pid.isalpha() else (PJ.get(pid) or {}).get('position') or '', 'avg': None, 'n': 0}
@@ -506,14 +509,11 @@ def v_players():
         win = [r for r in rs if r['status'] == 'complete']; lose = sorted([r for r in rs if r['status'] != 'complete'], key=lambda r: -r['bid'])
         if win: add(pid, rs[0]['player'], rs[0]['pos'], NXT + .1, '%s claimed him in Week %d for $%d%s.' % (olink(win[0]['owner']), NXT, win[0]['bid'], (', outbidding ' + plist('%s ($%d)' % (r['owner'], r['bid']) for r in lose if r['owner'] != win[0]['owner'])) if [r for r in lose if r['owner'] != win[0]['owner']] else ''))
         else: add(pid, rs[0]['player'], rs[0]['pos'], NXT + .1, '%s bid %s on him in Week %d and didn\'t get him.' % (plist(olink(r['owner']) for r in lose), plist('$%d' % r['bid'] for r in lose), NXT))
-    held = {}
-    if GM:
-        for o, ids in GM['rosters'].items():
-            for i in ids: held[str(i)] = o
+    held = {pid: o for o in OWNERS for pid in roster_ids(WEEKS, o)}
     out = ''
     for pid, d in sorted(P.items(), key=lambda kv: kv[1]['name']):
         ev = ' '.join(t for _, t in sorted(d['ev'], key=lambda x: x[0]))
-        now = ('He\'s on %s\'s roster.' % olink(held[pid])) if pid in held else ('Nobody has him.' if GM else '')
+        now = ('He\'s on %s\'s roster.' % olink(held[pid])) if pid in held else 'Nobody has him.'
         out += '<div class="cl nog pp" id="p-%s" data-n="%s">%s<div><b>%s<small>%s</small></b><p>%s %s</p></div></div>' % (pid, e(d['name'].lower()), hs(pid, 40), e(d['name']), d['pos'], ev, now)
     return ('<section class="view" id="v-players">' + bar('Any player', '%d drafted, claimed or cut this season' % len(P))
             + '<a id="qall" href="#players" hidden>Look up another player</a><div id="plist">%s</div><p class="say" id="qhint">Type any part of a name in the box above to see who drafted him, who claimed him and who cut him.</p><p class="say" id="qnone" hidden>Nobody by that name has been drafted, claimed or cut this season.</p></section>' % out)
