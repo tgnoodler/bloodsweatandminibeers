@@ -63,5 +63,17 @@
 "win": "THU NIGHT",
 "game": "Q1 7:23",
 "empty": false
+},
+{
+"time": "2026-12-03 19:41",
+"clock": "7:41 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "1466",
+"player": "Travis Kelce",
+"pos": "TE",
+"pts": 0,
+"win": "THU NIGHT",
+"game": ""
 }
 ]
