@@ -125,5 +125,17 @@
 "win": "THU NIGHT",
 "game": "Q2 14:45",
 "empty": false
+},
+{
+"time": "2026-12-03 19:59",
+"clock": "7:59 PM",
+"kind": "cleared",
+"owner": "Ethan",
+"id": "9500",
+"player": "Josh Downs",
+"pos": "WR",
+"pts": 0,
+"win": "THU NIGHT",
+"game": ""
 }
 ]
