@@ -316,5 +316,31 @@
 "win": "SUN NOON",
 "game": "Q1 7:29",
 "empty": false
+},
+{
+"time": "2026-12-06 12:27",
+"clock": "12:27 PM",
+"kind": "outlook",
+"owner": "Pelan",
+"id": "4993",
+"player": "Mike Gesicki",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:02",
+"empty": false
+},
+{
+"time": "2026-12-06 12:27",
+"clock": "12:27 PM",
+"kind": "outlook",
+"owner": "Pelan",
+"id": "12512",
+"player": "Quinshon Judkins",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:02",
+"empty": false
 }
 ]
