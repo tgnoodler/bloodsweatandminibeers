@@ -101,7 +101,7 @@ print('the Front Office next four come from the same counts as the Record Book c
 # files a defense's kick, punt and blocked-kick return touchdowns under def_st_td and never puts st_td on a defense.
 # endzone.py is one long script that reads Sleeper as it loads, so only the functions that hold the rule are run here.
 import ast
-want = ('tds', 'tdpts', 'td_kinds', 'kinds_of')
+want = ('ret_td', 'tds', 'tdpts', 'td_kinds', 'kinds_of')
 rule = [n for n in ast.parse(open(os.path.join(HOME_BUILD, 'endzone.py')).read()).body if isinstance(n, ast.FunctionDef) and n.name in want]
 assert sorted(n.name for n in rule) == sorted(want), [n.name for n in rule]
 POS = {'MIN': 'DEF', 'qb': 'QB', 'wr': 'WR'}
@@ -122,6 +122,18 @@ assert ez['tds']('MIN', {'def_td': 2.0}) == 2 and ez['tds']('MIN', {}) == 0
 assert ez['tds']('qb', {'pass_td': 3.0, 'rush_td': 1.0}) == 4 and ez['tdpts']('qb', {'pass_td': 3.0, 'rush_td': 1.0}) == 18
 assert ez['tds']('wr', {'pass_td': 1.0, 'rec_td': 2.0, 'kr_td': 1.0}) == 3
 print('a defense is credited with its return touchdowns')
+
+# A player's own return touchdown. Sleeper files it under st_td and leaves kr_td and pr_td empty (all 60 player
+# weeks from 2023 through 2025), so the old count of kr_td + pr_td never saw one.
+dike = {'st_td': 1.0, 'kr_yd': 117.0, 'pr_yd': 98.0, 'anytime_tds': 1.0}      # Chimere Dike, Week 9 of 2025, as Sleeper has it
+assert ez['tds']('wr', dike) == 1 and ez['tdpts']('wr', dike) == 6, (ez['tds']('wr', dike), ez['tdpts']('wr', dike))
+assert ez['td_kinds']('wr', dike) == ['1 return'], ez['td_kinds']('wr', dike)
+ez['STATS']['wr'] = dike
+assert ez['kinds_of']('wr')['ret'] == 1, ez['kinds_of']('wr')
+filed_twice = {'st_td': 1.0, 'pr_td': 1.0, 'rec_td': 1.0}                     # if Sleeper ever fills in both, the score still counts once
+assert ez['tds']('wr', filed_twice) == 2 and ez['td_kinds']('wr', filed_twice) == ['1 receiving', '1 return']
+assert ez['tds']('MIN', {'def_st_td': 1.0, 'st_td': 1.0}) == 1                 # a defense is still counted by its own lines only
+print('a player is credited with his own return touchdown')
 
 # "Most touchdowns in a season": the card in the Record Book (gen3.py) and the next four the Front Office puts under
 # it (office.py). The record is for finished seasons, so the season in play is left out of both. Every tied holder is
