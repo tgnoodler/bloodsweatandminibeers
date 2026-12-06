@@ -1392,5 +1392,17 @@
 "win": "SUN 3PM",
 "game": "Q3 15:00",
 "empty": false
+},
+{
+"time": "2026-12-06 17:24",
+"clock": "5:24 PM",
+"kind": "cleared",
+"owner": "Craig",
+"id": "11646",
+"player": "Jalen Coker",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
