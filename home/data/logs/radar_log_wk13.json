@@ -788,5 +788,44 @@
 "win": "SUN NOON",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-12-06 12:51",
+"clock": "12:51 PM",
+"kind": "adv",
+"owner": "Tanner",
+"id": "13968",
+"player": "Drew Stevens",
+"pos": "K",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-06 12:51",
+"clock": "12:51 PM",
+"kind": "adv",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 14:45",
+"empty": false
+},
+{
+"time": "2026-12-06 12:51",
+"clock": "12:51 PM",
+"kind": "adv",
+"owner": "Ty",
+"id": "8210",
+"player": "Chig Okonkwo",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
