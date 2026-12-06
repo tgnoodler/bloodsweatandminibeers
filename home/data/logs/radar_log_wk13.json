@@ -827,5 +827,17 @@
 "win": "SUN NOON",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-12-06 12:52",
+"clock": "12:52 PM",
+"kind": "cleared",
+"owner": "Ty",
+"id": "11620",
+"player": "Rome Odunze",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
