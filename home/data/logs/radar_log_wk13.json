@@ -201,5 +201,17 @@
 "win": "SUN NOON",
 "game": "Q1 7:30",
 "empty": false
+},
+{
+"time": "2026-12-06 12:18",
+"clock": "12:18 PM",
+"kind": "cleared",
+"owner": "Will",
+"id": "12507",
+"player": "Omarion Hampton",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
