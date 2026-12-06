@@ -534,5 +534,30 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-06 12:32",
+"clock": "12:32 PM",
+"kind": "adv",
+"owner": "John T",
+"id": "12514",
+"player": "Emeka Egbuka",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-06 12:32",
+"clock": "12:32 PM",
+"kind": "cleared",
+"owner": "Sko",
+"id": "11632",
+"player": "Malik Nabers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
