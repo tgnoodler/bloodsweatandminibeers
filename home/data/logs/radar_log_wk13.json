@@ -470,5 +470,57 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-06 12:30",
+"clock": "12:30 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "4034",
+"player": "Christian McCaffrey",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:01",
+"empty": false
+},
+{
+"time": "2026-12-06 12:30",
+"clock": "12:30 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:01",
+"empty": false
+},
+{
+"time": "2026-12-06 12:30",
+"clock": "12:30 PM",
+"kind": "outlook",
+"owner": "PJ",
+"id": "13285",
+"player": "Malachi Fields",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:01",
+"empty": false
+},
+{
+"time": "2026-12-06 12:30",
+"clock": "12:30 PM",
+"kind": "outlook",
+"owner": "Sko",
+"id": "11632",
+"player": "Malik Nabers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:01",
+"empty": false
 }
 ]
