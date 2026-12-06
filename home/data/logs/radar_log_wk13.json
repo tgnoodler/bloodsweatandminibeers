@@ -911,5 +911,18 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-06 13:37",
+"clock": "1:37 PM",
+"kind": "adv",
+"owner": "Ethan",
+"id": "11539",
+"player": "Jake Bates",
+"pos": "K",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 00:00",
+"empty": false
 }
 ]
