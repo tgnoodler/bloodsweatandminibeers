@@ -1316,31 +1316,5 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
-},
-{
-"time": "2026-12-06 16:05",
-"clock": "4:05 PM",
-"kind": "adv",
-"owner": "Will",
-"id": "12526",
-"player": "Tetairoa McMillan",
-"pos": "WR",
-"pts": 0,
-"win": "SUN 3PM",
-"game": "Q2 14:51",
-"empty": false
-},
-{
-"time": "2026-12-06 16:05",
-"clock": "4:05 PM",
-"kind": "adv",
-"owner": "Craig",
-"id": "11646",
-"player": "Jalen Coker",
-"pos": "WR",
-"pts": 0,
-"win": "SUN 3PM",
-"game": "Q2 14:51",
-"empty": false
 }
 ]
