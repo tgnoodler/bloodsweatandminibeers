@@ -29,7 +29,7 @@ def latest_ice_photo(S, IMG):
 
 CSS = '''*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#f5efe3;color:#1c1917;font-family:Archivo,system-ui,sans-serif}a{color:inherit;text-decoration:none}
 .hero{position:relative;min-height:540px;color:#fff;overflow:hidden;display:flex;align-items:flex-end;background:#1c1917}.hero .im{position:absolute;inset:0;background-size:cover;background-position:center 12%}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0003 0,#0000 30%,#000d 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0003 0,#0000 30%,#000d 100%)}.hero .vs{position:absolute;left:0;right:0;top:0;height:64%;display:none}.hero .vs i{position:absolute;top:0;bottom:0;width:50%;background:#1c1917 center 20%/cover no-repeat}.hero .vs i.a{left:0}.hero .vs i.b{right:0;border-left:2px solid #1c1917}.hero .vs:after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,#1c191700,#1c1917)}.hero .vs b{position:absolute;z-index:2;left:14px;bottom:30%;font:700 11px Archivo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000c}.hero.two .im{display:none}.hero.two .vs{display:block}@media(min-width:700px){.hero .vs{height:100%}.hero .vs:after{display:none}.hero .vs b{left:22px;top:66px;bottom:auto}}
 .hero .t{position:relative;z-index:2;width:100%;max-width:760px;margin:0 auto;padding:26px 18px}
 .kk{font:700 11px Archivo,sans-serif;letter-spacing:.18em;text-transform:uppercase}.kk .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#ffb020}.kk .dot.live{background:#ff4136;box-shadow:0 0 8px #ff4136}.kk .dot.off{display:none}
 .hero h1{margin:8px 0 10px;font:400 clamp(30px,9.6vw,42px)/1 "Archivo Black",sans-serif;letter-spacing:-.01em}.hero p{margin:0 0 16px;font:500 15.5px/1.4 Archivo,sans-serif;color:#f1ece4;min-height:1px}
@@ -68,11 +68,12 @@ if(fin)s=nm[L]+" beat "+nm[T]+" by "+rd(d)+".";
 else if((m=n.match(/([A-Z][A-Za-z ]*?) needs (?:a mere )?([\d.]+)(?: more)? from ([A-Z][A-Za-z.'\- ]+?)[,.]/)))s=m[1]+" needs "+rd(+m[2])+" from "+m[3]+".";
 else if((m=n.match(/([A-Z][A-Za-z ]*?) is down ([\d.]+) to [A-Z][A-Za-z ]*? and has ([A-Z][A-Za-z.'\- ]+?) left/)))s=m[1]+" needs "+rd(+m[2])+" from "+m[3]+".";
 else if(d<.05)s=nm[0]+" and "+nm[1]+" are tied.";else s=nm[L]+" leads "+nm[T]+" by "+rd(d)+".";
-var t=a.querySelector(".tug"),p=t?parseFloat(t.style.getPropertyValue("--p")):50;return {s:s,fin:fin,p:isNaN(p)?50:p,d:d,o:+a.style.order||0}}
+var t=a.querySelector(".tug"),p=t?parseFloat(t.style.getPropertyValue("--p")):50;return {s:s,fin:fin,p:isNaN(p)?50:p,d:d,o:+a.style.order||0,a:a,nm:nm}}
+function faces(g){var X=document.querySelector(".hero"),V=X&&X.querySelector(".vs"),im=g.a?g.a.querySelectorAll(".feed img.ph"):[];if(!V)return;if(im.length<2){X.classList.remove("two");return}[0,1].forEach(function(i){var e=V.children[i],u=im[i].getAttribute("src");if(e.getAttribute("data-s")!==u){e.setAttribute("data-s",u);e.style.backgroundImage="url("+u+")"}if(e.firstChild.textContent!==g.nm[i])e.firstChild.textContent=g.nm[i]});X.classList.add("two")}
 function paint(){var f=[].slice.call(document.querySelectorAll("#livesrc .fgt")).map(line).filter(function(x){return x&&(x.d>0||x.fin)});if(!f.length)return;
 var op=f.filter(function(x){return !x.fin}).sort(function(a,b){return Math.abs(a.p-50)-Math.abs(b.p-50)});open=op.length;
 var lead=op[0]||f.slice().sort(function(a,b){return a.d-b.d})[0];if(H.textContent!==lead.s)H.textContent=lead.s;
-var rest=(op.length?op.slice(1,3):f.filter(function(x){return x!==lead}).sort(function(a,b){return b.d-a.d}).slice(0,1)).map(function(x){return x.s}).join(" ");if(P.textContent!==rest)P.textContent=rest;label()}
+var rest=(op.length?op.slice(1,3):f.filter(function(x){return x!==lead}).sort(function(a,b){return b.d-a.d}).slice(0,1)).map(function(x){return x.s}).join(" ");if(P.textContent!==rest)P.textContent=rest;faces(lead);label()}
 function st(){fetch("radar_status.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){rs=j;label()}).catch(function(){})}
 paint();st();radar();setInterval(paint,4000);setInterval(st,60000);setInterval(radar,60000)})();</script>'''
 
@@ -85,7 +86,7 @@ def render(S, RS, latest, issues, liveboard, IMG, lead_src, hs_o, hs_pf, ice_lea
     leader = S['standings'][0]
     LW = int(RS.get('week') or W)      # the labels follow the week the radar is on: the season file can be a week ahead once the week-end build has run
     kick = ('<i class="dot live"></i>Live &middot; Week %d' % LW) if RS.get('in_play') else ('<i class="dot"></i>Next &middot; %s' % e(RS['next_when'])) if RS.get('next_when') else ('<i class="dot off"></i>Week %d' % LW)
-    hero = ('<div class="hero">%s<div class="t"><span class="kk" id="hk">%s</span><h1 id="hh">%s leads the league at %d-%d.</h1><p id="hp">%s had the high score in Week %d with %.2f.</p>'
+    hero = ('<div class="hero">%s<div class="vs"><i class="a"><b></b></i><i class="b"><b></b></i></div><div class="t"><span class="kk" id="hk">%s</span><h1 id="hh">%s leads the league at %d-%d.</h1><p id="hp">%s had the high score in Week %d with %.2f.</p>'
             '<div class="btns"><a class="btn" href="scoreboard.html">Open the Scoreboard</a></div></div></div>'
             % (('<div class="im" style="background-image:url(%s)"></div>' % photo) if photo else '', kick, e(leader['owner']), leader['w'], leader['l'], e(hs_o), lw, hs_pf))
     minute = ''
