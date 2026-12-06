@@ -937,5 +937,17 @@
 "win": "SUN NOON",
 "game": "Q3 14:52",
 "empty": false
+},
+{
+"time": "2026-12-06 13:45",
+"clock": "1:45 PM",
+"kind": "cleared",
+"owner": "Ty",
+"id": "8210",
+"player": "Chig Okonkwo",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
