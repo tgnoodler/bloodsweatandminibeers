@@ -394,5 +394,81 @@
 "win": "SUN NOON",
 "game": "Q1 7:02",
 "empty": false
+},
+{
+"time": "2026-12-06 12:29",
+"clock": "12:29 PM",
+"kind": "injury",
+"owner": "Ethan",
+"id": "11566",
+"player": "Jayden Daniels",
+"pos": "QB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:49",
+"empty": false
+},
+{
+"time": "2026-12-06 12:29",
+"clock": "12:29 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "13968",
+"player": "Drew Stevens",
+"pos": "K",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:49",
+"empty": false
+},
+{
+"time": "2026-12-06 12:29",
+"clock": "12:29 PM",
+"kind": "outlook",
+"owner": "Ty",
+"id": "8210",
+"player": "Chig Okonkwo",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:49",
+"empty": false
+},
+{
+"time": "2026-12-06 12:29",
+"clock": "12:29 PM",
+"kind": "outlook",
+"owner": "PJ",
+"id": "2449",
+"player": "Stefon Diggs",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:49",
+"empty": false
+},
+{
+"time": "2026-12-06 12:29",
+"clock": "12:29 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "7543",
+"player": "Travis Etienne Jr.",
+"pos": "RB",
+"pts": -0.2,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-06 12:29",
+"clock": "12:29 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "13281",
+"player": "Jordyn Tyson",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
