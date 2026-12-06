@@ -887,5 +887,29 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-06 13:30",
+"clock": "1:30 PM",
+"kind": "cleared",
+"owner": "Ian",
+"id": "2020",
+"player": "Cairo Santos",
+"pos": "K",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-06 13:30",
+"clock": "1:30 PM",
+"kind": "cleared",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
