@@ -1142,5 +1142,41 @@
 "win": "SUN 3PM",
 "game": "Q1 7:12",
 "empty": false
+},
+{
+"time": "2026-12-06 15:20",
+"clock": "3:20 PM",
+"kind": "cleared",
+"owner": "Brad",
+"id": "13294",
+"player": "Makai Lemon",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
+},
+{
+"time": "2026-12-06 15:20",
+"clock": "3:20 PM",
+"kind": "cleared",
+"owner": "Craig",
+"id": "4866",
+"player": "Saquon Barkley",
+"pos": "RB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
+},
+{
+"time": "2026-12-06 15:20",
+"clock": "3:20 PM",
+"kind": "cleared",
+"owner": "Sko",
+"id": "11557",
+"player": "Joe Milton",
+"pos": "QB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
