@@ -569,10 +569,13 @@ function paintMed(){var box=R.querySelector('.med');if(!box)return;var L=[],done
  var h=Math.floor(L.length/2),m=L.length%2?L[h].v:(L[h-1].v+L[h].v)/2;
  function cell(x){return '<i><b>'+x.o+'</b>'+(done?fmt(x.v):Math.round(x.v))+'</i>'}
  setH(box,'<div class="mr up">'+L.slice(0,h).map(cell).join('')+'</div><div class="ml"><span>'+(done?'Median':'Projected median')+'</span><b>'+(done?fmt(m):m.toFixed(1))+'</b></div><div class="mr dn">'+L.slice(h).map(cell).join('')+'</div>')}
+/* The witching hour is about games nearly done: the last five minutes of regulation, or overtime. A starter at zero in a game that
+   has just kicked off in a later window is not on this list; he is on the Ice Radar. */
+var LATE=5/60+1e-6;
 function paintWatch(S){var box=R.querySelector('.iw');if(!box)return;if(!S.witch||!ms){box.hidden=true;return}var rows=[];
- for(var rid in H.owners){(function(o){team(o).rows.forEach(function(r){if(!r.empty&&!r.idle&&r.st===1&&r.pts<=0)rows.push({o:o,r:r})})})(H.owners[rid])}
+ for(var rid in H.owners){(function(o){team(o).rows.forEach(function(r){if(!r.empty&&!r.idle&&r.st===1&&r.pts<=0&&r.rem<=LATE)rows.push({o:o,r:r})})})(H.owners[rid])}
  rows.sort(function(a,b){return a.r.rem-b.r.rem});
- var h='<div class="iwh"><b><i></i>Ice watch</b><span>'+(rows.length?rows.length+' at zero in live games':'Every starter in a live game is on the board')+'</span></div>'
+ var h='<div class="iwh"><b><i></i>Ice watch</b><span>'+(rows.length?rows.length+' at zero with the game nearly done':'Every starter in a game nearly done is on the board')+'</span></div>'
   +(rows.length?'<div class="iwg">'+rows.slice(0,9).map(function(x){var r=x.r;return '<div class="iwr"><img src="'+(H.heads[r.pid]||'')+'" alt="" loading="lazy" decoding="async"><span class="n"><b>'+esc(r.n)+'</b><small>'+esc(x.o)+' · '+r.pos+(r.team&&r.pos!=='DEF'?' · '+r.team:'')+'</small></span><span class="c"><b>'+fmt(r.pts)+'</b><small>'+esc(r.lab)+'</small></span></div>'}).join('')+'</div>'+(rows.length>9?'<p>'+(rows.length-9)+' more on the Ice Radar.</p>':''):'');
  box.hidden=false;setH(box,h)}
 var SV='<svg viewBox="0 0 24 24" aria-hidden="true">',LN=' fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
