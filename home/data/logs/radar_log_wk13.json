@@ -595,5 +595,30 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-06 12:40",
+"clock": "12:40 PM",
+"kind": "outlook",
+"owner": "Ethan",
+"id": "11566",
+"player": "Jayden Daniels",
+"pos": "QB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 4:30",
+"empty": false
+},
+{
+"time": "2026-12-06 12:40",
+"clock": "12:40 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "4034",
+"player": "Christian McCaffrey",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
