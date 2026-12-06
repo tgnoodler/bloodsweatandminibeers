@@ -1229,5 +1229,17 @@
 "win": "SUN 3PM",
 "game": "Q1 7:26",
 "empty": false
+},
+{
+"time": "2026-12-06 15:42",
+"clock": "3:42 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "8130",
+"player": "Trey McBride",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
