@@ -1077,5 +1077,70 @@
 "empty": false,
 "low": 0,
 "low_at": "Q4 12:39"
+},
+{
+"time": "2026-12-06 15:19",
+"clock": "3:19 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "13294",
+"player": "Makai Lemon",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:12",
+"empty": false
+},
+{
+"time": "2026-12-06 15:19",
+"clock": "3:19 PM",
+"kind": "outlook",
+"owner": "Craig",
+"id": "4866",
+"player": "Saquon Barkley",
+"pos": "RB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:12",
+"empty": false
+},
+{
+"time": "2026-12-06 15:19",
+"clock": "3:19 PM",
+"kind": "outlook",
+"owner": "Sko",
+"id": "11557",
+"player": "Joe Milton",
+"pos": "QB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:12",
+"empty": false
+},
+{
+"time": "2026-12-06 15:19",
+"clock": "3:19 PM",
+"kind": "outlook",
+"owner": "Sko",
+"id": "7525",
+"player": "DeVonta Smith",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:12",
+"empty": false
+},
+{
+"time": "2026-12-06 15:19",
+"clock": "3:19 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "8130",
+"player": "Trey McBride",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:12",
+"empty": false
 }
 ]
