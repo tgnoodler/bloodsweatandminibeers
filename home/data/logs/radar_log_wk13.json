@@ -162,5 +162,44 @@
 "win": "SUN NOON",
 "game": "Q1 15:00",
 "empty": false
+},
+{
+"time": "2026-12-06 12:16",
+"clock": "12:16 PM",
+"kind": "outlook",
+"owner": "Will",
+"id": "12507",
+"player": "Omarion Hampton",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:30",
+"empty": false
+},
+{
+"time": "2026-12-06 12:16",
+"clock": "12:16 PM",
+"kind": "outlook",
+"owner": "Ethan",
+"id": "11635",
+"player": "Ladd McConkey",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:30",
+"empty": false
+},
+{
+"time": "2026-12-06 12:16",
+"clock": "12:16 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "12514",
+"player": "Emeka Egbuka",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:30",
+"empty": false
 }
 ]
