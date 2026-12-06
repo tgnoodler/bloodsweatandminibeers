@@ -73,6 +73,7 @@ OWNERS = list(S['owners'].values()); POS = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF']
 # 'stat' is one number and its label, in the hero style. Numbers in the text must not appear elsewhere in the issue.
 _ed = {}
 exec(open(os.environ.get('MBM_EDITORIAL') or os.path.join(ROOT, 'data', 'editorial', f'editorial_wk{W}.py')).read(), _ed)   # MBM_EDITORIAL: a preview's editorial file
+_ed.setdefault('BACK_PAGES', True)   # stories on the front, stat sheets on a flip-over back (since Issue 013); BACK_PAGES = False in the week's file gives the old single page
 EDITORIAL = _ed['EDITORIAL']; PHOTOS = _ed.get('PHOTOS', {})
 
 # ---------------- images ----------------
@@ -198,6 +199,8 @@ def range_chart(rows, note='', xmax=None, marks=()):
     return (f'<svg viewBox="0 0 {W_} {H_}" style="width:100%;display:block;margin:0 auto" role="img">{g}</svg>'
             + (f'<p class="cap">{note}</p>' if note else ''))
 def story(st, big=False):
+    return _story1(st, big) + ''.join('<div class="under">' + _story1(u) + '</div>' for u in st.get('under', []))
+def _story1(st, big=False):
     ph = st.get('photo')
     if ph and ph not in OWNER_IMG and ':' not in ph and not os.path.exists(os.path.join(IMG, ph)): ph = st.get('fallback')   # photo not dropped in yet
     if ph in OWNER_IMG and OWNER_IMG[ph]:
@@ -218,6 +221,7 @@ def story(st, big=False):
         img = ''
     n, l = st.get('stat') or ('', '')
     deck = f'<div class="deck">{st["deck"]}</div>' if st.get('deck') else ''
+    _shl = (lambda x: f'<h3 class="shl">{x}</h3>') if _ed.get('BACK_PAGES') else (lambda x: f'<div class="eyebrow hot">{x}</div>')   # inside stories carry a real headline, not a label
     if st.get('byline'): deck += f'<div class="byline">By {st["byline"]}</div>'   # a ghostwritten story carries its writer's name
     npic = st.get('note_photo', '')
     if npic.startswith('placeholder:'): npic = f'<div class="phold" style="width:84px;min-height:84px;flex:none">{npic.split(":", 1)[1]}</div>'
@@ -233,15 +237,15 @@ def story(st, big=False):
     bottom = f'<div class="bottomline">{bt}</div>' if bt else ''
     if big and img.startswith('<img') and 'max-width:300px' in img and _landscape(ph): img = img.replace('max-width:300px', 'max-width:none').replace('border-radius:10px', 'border-radius:4px')   # a wide headline photo runs the full column; a portrait stays at 300
     if big:
-        return (f'<div class="eyebrow hot">The Headline</div><h2 style="margin:2px 0 6px;font-size:26px;font-weight:normal">{st["title"]}</h2>{deck}'
+        return (f'<div class="eyebrow hot">The Headline</div><h2 class="lhl" style="margin:2px 0 6px;font-size:26px;font-weight:normal">{st["title"]}</h2>{deck}'
                 f'<div style="margin:14px 0 12px;text-align:center">{img}</div>'
                 + (f'<div class="hero" style="margin-bottom:14px"><div class="n">{n}</div><div class="l">{l}</div></div>' if n else '') + f'<div class="lede"><p>{st["text"]}</p>{note}{facts}{bottom}</div>')
     if st.get('wide') and img:
         img = f'<div style="grid-column:1/-1;text-align:center;margin:6px 0 10px">{img.replace("max-width:300px", "max-width:340px")}</div>'
         # a wide story runs its title and deck above the picture, like the headline does
-        return (f'<div class="story"><div style="grid-column:1/-1;min-width:0"><div class="eyebrow hot">{st["title"]}</div>{deck}</div>{img}<div style="grid-column:1/-1;min-width:0;max-width:100%"><p>{st["text"]}</p>{note}{facts}{bottom}</div>'
+        return (f'<div class="story"><div style="grid-column:1/-1;min-width:0">{_shl(st["title"])}{deck}</div>{img}<div style="grid-column:1/-1;min-width:0;max-width:100%"><p>{st["text"]}</p>{note}{facts}{bottom}</div>'
                 + (f'<div class="stat pill"><span class="n">{n}</span><span class="l">{l}</span></div>' if n else '') + '</div>')
-    return (f'<div class="story">{img}<div{" style=grid-column:1/-1" if st.get("wide") else ""}><div class="eyebrow hot">{st["title"]}</div>{deck}<p>{st["text"]}</p>{note}{facts}{bottom}</div>'
+    return (f'<div class="story">{img}<div{" style=grid-column:1/-1" if st.get("wide") else ""}>{_shl(st["title"])}{deck}<p>{st["text"]}</p>{note}{facts}{bottom}</div>'
             + (f'<div class="stat pill"><span class="n">{n}</span><span class="l">{l}</span></div>' if n else '') + '</div>')
 
 # ---------------- shell ----------------
@@ -356,14 +360,17 @@ ICONS = ('<svg width="0" height="0" style="position:absolute"><defs>'
 
 # ---------------- IN THIS ISSUE: the three stories in a line each, with jumps ----------------
 def _plain(t): return re.sub(r'<[^>]+>', '', str(t or '')).strip()
+_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>'
 def index_block():
     """The Inside strip: one line in the ear under the dateline, the two inside stories by short title and page, then the parts."""
     items = ''
-    for key, page in (('special', 'Extra'), ('mid', 'A2'), ('closer', 'A3')):
+    for key, page in ((('special', 'Extra'), ('mid', 'A2'), ('mid2', 'A3'), ('closer', 'A4')) if EDITORIAL.get('mid2') else (('special', 'Extra'), ('mid', 'A2'), ('closer', 'A3'))):
         if key not in EDITORIAL: continue
         st = EDITORIAL[key]; t = _plain(st.get('short') or st.get('brief') or st['title'])
         items += f'<a href="#s-{key}">{t}<span class="pg">{page}</span></a>'
-    items += ''.join(f'<a href="#{a}">{t}</a>' for a, t in (('p-blotter', 'Blotter'), ('p-scores', 'Box Scores'), ('p-forecast', 'Forecast')))
+    if _ed.get('BACK_PAGES'):
+        return f'<div class="inside"><span class="ins">Inside</span>{items}</div><button type="button" class="flipbtn lite top" data-flip="back">{_ARROW}Flip to The Back Pages<span class="fb-s">Blotter &middot; Box Scores &middot; Markets &middot; Forecast</span></button>'
+    else: items += ''.join(f'<a href="#{a}">{t}</a>' for a, t in (('p-blotter', 'Blotter'), ('p-scores', 'Box Scores'), ('p-forecast', 'Forecast')))
     return f'<div class="inside"><span class="ins">Inside</span>{items}</div>'
 
 # ---------------- MASTHEAD + LEAD ----------------
@@ -372,7 +379,7 @@ body = ICONS + f"""
 <div class="crest">Blood, Sweat &amp; Mini Beers &middot; Week {W} Readout</div>
 <h1>The Mini Beer Minute</h1>
 <div class="sub">{EDITORIAL['sub']}</div>
-<div class="badge">ISSUE {ISSUE} &middot; WEEK {W} &middot; {MONTH}</div>{index_block()}</div>
+<div class="badge">{("ISSUE " + str(ISSUE)) if _ed.get("BACK_PAGES") else f"ISSUE {ISSUE} &middot; WEEK {W} &middot; {MONTH}"}</div>{index_block()}</div>
 """ + RULE + '<div id="s-lead">' + story(EDITORIAL['lead'], big=True) + '</div>'
 
 # tap a column head to sort: records like 8-2 sort by wins then losses, numbers as numbers, everything else as text
@@ -604,6 +611,7 @@ smax = max(abs(r['surplus']) for r in picks) or 1
 srows = ''.join(f'<div class="srow"><span class="nm">{hs(r["id"], r["pos"], 28)}<span><b>{lastname(r["player"])}</b><span class="sm">{r["owner"]}, ${r["price"]}</span></span></span>'
                 f'<div class="trk"><i style="{"left:50%" if r["surplus"] >= 0 else "right:50%"};width:{50 * abs(r["surplus"]) / smax:.1f}%;background:{"#5FC6DB" if r["surplus"] >= 0 else "#C8102E"}"></i></div>'
                 f'<span class="v" style="color:{"#5FC6DB" if r["surplus"] >= 0 else "#C8102E"}">{r["surplus"]:+.1f}</span></div>' for r in picks)
+if EDITORIAL.get('mid2'): body += '<!--S:mid2-->' + RULE + '<div id="s-mid2">' + story(EDITORIAL['mid2']) + '</div>'
 body += '<!--S:markets--><span id="p-markets" class="anc"></span>' + cap('PART III &middot; MARKETS') + \
     f'<div class="xlink"><span>The auction and every waiver claim, graded through Week {W}, live in the Front Office.</span><a href="../frontoffice.html">The Front Office &rarr;</a></div>'
 
@@ -802,20 +810,37 @@ _unused_archives = cap('PART V &middot; ARCHIVES') + note(f'Regular season only,
     RULE + eb('By NFL Team') + ''.join(f'<div class="ledg"><span class="nm">{hs(t, "DEF", 24)}<b>{t}</b></span>{bottles(n)}<span class="mono">{n}</span></div>'
                                        for t, n in sorted(AT['ices_by_team'].items(), key=lambda kv: (-kv[1], kv[0])) if t not in ('FA', 'None'))
 
-body += '<!--S:notes-->' + RULE + note("<b>Notes.</b> Every number is straight from Sleeper. The cut is the average of the sixth and seventh highest scores. The Ice rule is applied as written: zero or below, kickers and defenses included.")
+body += '<!--S:notes-->' + RULE + (_ed.get('CORRECTIONS') or '') + note("<b>Notes.</b> League numbers are from Sleeper, and the odds are the Minute's own simulation. The cut is the average of the sixth and seventh highest scores. The Ice rule is applied as written: zero or below, kickers and defenses included.")
 
 # ---------------- assembly ----------------
 # Sections are built above in whatever order is convenient and tagged with <!--S:name-->.
 # The page order is this list. Change the issue's structure here, not up there.
 ORDER = ['ices', 'scores', 'standings', 'lineup', 'mid', 'markets', 'features', 'preview', 'cleared', 'races', 'closer', 'archives', 'notes']
+if EDITORIAL.get('mid2'): ORDER.insert(ORDER.index('preview'), 'mid2')
 if EDITORIAL.get('special'): ORDER.insert(0, 'special')   # the special edition runs right after the headline
 import re as _re
+if _ed.get('BACK_PAGES'):
+    # stories first, then every stat sheet together under one heading
+    ORDER = [k for k in ('special', 'mid', 'mid2', 'closer') if EDITORIAL.get(k)] + ['backhead', 'ices', 'scores', 'standings', 'lineup', 'markets', 'features', 'preview', 'cleared', 'races', 'archives', 'notes']
+    _tiles = [('p-blotter', 'Blotter', 'The week&rsquo;s Ices'), ('p-scores', 'Box Scores', 'Scores, standings, lineups'), ('p-markets', 'Markets', 'The wire and the odds'), ('p-forecast', 'Forecast', f'Week {NXT}'), ('p-records', 'Record Watch', 'Set or tied this week')]
+    _tiles = [x for x in _tiles if f'id="{x[0]}"' in body]
+    body += ('<!--S:backhead--><span id="p-back" class="anc"></span><style>.bp{margin:6px 0 6px;border-top:4px double #111;padding-top:14px;text-align:center}.bp-np{font-family:"UnifrakturCook",Georgia,serif;font-size:26px;line-height:1;margin-bottom:8px}.flipbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:26px 0 4px;padding:14px 12px;border:2px solid #111;background:#111;color:#f2efe6;font-family:"Archivo Narrow",Verdana,sans-serif;font-size:13px;font-weight:bold;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;border-radius:2px}.flipbtn:hover{background:#b3121b;border-color:#b3121b}.flipbtn svg{width:18px;height:18px;flex:none}.flipbtn.lite{background:transparent;color:#111;margin:14px 0 8px;padding:9px 12px;border-width:1px;font-size:11px}.flipbtn.lite:hover{background:#111;color:#f2efe6}.flipbtn.top{margin:10px 0 0;flex-wrap:wrap;row-gap:3px}.flipbtn .fb-s{flex-basis:100%;font-weight:500;font-size:9.5px;letter-spacing:.16em;opacity:.65}#doc .shl{font-family:"Old Standard TT",Georgia,serif;font-weight:bold;font-size:27px;line-height:1.12;letter-spacing:-.005em;color:#111;margin:4px 0 6px;padding-top:10px;border-top:3px solid #b3121b;text-wrap:balance}#doc h2.lhl{font-size:34px!important;line-height:1.08;margin:4px 0 8px!important;text-wrap:balance}#doc .deck{font-size:16.5px}@media(max-width:560px){#doc .shl{font-size:24px}#doc h2.lhl{font-size:29px!important}}#doc .story>div>img[style*="max-width:340px"]{max-width:600px!important;border-radius:4px!important}#doc .ednote>img{width:170px!important;height:170px!important;border-radius:10px!important;box-shadow:0 1px 6px #0003}@media(max-width:480px){#doc .ednote{flex-wrap:wrap}#doc .ednote>img{width:150px!important;height:150px!important;margin:0 auto}}#doc .deck{text-align:left!important;max-width:none!important;margin-left:0!important}#doc:not(.is-back) .pg-back{display:none}#doc.is-back .pg-front{display:none}#doc.flipping{transition:transform .34s cubic-bezier(.5,0,.9,.6),box-shadow .34s;will-change:transform}#doc.flipping.in{transition-timing-function:cubic-bezier(.1,.4,.5,1)}@media print{#doc .pg-back,#doc .pg-front{display:block!important}.flipbtn{display:none}}.bp-k{font-family:"Archivo Narrow",Verdana,sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#b3121b;font-weight:bold}'
+             '.bp-t{font-family:"Old Standard TT",Georgia,serif;font-weight:bold;font-size:34px;line-height:1.05;margin:4px 0 4px}.bp-s{font-style:italic;font-size:14px;color:#5c5a54}'
+             '.bp-g{display:grid;grid-template-columns:repeat(' + str(len(_tiles)) + ',minmax(0,1fr));gap:8px;margin:14px 0 4px}.bp-g a{display:block;border:1px solid #111;background:#fffdf7;padding:9px 6px 8px;text-decoration:none;color:#111;border-radius:2px}'
+             '.bp-g a b{display:block;font-family:"Archivo Narrow",Verdana,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase}.bp-g a i{display:block;font-size:10.5px;color:#5c5a54;margin-top:3px;line-height:1.25}'
+             '.bp-g a:hover{background:#111;color:#fffdf7}.bp-g a:hover i{color:#fffdf7cc}@media(max-width:560px){.bp-g{grid-template-columns:repeat(2,minmax(0,1fr))}' + ('.bp-g a:last-child{grid-column:1/-1}' if len(_tiles) % 2 else '') + '.bp-t{font-size:28px}}</style>'
+             '<div class="bp"><div class="bp-np">The Mini Beer Minute</div><div class="bp-k">The flip side &middot; Week ' + str(W) + '</div><div class="bp-t">The Back Pages</div><div class="bp-s">The week&rsquo;s stat sheets, all of them open.</div>'
+             '<div class="bp-g">' + ''.join(f'<a href="#{a}" data-open="{a}"><b>{n}</b><i>{s}</i></a>' for a, n, s in _tiles) + '</div></div>'
+             '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-open]");if(!a)return;var el=document.getElementById(a.dataset.open);if(!el)return;var d=el.closest("details")||(el.nextElementSibling&&el.nextElementSibling.matches&&el.nextElementSibling.matches("details")?el.nextElementSibling:null);'
+             'if(!d){var n=el;while(n&&!(n.matches&&n.matches("details")))n=n.nextElementSibling;d=n}if(d)d.open=true;e.preventDefault();(d||el).scrollIntoView({behavior:"smooth",block:"start"})});</script>')
+    body = body.replace('<!--S:archives--><span id="p-records" class="anc"></span>', '<!--S:archives--><span id="p-records" class="anc"></span>' + cap('PART V &middot; RECORD WATCH'), 1)
 chunks = _re.split(r'<!--S:(\w+)-->', body)
 front, sections = chunks[0], dict(zip(chunks[1::2], chunks[2::2]))
 missing = [k for k in ORDER if k not in sections]
 if missing: raise SystemExit(f'sections not built: {missing}')
 # the parts fold at their caps so the issue reads short on a phone; the reader's choice is remembered (FOLD_JS)
 FOLDS = [('ices', ['ices'], False), ('scores', ['scores', 'standings', 'lineup'], False), ('markets', ['markets', 'features'], False), ('preview', ['preview', 'cleared', 'races'], False)]
+if _ed.get('BACK_PAGES'): FOLDS = []   # on the back side every sheet is open; the flip replaced the folds
 def _fold(key, keys, open_):
     html = ''.join(sections[k] for k in keys)
     m_ = _re.search(r'<div class="cap-div"><span>(.*?)</span></div>', html)
@@ -824,11 +849,36 @@ def _fold(key, keys, open_):
     return f'<details class="pfold" data-k="{key}"{" open" if open_ else ""}><summary><div class="cap-div"><span>{head}</span><i class="fb"></i></div></summary>{rest}</details>'
 _done = set()
 _out = front
+_FLIP = bool(_ed.get('BACK_PAGES'))
+if _FLIP: _out = '<div class="pg-front">' + front
 for k in ORDER:
+    if _FLIP and k == 'backhead':
+        _out += f'<button type="button" class="flipbtn" data-flip="back">{_ARROW}Flip to The Back Pages</button></div><div class="pg-back">'
+    if _FLIP and k == 'notes':
+        _out += f'<button type="button" class="flipbtn" data-flip="front">{_ARROW}Flip back to the stories</button>'
     if k in _done: continue
     f_ = next((f for f in FOLDS if k in f[1]), None)
     if f_: _out += _fold(*f_); _done.update(f_[1])
     else: _out += sections[k]; _done.add(k)
+if _FLIP:
+    _out = _out.replace('<div class="bp-g">', f'<button type="button" class="flipbtn lite" data-flip="front">{_ARROW}Flip back to the stories</button><div class="bp-g">', 1) + '</div>'
+    _out += """<script>(function(){var doc=document.getElementById('doc');if(!doc)return;var busy=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function top(){var y=doc.getBoundingClientRect().top+window.pageYOffset-8;window.scrollTo(0,Math.max(0,y))}
+function set(side){doc.classList.toggle('is-back',side==='back');try{history.replaceState(null,'',side==='back'?'#back':location.pathname+location.search)}catch(e){}}
+function flip(side,then){if(busy)return;if((side==='back')===doc.classList.contains('is-back')){then&&then();return}
+ if(rm||!doc.animate&&!('ontransitionend' in doc)){set(side);top();then&&then();return}
+ busy=true;var dir=side==='back'?-1:1;var cy=window.innerHeight/2-doc.getBoundingClientRect().top;
+ doc.style.transformOrigin='50% '+cy+'px';doc.classList.add('flipping');doc.classList.remove('in');
+ doc.style.transform='perspective(1600px) rotateY(0deg)';void doc.offsetWidth;(function(){doc.style.transform='perspective(1600px) rotateY('+(dir*90)+'deg)';
+  setTimeout(function(){doc.classList.remove('flipping');set(side);top();
+   doc.style.transformOrigin='50% '+(window.innerHeight/2-doc.getBoundingClientRect().top)+'px';doc.style.transform='perspective(1600px) rotateY('+(-dir*90)+'deg)';
+   void doc.offsetWidth;doc.classList.add('flipping','in');doc.style.transform='perspective(1600px) rotateY(0deg)';
+   setTimeout(function(){doc.classList.remove('flipping','in');doc.style.transform='';doc.style.transformOrigin='';busy=false;then&&then()},360)},350)})()}
+window.mbmFlip=flip;
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-flip]');if(b){e.preventDefault();flip(b.dataset.flip);return}
+ var a=e.target.closest&&e.target.closest('a[href="#p-back"]');if(a){e.preventDefault();flip('back')}});
+var h=location.hash;if(h==='#back'||/^#p-/.test(h)){doc.classList.add('is-back');if(h!=='#back'){var el=document.getElementById(h.slice(1));el&&el.scrollIntoView()}}
+})();</script>"""
 body = _out + '<script>(function(){function k(d){return "mbm:fold:"+d.dataset.k}document.querySelectorAll("details[data-k]").forEach(function(d){try{var v=localStorage.getItem(k(d));if(v!==null)d.open=v==="1"}catch(e){}});document.addEventListener("toggle",function(e){var d=e.target;if(d.dataset&&d.dataset.k){try{localStorage.setItem(k(d),d.open?"1":"0")}catch(e2){}}},true)})();</script>'
 
 # ---------------- the broadsheet: the weekly issue's own skin ----------------
@@ -839,6 +889,7 @@ try:
     _dl += datetime.timedelta(days=(2 - _dl.weekday()) % 7 or 7)
 except Exception: _dl = datetime.date.today()
 DATELINE = f'Vol. {len(AT["seasons"]) + (0 if str(CUR) in AT["seasons"] else 1)} · No. {int(ISSUE)} · {_dl.strftime("%A, %B %-d, %Y")}'
+if _ed.get('BACK_PAGES'): DATELINE = _dl.strftime("%A, %B %-d, %Y")   # one line: issue number and date; the week is in the line above the nameplate
 PROGRAM_CSS = """<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Archivo+Narrow:wght@500;700&display=swap"><style>
 :root{--deep:#f2efe6;--felt:#ebe7dc;--rail:#111;--chalk:#111;--dim:#5c5a54;--hot:#b3121b;--cool:#111;--edge:#b8b4a8;--ice:#111;--ink:#111;--red:#b3121b;--news:#f2efe6}
 body{background:#d8d4c8;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
@@ -862,7 +913,7 @@ body{background:#d8d4c8;color:var(--ink);font-family:Georgia,"Times New Roman",s
 .pfold>summary{list-style:none;cursor:pointer}.pfold>summary::-webkit-details-marker{display:none}.pfold>summary .cap-div{margin-bottom:0}.pfold[open]>summary .cap-div{margin-bottom:14px}
 .cap-div .fb{position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);margin-left:10px;box-shadow:0 0 0 2px var(--news),0 0 0 3.5px var(--ink)}
 .cap-div .fb:before,.cap-div .fb:after{content:"";position:absolute;left:50%;top:50%;background:#fff;transform:translate(-50%,-50%)}.cap-div .fb:before{width:12px;height:2px}.cap-div .fb:after{width:2px;height:12px}.pfold[open] .cap-div .fb:after{display:none}
-html{scroll-behavior:smooth}.anc{display:block;position:relative;top:-8px}#s-lead,#s-mid,#s-closer{scroll-margin-top:10px}.inside{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 0;margin:6px auto 0;padding-top:6px;border-top:1px solid var(--ink);font-family:"Archivo Narrow",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}.inside .ins{font-weight:700;color:var(--hot);letter-spacing:.3em;margin-right:10px}.inside a{color:var(--ink);text-decoration:none;white-space:nowrap}.inside a+a:before{content:"\\00b7";margin:0 7px;color:var(--hot)}.inside .pg{font-weight:700;margin-left:5px;color:var(--hot)}@media(max-width:480px){.inside{font-size:9.5px;letter-spacing:.1em}.inside .ins{width:100%;text-align:center;margin:0 0 2px}}.eyebrow{font-family:"Archivo Narrow",sans-serif;color:var(--ink);font-size:12px;letter-spacing:.26em;font-weight:700;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 0 3px;margin:0 0 10px}
+html{scroll-behavior:smooth}.anc{display:block;position:relative;top:-8px}#s-lead,#s-mid,#s-mid2,#s-closer{scroll-margin-top:10px}.under{margin-top:14px}.inside{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 0;margin:6px auto 0;padding-top:6px;border-top:1px solid var(--ink);font-family:"Archivo Narrow",sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}.inside .ins{font-weight:700;color:var(--hot);letter-spacing:.3em;margin-right:10px}.inside a{color:var(--ink);text-decoration:none;white-space:nowrap}.inside a+a:before{content:"\\00b7";margin:0 7px;color:var(--hot)}.inside .pg{font-weight:700;margin-left:5px;color:var(--hot)}@media(max-width:480px){.inside{font-size:9.5px;letter-spacing:.1em}.inside .ins{width:100%;text-align:center;margin:0 0 2px}}.eyebrow{font-family:"Archivo Narrow",sans-serif;color:var(--ink);font-size:12px;letter-spacing:.26em;font-weight:700;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 0 3px;margin:0 0 10px}
 .eyebrow.hot{color:var(--red);border-color:var(--red)}
 .rule{margin:26px 0}.rule span{color:var(--ink);font-size:0}.rule span:before{content:"\\2756";font-size:12px}.rule:before,.rule:after{background:var(--ink)!important;opacity:.35}
 .tiny.dim,.dim{color:var(--dim)}.mono{font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.02em;font-size:12.5px}
