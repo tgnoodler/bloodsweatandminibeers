@@ -1050,5 +1050,32 @@
 "win": "SUN NOON",
 "game": "Q4 14:21",
 "empty": false
+},
+{
+"time": "2026-12-06 14:32",
+"clock": "2:32 PM",
+"kind": "cleared",
+"owner": "Will",
+"id": "8148",
+"player": "Jameson Williams",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-06 14:32",
+"clock": "2:32 PM",
+"kind": "averted",
+"owner": "Will",
+"id": "8148",
+"player": "Jameson Williams",
+"pos": "WR",
+"pts": 3.8,
+"win": "SUN NOON",
+"game": "Q4 12:39",
+"empty": false,
+"low": 0,
+"low_at": "Q4 12:39"
 }
 ]
