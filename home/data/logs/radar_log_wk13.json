@@ -522,5 +522,17 @@
 "win": "SUN NOON",
 "game": "Q1 6:01",
 "empty": false
+},
+{
+"time": "2026-12-06 12:31",
+"clock": "12:31 PM",
+"kind": "cleared",
+"owner": "PJ",
+"id": "13285",
+"player": "Malachi Fields",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
