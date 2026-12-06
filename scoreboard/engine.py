@@ -19,6 +19,7 @@ TD = {'pass': ('throws a touchdown', 'Passing', '40+ yard pass'),
       'ret': ('returns one for a touchdown', 'Return', 'Return'),
       'def': ('scores', 'Defense', 'Defense')}
 HURT = ('Out', 'IR', 'Doubtful')
+OUT = ('Out', 'IR', 'Sus', 'PUP', 'NA')     # cannot play today: the Ice Radar's own list
 # the mistakes that take points off a player in this league: how the Rundown says it, and the label on the card
 SLIP = {'fgmiss': ('misses a field goal', 'Missed field goal'), 'xpmiss': ('misses an extra point', 'Missed extra point'),
         'pass_int': ('throws an interception', 'Interception'), 'fum_lost': ('loses a fumble', 'Fumble lost')}
@@ -224,9 +225,9 @@ class Engine:
         def is_iced(owner, fid):
             return any(x['owner'] == owner and x['id'] == fid for x in iced)
 
-        def confirm(owner, fid, p, pts, why):
-            iced.append({'owner': owner, 'id': fid, 'p': p, 'pts': pts})
-            what = '%s finished at %s' % (p, num(pts)) if p else 'an empty slot finished at 0.0'
+        def confirm(owner, fid, p, pts, why, what=None, out=False):
+            iced.append(dict({'owner': owner, 'id': fid, 'p': p, 'pts': pts}, **({'out': 1} if out else {})))
+            what = what or ('%s finished at %s' % (p, num(pts)) if p else 'an empty slot finished at 0.0')
             add('confirmed', owner, fid, '%s is Iced. %s.' % (owner, what), p=p, pts=pts, g=why)
             flags.pop(owner + '|' + fid, None)
 
@@ -265,6 +266,15 @@ class Engine:
                     continue
                 if g['st'] == 0:
                     flags.pop(key, None)
+                    continue
+                if g['st'] == 1 and is_iced(owner, fid):
+                    # called early because he was out (see below). It stands unless he turns up with points after all.
+                    if pts > 0:
+                        was = [x for x in iced if x['owner'] == owner and x['id'] == fid][0]
+                        iced.remove(was)
+                        p = name(pid)
+                        add('overturned', owner, pid, '%s was Iced with %s ruled out. He has played after all.' % (owner, p), p=p)
+                        add('averted', owner, pid, '%s now has %s. %s is not Iced.' % (p, trim(pts), owner), p=p, pts=pts, g=g['lab'], fix=1)
                     continue
                 if g['st'] == 1:
                     if g['half'] or g['q'] == 2:
@@ -330,7 +340,7 @@ class Engine:
         # game has not finished after all: nobody can be Iced by a player who still has football to play.
         def unfinished(x):
             g = None if x['id'].startswith('empty-') else G.get(team(x['id']))
-            return bool(g) and g['st'] < 2
+            return bool(g) and g['st'] < 2 and not (x.get('out') and g['st'] == 1)
         if len(ms) >= len(owners):
             for key in [k for k in flags if k not in seen]:
                 flags.pop(key)
@@ -352,6 +362,14 @@ class Engine:
                     info = injury(pid) or {}
                 except Exception:
                     info = {}
+                if info.get('injury_status') in OUT and f['pts'] <= 0:
+                    # He cannot score: an inactive starter is Iced once his game is under way, the same as the Ice Radar
+                    # calls it, without waiting for the final. Listed before kickoff, or ruled out during the game.
+                    p = name(pid)
+                    before = 0 < (info.get('news_updated') or 0) < g['kick']
+                    what = ('%s was listed out and started anyway' % p) if before else ('%s is ruled out at %s' % (p, num(f['pts'])))
+                    confirm(owner, pid, p, (0 if f['pts'] == 0 else f['pts']), 'OUT', what=what, out=True)
+                    continue
                 if info.get('injury_status') in HURT:
                     f['said'].append('injury')
                     p = name(pid)

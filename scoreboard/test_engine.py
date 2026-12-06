@@ -116,7 +116,7 @@ assert not E.s['iced'] and not any(e['kind'] == 'confirmed' and e['owner'] == 'C
 print('the last game kicks off: the empty slot is an Ice; a hurt starter at zero is flagged')
 lg = game('DDD', 'CCC', late_kick, 1, '5:00')
 n = tick(215, sched(fin[0], lg), lineups({'q1': 21, 'w1': 14.5, 'r2': 6.3}, {'r1': 38, 'BBB': 1.0, 'w2': 1.5}, cy_=['x1', 'x3'], c={'x3': 3.0}), st4,
-         injury=lambda pid: {'injury_status': 'Out'} if pid == 'x1' else {})
+         injury=lambda pid: {'injury_status': 'Doubtful'} if pid == 'x1' else {})
 kinds = sorted(e['kind'] for e in n)
 assert {'confirmed', 'injury'} <= set(kinds), kinds
 assert [e for e in n if e['kind'] == 'confirmed'][0]['text'] == 'Dee is Iced. an empty slot finished at 0.0.'
@@ -140,6 +140,37 @@ E3.s['iced'].append({'owner': 'Cy', 'id': 'x1', 'p': 'x1', 'pts': 0})
 E3.ev.insert(0, {'t': K, 'kind': 'confirmed', 'owner': 'Cy', 'id': 'x1', 'text': 'Cy is Iced. x1 finished at 0.', 'p': 'x1', 'pts': 0, 'g': 'BYE'})
 E3.tick(K + 2 * MIN, quiet, [roster(1, ['q1', 'new9'], {}), roster(2, bob, {}), roster(3, ['x1'], {}), roster(4, ['x2'], {})], [])
 assert not E3.s['iced'] and not any(e['kind'] == 'confirmed' for e in E3.ev)
+
+# ---- a starter who is out ----
+print('a starter listed out before kickoff is Iced once his game is under way, not at the final')
+E5 = Engine(12, W)
+def both(q, clock, over=False):
+    return sched(game('BBB', 'AAA', K, q, clock, over=over), game('DDD', 'CCC', K, q, clock, over=over))
+def four(cy=None):
+    return [roster(1, ann, ahead5), roster(2, bob, {'r1': 9.0, 'BBB': 4.0, 'w2': 2.0}), roster(3, ['x1'], cy or {}), roster(4, ['x2'], {'x2': 5.0})]
+ahead5 = {'q1': 30.0, 'r2': 10.0, 'w1': 20.0}
+listed = lambda pid: {'injury_status': 'Out', 'news_updated': K - 90 * MIN} if pid == 'x1' else {}
+E5.tick(K - 20 * MIN, sched(game('BBB', 'AAA', K), game('DDD', 'CCC', K)), four(), [])
+n = E5.tick(K + 9 * MIN, both(1, '7:00'), four(), [], listed)
+got = [e for e in n if e['kind'] == 'confirmed']
+assert len(got) == 1 and got[0]['text'] == 'Cy is Iced. Late Guy was listed out and started anyway.' and got[0]['g'] == 'OUT', n
+assert not any(e['kind'] == 'injury' for e in n), n
+assert [(x['owner'], x['id'], x.get('out')) for x in E5.s['iced']] == [('Cy', 'x1', 1)] and E5.status['confirmed'] == 1
+print('it stands while his game is still being played, and nothing more is said about him')
+n = E5.tick(K + 40 * MIN, both(2, '9:00'), four(), [], listed)
+assert [x['id'] for x in E5.s['iced']] == ['x1'] and not any(e['owner'] == 'Cy' and e['kind'] in ('confirmed', 'watch', 'warning', 'injury') for e in n), n
+print('if he turns up with points after all, the Ice is taken back')
+n = E5.tick(K + 60 * MIN, both(3, '12:00'), four({'x1': 2.0}), [], listed)
+assert not E5.s['iced'] and sorted(e['kind'] for e in n if e['owner'] == 'Cy' and e['kind'] in ('overturned', 'averted')) == ['averted', 'overturned'], n
+assert E5.status['confirmed'] == 0
+print('a starter ruled out during the game at zero is Iced the same way, and the final does not call it twice')
+E6 = Engine(12, W)
+E6.tick(K - 20 * MIN, sched(game('BBB', 'AAA', K), game('DDD', 'CCC', K)), four(), [])
+n = E6.tick(K + 100 * MIN, both(3, '5:00'), four(), [], lambda pid: {'injury_status': 'Out', 'news_updated': K + 50 * MIN} if pid == 'x1' else {})
+assert [e['text'] for e in n if e['kind'] == 'confirmed'] == ['Cy is Iced. Late Guy is ruled out at 0.'], n
+E6.tick(K + 190 * MIN, both(4, '0:00', over=True), four(), [])
+n = E6.tick(K + 240 * MIN, both(4, '0:00', over=True), four(), [])
+assert [x['id'] for x in E6.s['iced']] == ['x1'] and sum(1 for e in E6.ev if e['kind'] == 'confirmed' and e['owner'] == 'Cy') == 1, E6.s['iced']
 
 # ---- starters below zero ----
 print('a kicker misses early in the first quarter: a card at once, with the cause, the number and the clock')
