@@ -1241,5 +1241,44 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-06 15:47",
+"clock": "3:47 PM",
+"kind": "outlook",
+"owner": "Ian",
+"id": "10236",
+"player": "Dalton Kincaid",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:15",
+"empty": false
+},
+{
+"time": "2026-12-06 15:47",
+"clock": "3:47 PM",
+"kind": "outlook",
+"owner": "Will",
+"id": "3214",
+"player": "Hunter Henry",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:15",
+"empty": false
+},
+{
+"time": "2026-12-06 15:47",
+"clock": "3:47 PM",
+"kind": "outlook",
+"owner": "Sko",
+"id": "12491",
+"player": "Corey Kiner",
+"pos": "RB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:15",
+"empty": false
 }
 ]
