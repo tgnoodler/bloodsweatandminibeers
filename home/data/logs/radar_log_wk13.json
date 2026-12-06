@@ -149,5 +149,18 @@
 "pts": 0,
 "win": "THU NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-06 12:02",
+"clock": "12:02 PM",
+"kind": "confirmed",
+"owner": "Tanner",
+"id": "12490",
+"player": "Bhayshul Tuten",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 15:00",
+"empty": false
 }
 ]
