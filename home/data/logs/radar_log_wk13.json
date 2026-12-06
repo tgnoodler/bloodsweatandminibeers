@@ -863,5 +863,17 @@
 "pts": -1.0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-06 13:12",
+"clock": "1:12 PM",
+"kind": "cleared",
+"owner": "Pelan",
+"id": "12512",
+"player": "Quinshon Judkins",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
