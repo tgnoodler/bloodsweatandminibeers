@@ -1001,5 +1001,17 @@
 "win": "SUN NOON",
 "game": "Q3 15:00",
 "empty": false
+},
+{
+"time": "2026-12-06 14:09",
+"clock": "2:09 PM",
+"kind": "cleared",
+"owner": "Pelan",
+"id": "4993",
+"player": "Mike Gesicki",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
