@@ -736,5 +736,57 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-06 12:50",
+"clock": "12:50 PM",
+"kind": "adv",
+"owner": "Ian",
+"id": "2020",
+"player": "Cairo Santos",
+"pos": "K",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-06 12:50",
+"clock": "12:50 PM",
+"kind": "adv",
+"owner": "Will",
+"id": "13394",
+"player": "Josh Cameron",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-06 12:50",
+"clock": "12:50 PM",
+"kind": "adv",
+"owner": "Will",
+"id": "11786",
+"player": "Cam Little",
+"pos": "K",
+"pts": -1.0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-06 12:50",
+"clock": "12:50 PM",
+"kind": "adv",
+"owner": "Ty",
+"id": "11620",
+"player": "Rome Odunze",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
