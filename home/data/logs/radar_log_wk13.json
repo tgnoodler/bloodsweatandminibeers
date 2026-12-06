@@ -1190,5 +1190,44 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-06 15:40",
+"clock": "3:40 PM",
+"kind": "outlook",
+"owner": "Will",
+"id": "12526",
+"player": "Tetairoa McMillan",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:26",
+"empty": false
+},
+{
+"time": "2026-12-06 15:40",
+"clock": "3:40 PM",
+"kind": "outlook",
+"owner": "Craig",
+"id": "11646",
+"player": "Jalen Coker",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:26",
+"empty": false
+},
+{
+"time": "2026-12-06 15:40",
+"clock": "3:40 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "6794",
+"player": "Justin Jefferson",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:26",
+"empty": false
 }
 ]
