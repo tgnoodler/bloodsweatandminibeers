@@ -1304,5 +1304,17 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-06 16:00",
+"clock": "4:00 PM",
+"kind": "cleared",
+"owner": "Ian",
+"id": "10236",
+"player": "Dalton Kincaid",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
