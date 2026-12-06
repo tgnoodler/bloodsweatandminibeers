@@ -699,5 +699,30 @@
 "empty": false,
 "low": 0,
 "low_at": "Q1 00:30"
+},
+{
+"time": "2026-12-06 12:48",
+"clock": "12:48 PM",
+"kind": "adv",
+"owner": "Will",
+"id": "8148",
+"player": "Jameson Williams",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 14:53",
+"empty": false
+},
+{
+"time": "2026-12-06 12:48",
+"clock": "12:48 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "12514",
+"player": "Emeka Egbuka",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
