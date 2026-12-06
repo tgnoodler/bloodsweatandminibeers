@@ -1342,5 +1342,18 @@
 "win": "SUN 3PM",
 "game": "Q2 14:51",
 "empty": false
+},
+{
+"time": "2026-12-06 16:08",
+"clock": "4:08 PM",
+"kind": "adv",
+"owner": "Will",
+"id": "3214",
+"player": "Hunter Henry",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q2 14:54",
+"empty": false
 }
 ]
