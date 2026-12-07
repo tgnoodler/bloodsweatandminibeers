@@ -279,4 +279,10 @@ for kind in ('td', 'confirmed', 'lead', 'swing', 'ender', 'negative', 'warning',
 for need in ('function drawCard(e){', 'function shrOpen(e,from){', "closest('.cd[data-h]')", '<p class="shtip">', '.hub .shr{'):
     assert need in tpl, 'the share cards lost %r' % need
 print('every Rundown card carries its key, and every kind of line has a share card')
+
+# the door to the Bib & Bubble Watch: on the Scoreboard, hidden until watch.html answers
+for need in ('<a class="bbw" href="watch.html" hidden>', '.hub .bbw{', "var a=R.querySelector('.bbw')", "+'watch.html',{method:'HEAD'"):
+    assert need in tpl, 'the door to the Bib & Bubble Watch lost %r' % need
+assert tpl.index('<div class="med"') < tpl.index('<a class="bbw"') < tpl.index('<section class="iw"'), 'the door belongs between the median strip and the Ice watch'
+print('the Scoreboard carries the door to the Bib & Bubble Watch, shut until that page exists')
 print('\nall build checks passed')

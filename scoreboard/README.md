@@ -74,6 +74,12 @@ when it answers. Nothing is uploaded or stored, and the build does nothing for i
 file, the button saves the picture instead. A new kind of line needs an entry in `cardSpec()`, or its picture falls
 back to the line's own sentence.
 
+## Bib & Bubble Watch
+
+The Scoreboard carries a slim bar under the median strip that opens `watch.html`, the Bib & Bubble Watch. The bar is
+in `template.html` hidden, and the page shows it only once `watch.html` answers (it asks when it loads, then every
+five minutes). So the bar can ship before the page, and it goes away by itself if the page is taken down.
+
 ## Joining this up with the home build
 
 The page reads three files from this folder (`wire.json`, `status.json`, `latest.json`). To hand the Scoreboard back
