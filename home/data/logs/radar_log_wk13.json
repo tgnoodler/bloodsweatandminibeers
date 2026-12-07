@@ -1582,5 +1582,18 @@
 "pts": 0,
 "win": "SUN NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-06 20:57",
+"clock": "8:57 PM",
+"kind": "watch",
+"owner": "Hayden",
+"id": "5001",
+"player": "Dalton Schultz",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q3 15:00",
+"empty": false
 }
 ]
