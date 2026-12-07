@@ -6,7 +6,7 @@ import glob, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.environ.get('MBM_SITE') or os.path.join(ROOT, 'site')
 MARK = 'id="sitenav"'
-VER = 'data-v="bar5"'   # stamped on the bar. Bump it when the bar changes: a page carrying an older bar gets it replaced
+VER = 'data-v="bar6"'   # stamped on the bar. Bump it when the bar changes: a page carrying an older bar gets it replaced
 OLD = re.compile(r'(?:<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?family=(?:Oswald:wght@500;600|Caveat:wght@600;700|Archivo\+Black&family=Archivo:wght@500;600;700)&display=swap">)?'
                  r'<style>#sitenav\{.*?</style><nav id="sitenav".*?</nav><script>\(function\(\)\{var n=document\.getElementById\("sitenav"\).*?</script>', re.S)
 BOTTLE = os.path.join(ROOT, 'build', 'photos', 'smirnoff-ice.png')
@@ -26,7 +26,9 @@ CSS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ar
        '#sitenav i.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#57534e;margin-left:6px;vertical-align:1px;transition:background .3s,box-shadow .3s}'
        '#sitenav.live i.dot{background:#ff3b4a;box-shadow:0 0 6px #ff3b4a,0 0 14px #ff3b4a;animation:navglow 2.2s ease-in-out infinite}'
        '@keyframes navglow{50%{box-shadow:0 0 3px #ff3b4a,0 0 8px #ff3b4a}}'
-       '#sitenav .snb{display:none;margin-left:auto;width:42px;height:44px;margin-right:-10px;padding:0 10px;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}'
+       # align-items:stretch is not decoration: Safari gives every <button> align-items:flex-start, and the three bars have no width of their
+       # own, so without it they are 0 wide on every iPhone (the button still works, with nothing drawn on it). Chrome never shows that.
+       '#sitenav .snb{display:none;margin-left:auto;width:42px;height:44px;margin-right:-10px;padding:0 10px;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}'
        '#sitenav .snb u{display:block;height:2.5px;background:#fff;border-radius:2px;text-decoration:none}'
        '#sitenav .snd{display:none;position:absolute;left:0;right:0;top:100%;background:#1c1917f7;padding:0 18px 8px;border-bottom:1px solid #f5efe322;box-shadow:0 14px 24px #0008}#sitenav.open .snd{display:block}'
        '#sitenav .snd a{display:flex;justify-content:space-between;align-items:center;padding:14px 0 12px;border-top:1px solid #ffffff22;font:400 19px "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:.02em}#sitenav .snd a.here{color:#ff6a5c}'

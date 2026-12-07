@@ -280,6 +280,18 @@ for need in ('function drawCard(e){', 'function shrOpen(e,from){', "closest('.cd
     assert need in tpl, 'the share cards lost %r' % need
 print('every Rundown card carries its key, and every kind of line has a share card')
 
+# The bar across the top: its menu button is three bars inside a <button> laid out as a column. Safari gives every
+# <button> align-items:flex-start, so bars with no width of their own came out 0 wide there: nothing drawn on any
+# iPhone, though a tap on the empty corner still opened the menu. Chrome stretches them, so no Chrome check sees it.
+# The Scoreboard's template carries its own copy of the bar, which navbar.py's pass over the site does not reach.
+nav_src = open(os.path.join(HOME_BUILD, 'navbar.py')).read()
+nav_ver = re.search(r"VER = '(data-v=\"bar\d+\")'", nav_src).group(1)
+for where, text in (('home/build/navbar.py', nav_src), ('scoreboard/template.html', tpl)):
+    rule = re.search(r'#sitenav \.snb\{([^}]*)\}', text)
+    assert rule and 'align-items:stretch' in rule.group(1), 'the menu button in %s leaves align-items to the browser, and Safari then draws its three bars 0 wide' % where
+assert nav_ver in tpl, 'the Scoreboard template carries an older bar than navbar.py writes (%s): restamp it in the same commit' % nav_ver
+print('the menu button is drawn in Safari too, and the Scoreboard template carries the bar navbar.py writes')
+
 # the door to the Bib & Bubble Watch: on the Scoreboard, hidden until watch.html answers
 for need in ('<a class="bbw" href="watch.html" hidden>', '.hub .bbw{', "var a=R.querySelector('.bbw')", "+'watch.html',{method:'HEAD'"):
     assert need in tpl, 'the door to the Bib & Bubble Watch lost %r' % need
