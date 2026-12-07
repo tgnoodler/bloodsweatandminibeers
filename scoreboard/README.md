@@ -81,7 +81,10 @@ still take a seat, and the owner who is wearing the bib. It is one file, written
 makes it: it carries the site's bar, the service-worker tag and `loading=` on its pictures already, so `navbar.py`,
 `repoint()` and `imgout.py` pass over it. The one thing the build does change is the bar itself, which `navbar.py`
 restamps here as on every page when its `VER` is bumped (bar5 on 2026-12-06, when the page joined the bar across
-the top, second after the Scoreboard). Readers reach it from that bar and from the Scoreboard.
+the top, second after the Scoreboard). Readers reach it from that bar and from the Scoreboard. Its photos are
+written `decoding="sync"`: the page writes new picture tags on every redraw, and Safari's engine can paint a loaded
+photo as an empty box until it has decoded the file when the tag says `async` or says nothing. Chrome never shows
+that, so a picture taken in Chrome is no proof for an iPhone.
 
 **The bracket.** The six seeds are drawn as the bracket they would play: the two first-round games (4 v 5 and
 3 v 6, Week 15), the semifinals, where the 1 seed meets the winner of 4 v 5 and the 2 seed the winner of 3 v 6

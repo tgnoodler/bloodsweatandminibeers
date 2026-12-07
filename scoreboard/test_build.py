@@ -307,6 +307,7 @@ assert build.SW_TAG in watch, 'the watch page does not register the service work
 assert '<meta name="robots" content="noindex">' in watch, 'the watch page should stay out of search results'
 for tag in re.findall(r'<img\b[^>]*>', watch):
     assert 'loading=' in tag, 'a picture on the watch page has no loading= and would be rewritten by imgout: %s' % tag[:80]
+    assert 'decoding="sync"' in tag, 'a picture on the watch page is not decoding="sync", and Safari can paint it as an empty box: %s' % tag[:80]
 feed = {}
 for art in re.findall(r'<article class="fgt" data-i="\d+".*?</article>', tpl, flags=re.S):
     for src, nm in re.findall(r'<img class="ph" src="([^"]+)"[^>]*>.*?<span class="nm"><i>([^<]+)</i>', art, flags=re.S):

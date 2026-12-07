@@ -221,7 +221,10 @@ function posv(o){return o+(/s$/i.test(o)?'’':'’s')}
 function many(n,w){return n+' '+w+(n===1?'':'s')}
 function hhmm(t){var d=new Date(t);var h=d.getHours()%12||12,m=d.getMinutes();return h+':'+(m<10?'0':'')+m}
 function secs(c){var m=/^(\d+):(\d+)$/.exec(c||'');return m?+m[1]*60+ +m[2]:900}
-function img(n,eager){return '<img alt="" loading="'+(eager?'eager':'lazy')+'" decoding="async" src="'+esc(PH[n]||'')+'">'}
+/* an owner's photo. decoding="sync" because Safari can paint a loaded photo as an empty box until it has decoded the file, both when the tag
+   asks for async and when it says nothing, and every redraw here writes new tags. Not lazy: all twelve files are fetched for the row of
+   faces at the top anyway. loading= stays on the tag because the site's picture script (imgout.py) rewrites any tag without it */
+function img(n){return '<img alt="" loading="eager" decoding="sync" src="'+esc(PH[n]||'')+'">'}
 function short(n){var m=n.split(' ');return m.length>1&&!/DEF$/.test(n)?m[m.length-1].replace(/\b(Jr\.|Sr\.|II|III)$/,'').trim()||m[m.length-2]||m[0]:n}
 function listOf(list){list=list.slice().sort(function(a,b){return b.pr-a.pr});var s=list.slice(0,2).map(function(x){return short(x.n)});
  if(s.length===2&&s[0]===s[1])s=list.slice(0,2).map(function(x){return x.n.charAt(0)+'. '+short(x.n)});if(list.length>2)s.push((list.length-2)+' more');
@@ -455,7 +458,7 @@ function person(n){
  var cap=open?'<p class="cap">His chance by the record he finishes on. He has '+many(open,'result')+' left.</p>':'';
  var tag=i<BYES?(i+1)+' seed &middot; bye':i<SEATS?(i+1)+' seed'+(i===SEATS-1&&!M.settled&&!F.clinched?' &middot; last seat':''):
   i===N-1?ord(N)+' &middot; '+(M.settled||F.biblock?'wears the bib':'wearing the bib'):ord(i+1)+(i===SEATS&&!M.settled&&!F.out?' &middot; first man out':'');
- h+='<div class="cols"><section><div class="who" data-o="'+esc(n)+'">'+img(n,1)+'<div class="tx"><em>'+tag+'</em><b>'+esc(n)+'</b><span>'+recS(n)+'</span><span class="pf">'+big(M.rec[n].pf)+' points</span><small>'+(M.settled?'Final':live?'As projected right now':'As it stands')+'</small></div></div>';
+ h+='<div class="cols"><section><div class="who" data-o="'+esc(n)+'">'+img(n)+'<div class="tx"><em>'+tag+'</em><b>'+esc(n)+'</b><span>'+recS(n)+'</span><span class="pf">'+big(M.rec[n].pf)+' points</span><small>'+(M.settled?'Final':live?'As projected right now':'As it stands')+'</small></div></div>';
  h+='<div class="tri">'+(M.settled?cell('Seat',i<SEATS?'In':'Out',(i<SEATS?'c-g':'c-n')+' w'):F.clinched?cell('Seat','Clinched','c-g w'):F.out?cell('Seat','Out','c-n w'):cell('Seat',num('po:'+n,pc(P.po)+'%')+dl(P.po,P.po0,true)))+
   (M.settled?cell('Bye',i<BYES?'Yes':'No',(i<BYES?'c-g':'c-n')+' w'):F.bye?cell('Bye','Clinched','c-g w'):F.out||byeDead?cell('Bye','No','c-n w'):cell('Bye',num('bye:'+n,pc(P.bye)+'%')+dl(P.bye,P.bye0,true)))+
   (M.settled?cell('Bib',i===N-1?'Wears it':'Safe',(i===N-1?'c-r':'c-n')+' w'):F.biblock?cell('Bib','Locked in','c-r w'):F.bibsafe?cell('Bib','Safe','c-n w'):cell('Bib',num('bib:'+n,pc(P.bib)+'%')+dl(P.bib,P.bib0,false)))+'</div>';
@@ -528,7 +531,7 @@ function person(n){
 /* the twelve across the top, in seed order */
 function rail(){var el=D.getElementById('bbwrail');if(!el||!M)return;var O=M.order,N=O.length,sc=el.querySelector('.rl'),
   h='<a class="all'+(SEL?' bk" aria-label="Back to the bracket':' on')+'" href="'+link('')+'"><span>'+(SEL?'Back':'All<br>'+N)+'</span><b>Bracket</b></a><div class="rl">';
- O.forEach(function(n,i){h+='<a class="s'+(i<BYES?1:i<SEATS?2:i===N-1?4:3)+(n===SEL?' on':'')+'" href="'+link(n)+'">'+img(n,1)+'<i>'+(i+1)+'</i><b>'+esc(n)+'</b></a>'});h+='</div>';
+ O.forEach(function(n,i){h+='<a class="s'+(i<BYES?1:i<SEATS?2:i===N-1?4:3)+(n===SEL?' on':'')+'" href="'+link(n)+'">'+img(n)+'<i>'+(i+1)+'</i><b>'+esc(n)+'</b></a>'});h+='</div>';
  if(h!==railH){var x=sc?sc.scrollLeft:0;el.innerHTML=h;railH=h;sc=el.querySelector('.rl');sc.scrollLeft=x}el.hidden=false;
  if(railSel!==SEL){railSel=SEL;var on=sc.querySelector('a.on');
   if(!on)sc.scrollLeft=0;else{var a=on.getBoundingClientRect(),b=sc.getBoundingClientRect();sc.scrollLeft=Math.max(0,sc.scrollLeft+a.left-b.left-(b.width-a.width)/2)}}}
@@ -538,12 +541,12 @@ function league(){
  var O=M.order,N=O.length,P=M.p,F=M.flags,live=M.useProj&&!M.alldone,six=O[SEATS-1],h='',shown={};
  /* one line of a first-round game: the owner, the word for where he stands, and his chance of a seat where a score would go */
  function row(i){var n=O[i],cl=F[n].clinched&&!M.settled,hot=i===SEATS-1&&!M.settled&&!cl;shown[n]=1;
-  return '<a class="sl'+(hot?' hot':'')+'" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n,1)+'<span class="sd">'+(i+1)+'</span><span class="tx"><b>'+esc(n)+'</b><em'+(cl?' class="g"':'')+'>'+(M.settled?recS(n):cl?'Clinched':hot?'Last seat':'In')+'</em></span>'+
+  return '<a class="sl'+(hot?' hot':'')+'" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n)+'<span class="sd">'+(i+1)+'</span><span class="tx"><b>'+esc(n)+'</b><em'+(cl?' class="g"':'')+'>'+(M.settled?recS(n):cl?'Clinched':hot?'Last seat':'In')+'</em></span>'+
    (M.settled||cl?'':'<strong>'+num('po:'+n,pc(P[n].po)+'<small>%</small>')+dl(P[n].po,P[n].po0,true)+'</strong>')+'</a>'}
  /* a seed with a bye waits in the second round */
  function top(i){var n=O[i],s,g=0;shown[n]=1;
   if(M.settled)s=recS(n);else if(F[n].bye){s='Bye clinched';g=1}else if(F[n].clinched)s='Bye '+num('bye:'+n,pc(P[n].bye)+'%');else s='In '+num('po:'+n,pc(P[n].po)+'%')+dl(P[n].po,P[n].po0,true);
-  return '<a class="sl t-'+(i+1)+'" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n,1)+'<span class="sd">'+(i+1)+'</span><span class="tx"><b>'+esc(n)+'</b><em'+(g?' class="g"':'')+'>'+s+'</em></span></a>'}
+  return '<a class="sl t-'+(i+1)+'" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n)+'<span class="sd">'+(i+1)+'</span><span class="tx"><b>'+esc(n)+'</b><em'+(g?' class="g"':'')+'>'+s+'</em></span></a>'}
  function game(a,b,c){return '<div class="tg t-'+c+'">'+row(a)+row(b)+'</div>'}
  function tbd(c,t,of){return '<div class="tbd t-'+c+'">'+t+(of?'<span>'+of+'</span>':'')+'</div>'}
  h+='<p class="tap">Tap any owner for where he stands and what he needs.</p><div class="cols"><section><h2 class="rh"><b>'+(M.settled?'The bracket is set':'The bracket')+'</b><span>'+(M.settled?'final':live?'if it ended right now':'as it stands')+'</span></h2>';
@@ -566,7 +569,7 @@ function league(){
  if(M.settled)line=w+' finished last at '+recS(w)+' and wears the bib.';
  else if(live&&own)line=sayBib(own);
  else{var g=M.rec[x].w-M.rec[w].w;line=g>0?w+' is '+many(g,'game')+' back of '+x+toPlay(w)+'.':w+' and '+x+' are level at '+recS(w)+'. '+w+' is last by '+f1(M.rec[x].pf-M.rec[w].pf)+' points.';if(!live)line+=nextGame(w)}
- h+='<h2 class="rh"><b>The last slot</b><span>12th wears the bib</span></h2><div class="bibbox" data-o="'+esc(w)+'"><a class="in" href="'+link(w)+'">'+img(w,1)+'<div class="tx"><em>'+N+' seed &middot; '+(M.settled||F[w].biblock?'wears it':'wearing it')+'</em><b>'+esc(w)+'</b>'+
+ h+='<h2 class="rh"><b>The last slot</b><span>12th wears the bib</span></h2><div class="bibbox" data-o="'+esc(w)+'"><a class="in" href="'+link(w)+'">'+img(w)+'<div class="tx"><em>'+N+' seed &middot; '+(M.settled||F[w].biblock?'wears it':'wearing it')+'</em><b>'+esc(w)+'</b>'+
   (M.settled?'':'<strong>'+(F[w].biblock?'Locked in':num('bib:'+w,pc(P[w].bib)+'%')+dl(P[w].bib,P[w].bib0,false))+'</strong>')+'<span>'+esc(line)+(live?still(w):'')+'</span></div></a></div>';
  var nx=O.slice(0,N-1).filter(function(n){return !F[n].bibsafe&&P[n].bib>=0.5}).sort(function(a,b){return P[b].bib-P[a].bib});
  if(!M.settled&&nx.length){h+='<div class="knock"><h3>Next in line</h3>';
