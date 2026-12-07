@@ -65,6 +65,15 @@ those two files on every run, so they cannot be fixed in place from here.
 - **Lead change:** the lead passes from one owner to the other. If the owner passed has nobody left, it is final.
 - **Swing:** the 60 percent favorite changes without a lead change.
 
+## Share cards
+
+A tap on any card in the Rundown draws that line as a picture (1080 by 1350) and hands it to the phone's share sheet,
+so it can be texted. The picture is drawn in the reader's browser by `drawCard()` in `template.html`, from the same
+fields the card uses and the photos already on the page; a player's picture comes from Sleeper at its larger size
+when it answers. Nothing is uploaded or stored, and the build does nothing for it. Where a browser cannot share a
+file, the button saves the picture instead. A new kind of line needs an entry in `cardSpec()`, or its picture falls
+back to the line's own sentence.
+
 ## Joining this up with the home build
 
 The page reads three files from this folder (`wire.json`, `status.json`, `latest.json`). To hand the Scoreboard back

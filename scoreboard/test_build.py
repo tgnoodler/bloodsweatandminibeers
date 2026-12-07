@@ -264,4 +264,19 @@ for name in ('weekend.py', 'site.py', 'gen3.py', 'live.sh', 'week.sh', 'publish.
 for gone in ('ghost.py', 'gm2.py', 'gm_page.py', 'power.py'):
     assert not os.path.exists(os.path.join(HOME_BUILD, gone)), 'home/build/%s is back' % gone
 print('the Front Office rosters come from the season file, not from the GM desk')
+# The Rundown's share cards: a tap on a card draws that line as a picture, in the reader's browser, for texting. A card
+# drawn without its line's key (data-h) cannot be found again when it is tapped, and a kind of line with no entry in
+# cardSpec() gets a picture of bare text, so both are checked here against the page the build draws from.
+tpl = open(os.path.join(os.path.dirname(os.path.abspath(build.__file__)), 'template.html')).read()
+ev = tpl[tpl.index('function evHTML(e){'):tpl.index('var CW=1080')]
+import re
+opens = re.findall(r"open\+'[SML]('\+at|\">')", ev)
+assert len(opens) >= 12 and all(o == "'+at" for o in opens), 'a Rundown card is drawn without its key'
+spec = tpl[tpl.index('function cardSpec(e){'):tpl.index('function cWrap(')]
+for kind in ('td', 'confirmed', 'lead', 'swing', 'ender', 'negative', 'warning', 'injury', 'averted', 'overturned', 'cleared', 'watch'):
+    assert "k==='%s'" % kind in ev, 'the Rundown no longer draws a %s card' % kind
+    assert "k==='%s'" % kind in spec, 'no share card for a %s line' % kind
+for need in ('function drawCard(e){', 'function shrOpen(e,from){', "closest('.cd[data-h]')", '<p class="shtip">', '.hub .shr{'):
+    assert need in tpl, 'the share cards lost %r' % need
+print('every Rundown card carries its key, and every kind of line has a share card')
 print('\nall build checks passed')
