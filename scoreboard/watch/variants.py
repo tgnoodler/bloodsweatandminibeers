@@ -8,6 +8,7 @@
   f  the week file says 14, and the records are still a week behind
   g  Week 15: the playoffs
   i  every game is over but one that has not kicked off, and one owner has an empty slot he could still fill
+  j  games in progress at every kind of clock: each quarter, halftime, overtime, and a clock with no leading zero
 
 They are rehearsal sets, not history: Week 14's scores in e are Week 13's, moved onto Week 14's pairings."""
 import copy
@@ -115,3 +116,11 @@ for t in ms_i:
         t['players_points'].pop(gone, None)
         break
 put('i', {'week.json': wk, 'rosters.json': ro, 'ms.json': ms_i, 'scores.json': sc_i, 'ms14.json': ms14})
+
+# j: the slate in kickoff order, each game put at a different point of a game in progress, the rest left as they were
+CLOCKS = [('Q1', 1, '12:34'), ('Q2', 2, '07:32'), ('H', 2, ''), ('Q3', 3, '0:45'), ('Q4', 4, '02:00'), ('OT', 5, '08:00'), ('Q2', 2, '15:00'), ('Q4', 4, '00:00')]
+sc_j = copy.deepcopy(sc)
+for g, (q, qn, tr) in zip(sorted(sc_j, key=lambda g: g.get('start_time') or 0), CLOCKS):
+    g['status'] = 'in_game'
+    g['metadata'].update(is_over=False, is_in_progress=True, has_started=True, status='inprogress', quarter=q, quarter_num=qn, time_remaining=tr)
+put('j', {'week.json': wk, 'rosters.json': ro, 'ms.json': ms, 'scores.json': sc_j, 'ms14.json': ms14})

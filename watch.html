@@ -305,7 +305,7 @@ function paint(){
  if(MOVED.length){MOVED.forEach(function(n){[].forEach.call(BODY.querySelectorAll('[data-o]'),function(e){if(e.getAttribute('data-o').split('|').indexOf(n)>=0)e.classList.add('mv')})});MOVED=[]}
  head();first=false}
 function head(){if(!M)return;var live=M.nfl.live,nx=M.nfl.next,l,r='';
- l=M.settled?'Regular season final':M.pending?(M.alldone?'Week '+M.week+' final':M.started?'Week '+M.week+', as projected right now':'Week '+M.week+' has not kicked off'):'Through Week '+M.kweeks;
+ l=M.settled?'Regular season final':M.pending?(M.alldone?'Week '+M.week+' final':M.started?'Week '+M.week+', as projected'+(window.innerWidth<372?'':' right now'):'Week '+M.week+' has not kicked off'):'Through Week '+M.kweeks;
  if(live)r=many(live,'NFL game')+' on'+(nx?', next '+hhmm(nx):'');else if(nx){var d=new Date(nx),t=new Date();r='Next kickoff '+(d.toDateString()===t.toDateString()?'':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' ')+hhmm(nx)}
  if(M.settled)r=M.week<=REG?'Playoffs start in Week '+(REG+1):'';
  if(okAt&&M.nfl.live&&Date.now()-okAt>150000)r='Scores are running late';
