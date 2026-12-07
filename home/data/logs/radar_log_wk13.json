@@ -1404,5 +1404,70 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-06 19:41",
+"clock": "7:41 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "7569",
+"player": "Nico Collins",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 7:25",
+"empty": false
+},
+{
+"time": "2026-12-06 19:41",
+"clock": "7:41 PM",
+"kind": "outlook",
+"owner": "Will",
+"id": "10218",
+"player": "Xavier Hutchinson",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 7:25",
+"empty": false
+},
+{
+"time": "2026-12-06 19:41",
+"clock": "7:41 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "5001",
+"player": "Dalton Schultz",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 7:25",
+"empty": false
+},
+{
+"time": "2026-12-06 19:41",
+"clock": "7:41 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "1945",
+"player": "Chris Boswell",
+"pos": "K",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 7:25",
+"empty": false
+},
+{
+"time": "2026-12-06 19:41",
+"clock": "7:41 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "3451",
+"player": "Ka'imi Fairbairn",
+"pos": "K",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 7:25",
+"empty": false
 }
 ]
