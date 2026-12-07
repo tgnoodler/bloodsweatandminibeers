@@ -88,9 +88,10 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 .bbw .note b{font-weight:600;color:#d6d0c4}
 .bbw .wait{margin:26px 8px 0;font:600 15px/1.4 "Barlow",system-ui,sans-serif;color:#d6d0c4}
 .bbw a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-/* the twelve: tap one for his card */
-.bbw .rail{display:flex;gap:6px;margin:8px 0 0;padding:1px 8px 2px;overflow-x:auto;scrollbar-width:none}
-.bbw .rail::-webkit-scrollbar{display:none}
+/* the twelve: tap one for his card. The first tile stays where it is while the faces slide, so the way back to the bracket is always on screen */
+.bbw .rail{display:flex;gap:6px;margin:8px 0 0;padding:1px 0 2px 8px}
+.bbw .rail .rl{display:flex;gap:6px;flex:1;min-width:0;padding-right:8px;overflow-x:auto;scrollbar-width:none}
+.bbw .rail .rl::-webkit-scrollbar{display:none}
 .bbw .rail a{flex:none;width:50px;position:relative;text-align:center}
 .bbw .rail img,.bbw .rail a.all span{display:block;width:50px;height:54px;object-fit:cover;object-position:50% 18%;background:#211e1b;border-bottom:4px solid #57534e}
 .bbw .rail a.all span{background:#000;box-shadow:inset 0 0 0 1px #44403c;font:italic 800 17px/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;padding-top:9px;color:#f5efe3;border-bottom-color:#a8a29e}
@@ -98,6 +99,10 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 .bbw .rail i{position:absolute;left:0;top:0;background:#f5efe3;color:#1c1917;font:italic 800 12.5px/1 "Barlow Condensed",sans-serif;padding:2px 7px 1px 4px;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 .bbw .rail b{display:block;margin-top:4px;font:700 11.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a8a29e;white-space:nowrap;overflow:hidden}
 .bbw .rail a.on img,.bbw .rail a.on span{outline:3px solid #f5efe3;outline-offset:-3px}.bbw .rail a.on b{color:#fff}
+.bbw .rail a.bk span{background:#f2c14e;box-shadow:none;color:#1c1917;border-bottom-color:#a67c1a;padding-top:8px}
+.bbw .rail a.bk span:before{content:"";display:block;width:10px;height:10px;margin:2px auto 6px;border-left:3px solid #1c1917;border-bottom:3px solid #1c1917;transform:translateX(2px) rotate(45deg)}
+.bbw .rail a.bk b{color:#f2c14e}
+.bbw .rail a:focus-visible{outline-offset:-3px}
 .bbw .tap{margin:8px 10px 0;font:600 12.5px/1.2 "Barlow",system-ui,sans-serif;color:#a8a29e}
 /* one owner: who he is, the three races, where he finishes */
 .bbw .who{display:flex;margin:10px 8px 0;background:#000;box-shadow:0 0 0 1px #44403c}
@@ -513,10 +518,12 @@ function person(n){
   '. A word where a percentage would be (In, Out, Safe, Clinched) is arithmetic: no run of results could change it. The top six get in, the top two get a bye, and 12th wears the bib. Ties go to total points.'+(M.pending&&M.started?' The arrows show the change since Week '+M.week+' kicked off.':''))+'</p>';
  return h}
 /* the twelve across the top, in seed order */
-function rail(){var el=D.getElementById('bbwrail');if(!el||!M)return;var O=M.order,N=O.length,h='<a class="all'+(SEL?'':' on')+'" href="'+link('')+'"><span>All<br>'+N+'</span><b>Bracket</b></a>';
- O.forEach(function(n,i){h+='<a class="s'+(i<BYES?1:i<SEATS?2:i===N-1?4:3)+(n===SEL?' on':'')+'" href="'+link(n)+'">'+img(n,1)+'<i>'+(i+1)+'</i><b>'+esc(n)+'</b></a>'});
- if(h!==railH){var x=el.scrollLeft;el.innerHTML=h;railH=h;el.scrollLeft=x}el.hidden=false;
- if(railSel!==SEL){railSel=SEL;var on=el.querySelector('a.on');if(on)el.scrollLeft=Math.max(0,on.offsetLeft-(el.clientWidth-on.offsetWidth)/2)}}
+function rail(){var el=D.getElementById('bbwrail');if(!el||!M)return;var O=M.order,N=O.length,sc=el.querySelector('.rl'),
+  h='<a class="all'+(SEL?' bk" aria-label="Back to the bracket':' on')+'" href="'+link('')+'"><span>'+(SEL?'Back':'All<br>'+N)+'</span><b>Bracket</b></a><div class="rl">';
+ O.forEach(function(n,i){h+='<a class="s'+(i<BYES?1:i<SEATS?2:i===N-1?4:3)+(n===SEL?' on':'')+'" href="'+link(n)+'">'+img(n,1)+'<i>'+(i+1)+'</i><b>'+esc(n)+'</b></a>'});h+='</div>';
+ if(h!==railH){var x=sc?sc.scrollLeft:0;el.innerHTML=h;railH=h;sc=el.querySelector('.rl');sc.scrollLeft=x}el.hidden=false;
+ if(railSel!==SEL){railSel=SEL;var on=sc.querySelector('a.on');
+  if(!on)sc.scrollLeft=0;else{var a=on.getBoundingClientRect(),b=sc.getBoundingClientRect();sc.scrollLeft=Math.max(0,sc.scrollLeft+a.left-b.left-(b.width-a.width)/2)}}}
 
 /* ---------- the page ---------- */
 function league(){

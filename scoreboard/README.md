@@ -109,7 +109,9 @@ looks again every 20 to 60 seconds, and stops while the tab is hidden.
   back a week on a Tuesday morning.
 
 **Owner cards.** Every owner on the page is a link, and the row of faces under the title has all twelve in seed
-order. `watch.html#ty` (the first name in small letters, `john-t` for John T) opens his card: his seed, record and
+order. The tile at the left of that row does not slide with the faces: on the bracket it reads "All 12", and on a
+card it turns gold and reads "Back", so the way back to the bracket is on screen whichever card is open.
+`watch.html#ty` (the first name in small letters, `john-t` for John T) opens his card: his seed, record and
 points; his chance of a seat, a bye and the bib; a strip showing how often he finishes in each of the twelve places;
 and then one block for each thing still open for him, which the reader taps to open.
 
