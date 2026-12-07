@@ -319,6 +319,9 @@ for k in re.search(r"^XK = \(([^)]*)\)", ref, flags=re.M).group(1).replace("'", 
     assert re.search(r'\b%s:I\(' % k, watch), 'the watch page does not keep the count %r that its Python copy keeps' % k
 for need in ('id="bbwrail"', 'function person(n){', "window.addEventListener('hashchange'"):
     assert need in watch, 'the watch page lost its owner cards: %r' % need
+# the bracket: the tree, and the 1 seed waiting for the winner of 4 v 5 (the shape of Sleeper's own bracket for this league)
+for need in ('<div class="tree"><svg viewBox="0 0 100 352"', "tbd('wa','Winner','of 4 v 5')", "tbd('wb','Winner','of 3 v 6')"):
+    assert need in watch, 'the watch page lost its bracket: %r' % need
 assert '/league/\'+WK.league+\'/rosters' in watch and '/league/\'+WK.league+\'/matchups/' in watch, 'the watch page should read rosters and matchups'
 assert not re.search(r"/v1/league/'\+WK\.league(?!\+'/(rosters|matchups/))", watch), 'the watch page must never ask Sleeper for the league file itself'
 print('the watch page carries the bar, the Scoreboard\'s photos, the owner cards and the same model as its Python copy')

@@ -83,6 +83,15 @@ makes it: it carries the site's bar, the service-worker tag and `loading=` on it
 restamps here as on every page when its `VER` is bumped (bar5 on 2026-12-06, when the page joined the bar across
 the top, second after the Scoreboard). Readers reach it from that bar and from the Scoreboard.
 
+**The bracket.** The six seeds are drawn as the bracket they would play: the two first-round games (4 v 5 and
+3 v 6, Week 15), the semifinals, where the 1 seed meets the winner of 4 v 5 and the 2 seed the winner of 3 v 6
+(Week 16), and the title game (Week 17), which is for the jacket. That is the shape of Sleeper's own bracket for
+this league (its `winners_bracket` feed has the 1 seed waiting for the winner of the 4 v 5 game), and the weeks are
+`REG + 1` to `REG + 3` because the league plays one week a round. A first-round line carries the owner's chance of
+a seat where a score would go. The tree is laid out by hand: each slot is placed by a `top` in the styles
+(`.t-a`, `.t-wa` and so on) and the lines are one drawing laid over them, so those tops and the numbers in the
+drawing's path move together or not at all.
+
 **The door.** The Scoreboard carries a slim bar under the median strip that opens the page. The bar is in
 `template.html` hidden, and the Scoreboard shows it only once `watch.html` answers (it asks when it loads, then every
 five minutes). So the bar goes away by itself if the page is taken down.

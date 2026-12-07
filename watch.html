@@ -26,30 +26,37 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 /* section heads */
 .bbw .rh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;padding:16px 10px 8px;font:italic 800 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
 .bbw .rh span{font:600 12.5px/1 "Barlow",system-ui,sans-serif;color:#a8a29e;text-transform:none;font-style:normal;white-space:nowrap}
-/* the bracket */
-.bbw .byes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px}
-.bbw .bye{background:#000;box-shadow:0 0 0 1px #44403c;display:flex;min-width:0}
-.bbw .bye img{width:82px;height:86px;object-fit:cover;object-position:50% 18%;flex:none;background:#211e1b}
-.bbw .bye div{flex:1;padding:7px 4px 0 9px;min-width:0}
-.bbw .bye em{display:block;font:italic 800 13px/1 "Barlow Condensed",sans-serif;color:#f2c14e;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.bbw .bye b{display:block;margin-top:3px;font:italic 800 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap}
-.bbw .bye span{display:block;margin-top:5px;font:700 11.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#2fbf71;text-transform:uppercase;white-space:nowrap}
-.bbw .bye span.n{color:#a8a29e}.bbw .bye span+span{margin-top:4px}
-.bbw .conn{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:36px;padding:0 8px}
-.bbw .conn i{justify-self:center;width:3px;background:#a8a29e;position:relative}
-.bbw .conn i:after{content:"plays the winner";position:absolute;left:9px;top:11px;white-space:nowrap;font:600 11.5px/1 "Barlow",system-ui,sans-serif;color:#a8a29e;font-style:normal}
-.bbw .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px}
-.bbw .gm{background:#000;box-shadow:0 0 0 1px #44403c;min-width:0}
-.bbw .gm .pic{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.bbw .gm .pic a{position:relative;display:block}
-.bbw .gm img{width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:50% 18%;display:block;background:#211e1b}
-.bbw .gm .sd{position:absolute;left:0;top:0;background:#f5efe3;color:#1c1917;font:italic 800 17px/1 "Barlow Condensed",sans-serif;padding:3px 10px 2px 6px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
-.bbw .gm .nm2{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.bbw .gm .nm2 a{display:block;padding:6px 6px 8px;min-width:0}
-.bbw .gm .nm2 b{display:block;font:italic 800 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap}
-.bbw .gm .nm2 span{display:block;margin-top:4px;font:700 12px/1.1 "Barlow Condensed",sans-serif;color:#a8a29e;letter-spacing:.04em;text-transform:uppercase}
-.bbw .gm .nm2 span.g{color:#2fbf71}
-.bbw .gm .nm2 a.hot{background:#f2c14e;color:#1c1917}.bbw .gm .nm2 a.hot span{color:#1c1917}
+/* the bracket: three rounds across, each winner moving one column to the right. The tops here and the lines in the drawing share one set of numbers */
+.bbw .rds{display:grid;grid-template-columns:39.5% 32% 22%;column-gap:3.25%;margin:0 8px 7px}
+.bbw .rds b{display:block;font:italic 800 13.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#d6d0c4;white-space:nowrap}
+.bbw .rds span{display:block;margin-top:3px;font:600 11.5px/1 "Barlow",system-ui,sans-serif;color:#a8a29e}
+.bbw .tree{position:relative;height:352px;margin:0 8px}
+.bbw .tree>*{position:absolute}
+.bbw .tree svg{left:0;top:0;width:100%;height:100%}
+.bbw .tree path{fill:none;stroke:#a8a29e;stroke-width:2;vector-effect:non-scaling-stroke}
+.bbw .tree path.q{stroke:#78716c;stroke-dasharray:3 4}
+.bbw .tg{left:0;width:39.5%;display:grid;gap:2px;background:#44403c;box-shadow:0 0 0 1px #44403c}
+.bbw .sl{position:relative;display:flex;height:46px;min-width:0;background:#000}
+.bbw .tree>.sl{position:absolute;left:42.75%;width:32%;height:48px;box-shadow:0 0 0 1px #44403c}
+.bbw .sl img{flex:none;width:40px;height:100%;object-fit:cover;object-position:50% 18%;background:#211e1b}
+.bbw .sl .sd{position:absolute;left:0;top:0;background:#f5efe3;color:#1c1917;font:italic 800 12.5px/1 "Barlow Condensed",sans-serif;padding:2px 7px 1px 4px;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.bbw .sl .tx{flex:1;min-width:0;padding:9px 0 0 6px;overflow:hidden}
+.bbw .sl b{display:block;font:italic 800 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap}
+.bbw .sl em{display:block;margin-top:4px;font:700 11px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#a8a29e;white-space:nowrap}
+.bbw .sl em.g{color:#2fbf71}
+.bbw .sl strong{flex:none;align-self:center;padding:0 5px 0 2px;text-align:right;font:italic 800 18px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.bbw .sl strong small{font-size:.66em;margin-left:1px}
+.bbw .sl strong .dl{display:block;margin:3px 0 0 auto;width:max-content}
+.bbw .sl.hot{background:#f2c14e;color:#1c1917}.bbw .sl.hot em{color:#1c1917}
+/* a place in the bracket nobody holds yet */
+.bbw .tbd{display:flex;flex-direction:column;justify-content:center;height:48px;padding-left:8px;border:1px dashed #57534e;font:italic 800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a8a29e;white-space:nowrap;overflow:hidden}
+.bbw .tbd span{display:block;margin-top:4px;font:600 11px/1 "Barlow",system-ui,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;color:#8a837b}
+.bbw .t-y1,.bbw .t-y2{left:0;width:39.5%}.bbw .t-wa,.bbw .t-wb{left:42.75%;width:32%}.bbw .t-f1,.bbw .t-f2,.bbw .jkt{left:78%;width:22%}
+.bbw .t-y1,.bbw .t-1{top:0}.bbw .t-a{top:62px}.bbw .t-wa{top:85px}.bbw .t-b{top:196px}.bbw .t-wb{top:219px}.bbw .t-y2,.bbw .t-2{top:304px}.bbw .t-f1{top:42px}.bbw .t-f2{top:262px}
+/* what the last line leads to */
+.bbw .jkt{top:118px;height:116px;display:flex;flex-direction:column;justify-content:center;padding-left:8px;background:#f2c14e;color:#1c1917}
+.bbw .jkt span{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bbw .jkt b{display:block;margin-top:5px;font:italic 800 22px/.94 "Barlow Condensed",sans-serif;text-transform:uppercase}
 /* the change since the week kicked off */
 .bbw .dl{display:inline-block;margin-left:5px;font:800 11px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:0;padding:2px 3px 1px;background:#000;color:#fff;vertical-align:1px;white-space:nowrap}
 .bbw .dl.up{background:#1f9d5a}.bbw .dl.dn{background:#c00c0a}
@@ -180,7 +187,8 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 @keyframes bbwmv{0%,60%{outline:3px solid #f2c14e}100%{outline:3px solid #f2c14e00}}
 .bbw .mv{animation:bbwmv 4s ease-out}
 .bbw a:focus-visible{outline:3px solid #f5efe3;outline-offset:2px}
-@media(max-width:359px){.bbw .conn i:after{left:50%;top:9px;transform:translateX(-50%);background:#1c1917;padding:3px 6px}.bbw .ttl{font-size:23px}.bbw .plate{padding:0 22px 0 8px;gap:6px}.bbw .rh{font-size:26px}.bbw .bye img{width:66px}.bbw .bye em{letter-spacing:.04em}.bbw .bye b{font-size:21px}.bbw .bibbox img{width:120px}.bbw .gm .nm2 b{font-size:17px}.bbw .who img{width:100px}.bbw .who b{font-size:38px}.bbw .tri b{font-size:26px}.bbw .tri b.w{font-size:19px}.bbw .sit summary b{font-size:19px}.bbw .sit summary strong{font-size:24px}.bbw .lad .how{width:34%}}
+@media(max-width:364px){.bbw .sl img{width:36px}}
+@media(max-width:359px){.bbw .ttl{font-size:23px}.bbw .plate{padding:0 22px 0 8px;gap:6px}.bbw .rh{font-size:26px}.bbw .sl img{width:30px}.bbw .sl b{font-size:15px}.bbw .sl strong{font-size:16px}.bbw .t-y1 span,.bbw .t-y2 span{display:none}.bbw .rds b{font-size:12px;letter-spacing:.02em}.bbw .jkt b{font-size:19px}.bbw .bibbox img{width:120px}.bbw .who img{width:100px}.bbw .who b{font-size:38px}.bbw .tri b{font-size:26px}.bbw .tri b.w{font-size:19px}.bbw .sit summary b{font-size:19px}.bbw .sit summary strong{font-size:24px}.bbw .lad .how{width:34%}}
 @media(min-width:900px){.bbw{max-width:1040px}.bbw .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}}
 @media(prefers-reduced-motion:reduce){.bbw .onair i,.bbw .chg,.bbw .mv{animation:none}}
 </style></head>
@@ -528,15 +536,22 @@ function rail(){var el=D.getElementById('bbwrail');if(!el||!M)return;var O=M.ord
 /* ---------- the page ---------- */
 function league(){
  var O=M.order,N=O.length,P=M.p,F=M.flags,live=M.useProj&&!M.alldone,six=O[SEATS-1],h='',shown={};
- function seat(n,hot){return M.settled?recS(n):F[n].clinched?'Clinched':(hot?'Last seat<br>':'In ')+num('po:'+n,pc(P[n].po)+'%')+dl(P[n].po,P[n].po0,true)}
- function bye(i){var n=O[i],s;shown[n]=1;
-  if(M.settled)s='<span class="n">'+recS(n)+'</span>';else if(F[n].bye)s='<span>Bye clinched</span>';
-  else if(F[n].clinched)s='<span>Clinched</span><span class="n">Bye '+num('bye:'+n,pc(P[n].bye)+'%')+'</span>';else s='<span class="n">'+seat(n)+'</span>';
-  return '<a class="bye" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n,1)+'<div><em>'+(i+1)+' seed &middot; bye</em><b>'+esc(n)+'</b>'+s+'</div></a>'}
- function half(i){var n=O[i],hot=i===SEATS-1&&!M.settled&&!F[n].clinched;return '<a href="'+link(n)+'"'+(hot?' class="hot"':'')+'><b>'+esc(n)+'</b><span'+(F[n].clinched&&!M.settled?' class="g"':'')+'>'+seat(n,hot)+'</span></a>'}
- function game(a,b){shown[O[a]]=shown[O[b]]=1;return '<div class="gm" data-o="'+esc(O[a])+'|'+esc(O[b])+'"><div class="pic"><a href="'+link(O[a])+'">'+img(O[a],1)+'<span class="sd">'+(a+1)+'</span></a><a href="'+link(O[b])+'">'+img(O[b],1)+'<span class="sd">'+(b+1)+'</span></a></div><div class="nm2">'+half(a)+half(b)+'</div></div>'}
- h+='<p class="tap">Tap any owner for where he stands and what he needs.</p><div class="cols"><section><h2 class="rh"><b>'+(M.settled?'The bracket is set':'If it ended right now')+'</b><span>'+(M.settled?'final':live?'as projected':'as it stands')+'</span></h2>';
- h+='<div class="byes">'+bye(0)+bye(1)+'</div><div class="conn"><i></i><i></i></div><div class="g2">'+game(3,4)+game(2,5)+'</div>';
+ /* one line of a first-round game: the owner, the word for where he stands, and his chance of a seat where a score would go */
+ function row(i){var n=O[i],cl=F[n].clinched&&!M.settled,hot=i===SEATS-1&&!M.settled&&!cl;shown[n]=1;
+  return '<a class="sl'+(hot?' hot':'')+'" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n,1)+'<span class="sd">'+(i+1)+'</span><span class="tx"><b>'+esc(n)+'</b><em'+(cl?' class="g"':'')+'>'+(M.settled?recS(n):cl?'Clinched':hot?'Last seat':'In')+'</em></span>'+
+   (M.settled||cl?'':'<strong>'+num('po:'+n,pc(P[n].po)+'<small>%</small>')+dl(P[n].po,P[n].po0,true)+'</strong>')+'</a>'}
+ /* a seed with a bye waits in the second round */
+ function top(i){var n=O[i],s,g=0;shown[n]=1;
+  if(M.settled)s=recS(n);else if(F[n].bye){s='Bye clinched';g=1}else if(F[n].clinched)s='Bye '+num('bye:'+n,pc(P[n].bye)+'%');else s='In '+num('po:'+n,pc(P[n].po)+'%')+dl(P[n].po,P[n].po0,true);
+  return '<a class="sl t-'+(i+1)+'" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n,1)+'<span class="sd">'+(i+1)+'</span><span class="tx"><b>'+esc(n)+'</b><em'+(g?' class="g"':'')+'>'+s+'</em></span></a>'}
+ function game(a,b,c){return '<div class="tg t-'+c+'">'+row(a)+row(b)+'</div>'}
+ function tbd(c,t,of){return '<div class="tbd t-'+c+'">'+t+(of?'<span>'+of+'</span>':'')+'</div>'}
+ h+='<p class="tap">Tap any owner for where he stands and what he needs.</p><div class="cols"><section><h2 class="rh"><b>'+(M.settled?'The bracket is set':'The bracket')+'</b><span>'+(M.settled?'final':live?'if it ended right now':'as it stands')+'</span></h2>';
+ h+='<div class="rds"><div><b>First round</b><span>Week '+(REG+1)+'</span></div><div><b>Semifinals</b><span>Week '+(REG+2)+'</span></div><div><b>Title game</b><span>Week '+(REG+3)+'</span></div></div>';
+ /* the 1 seed plays the winner of 4 v 5 and the 2 seed the winner of 3 v 6: the shape of Sleeper's own bracket for this league */
+ h+='<div class="tree"><svg viewBox="0 0 100 352" preserveAspectRatio="none" aria-hidden="true"><path d="M39.5 85H41.125V133H39.5M41.125 109H42.75M39.5 219H41.125V267H39.5M41.125 243H42.75M74.75 24H76.375V109H74.75M76.375 66H78M74.75 243H76.375V328H74.75M76.375 286H78M89 90V118M89 234V262"/><path class="q" d="M39.5 24H42.75M39.5 328H42.75"/></svg>'+
+  tbd('y1','Bye','skips the first round')+game(3,4,'a')+game(2,5,'b')+tbd('y2','Bye','skips the first round')+top(0)+tbd('wa','Winner','of 4 v 5')+tbd('wb','Winner','of 3 v 6')+top(1)+
+  tbd('f1','Winner')+'<div class="jkt"><span>For</span><b>The<br>jacket</b></div>'+tbd('f2','Winner')+'</div>';
  if(live&&M.flips.po.length)h+='<div class="l3"><b>Closest call</b><span>'+esc(sayPo(M.flips.po[0]))+'</span></div>';
  /* the men outside the six who can still get in */
  var kn=O.slice(SEATS).filter(function(n){return !F[n].out&&P[n].po>=0.5});
