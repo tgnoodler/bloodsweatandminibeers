@@ -1,12 +1,12 @@
-"""The bar across the top of every public page: one charcoal line, "BS&MB | Bad moves get iced.", then Scoreboard, Ice Radar, The Minute,
-Front Office (behind a menu button on a phone). Changed 2026-11-16.
+"""The bar across the top of every public page: one charcoal line, "BS&MB | Bad moves get iced.", then Scoreboard, Bib & Bubble Watch,
+Ice Radar, The Minute, Front Office (behind a menu button on a phone or a narrow tablet). Changed 2026-11-16; the Watch (watch.html) joined 2026-12-06.
 Scoreboard is the cloud build's scoreboard.html since 2026-11-29 (sunday.html is a redirect to it). The Front Office (office.html, build/office.py) holds the owners, the Record Book
 and the Rule Book; the old pages for those still exist and sit under it. Safe to run repeatedly."""
 import glob, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.environ.get('MBM_SITE') or os.path.join(ROOT, 'site')
 MARK = 'id="sitenav"'
-VER = 'data-v="bar4"'   # stamped on the bar. Bump it when the bar changes: a page carrying an older bar gets it replaced
+VER = 'data-v="bar5"'   # stamped on the bar. Bump it when the bar changes: a page carrying an older bar gets it replaced
 OLD = re.compile(r'(?:<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?family=(?:Oswald:wght@500;600|Caveat:wght@600;700|Archivo\+Black&family=Archivo:wght@500;600;700)&display=swap">)?'
                  r'<style>#sitenav\{.*?</style><nav id="sitenav".*?</nav><script>\(function\(\)\{var n=document\.getElementById\("sitenav"\).*?</script>', re.S)
 BOTTLE = os.path.join(ROOT, 'build', 'photos', 'smirnoff-ice.png')
@@ -30,7 +30,7 @@ CSS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ar
        '#sitenav .snb u{display:block;height:2.5px;background:#fff;border-radius:2px;text-decoration:none}'
        '#sitenav .snd{display:none;position:absolute;left:0;right:0;top:100%;background:#1c1917f7;padding:0 18px 8px;border-bottom:1px solid #f5efe322;box-shadow:0 14px 24px #0008}#sitenav.open .snd{display:block}'
        '#sitenav .snd a{display:flex;justify-content:space-between;align-items:center;padding:14px 0 12px;border-top:1px solid #ffffff22;font:400 19px "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:.02em}#sitenav .snd a.here{color:#ff6a5c}'
-       '@media(max-width:640px){#sitenav .snl{display:none}#sitenav .snb{display:flex}}@media(max-width:350px){#sitenav .sns{font-size:11.5px}#sitenav .in{padding:0 12px}}'
+       '@media(max-width:800px){#sitenav .snl{display:none}#sitenav .snb{display:flex}}@media(max-width:350px){#sitenav .sns{font-size:11.5px}#sitenav .in{padding:0 12px}}'
        '@media(prefers-reduced-motion:reduce){#sitenav.live i.dot{animation:none}}'
        '@media print{#sitenav{display:none}}</style>')
 
@@ -40,7 +40,7 @@ JS = ('<script>(function(){var n=document.getElementById("sitenav");if(!n)return
       'go();setInterval(go,60000)})();</script>')
 
 def bar(prefix, here, bottle_src, issue_n, row2=''):
-    links = (('n-live', 'scoreboard.html', 'Scoreboard', '<i class="dot"></i>'), ('n-rdr', 'radar.html', 'Ice Radar', ''), ('n-min', f'issues/{issue_n}.html', 'The Minute', ''), ('n-fo', 'office.html', 'Front Office', ''))
+    links = (('n-live', 'scoreboard.html', 'Scoreboard', '<i class="dot"></i>'), ('n-bbw', 'watch.html', 'Bib &amp; Bubble Watch', ''), ('n-rdr', 'radar.html', 'Ice Radar', ''), ('n-min', f'issues/{issue_n}.html', 'The Minute', ''), ('n-fo', 'office.html', 'Front Office', ''))
     def a(cls, href, label, extra=''):
         return f'<a class="{cls}{" here" if here == cls else ""}" href="{prefix}{href}">{label}{extra}</a>'
     row = ''.join(a(*x) for x in links)
@@ -63,7 +63,7 @@ def run():
             if MARK in h: continue         # not a shape this script wrote; leave the page alone
         sub = (os.sep + 'issues' + os.sep in f) or (os.sep + 'owners' + os.sep in f)
         prefix = '../' if sub else ''
-        here = ('home' if base == 'index.html' and not sub else 'n-live' if base in ('sunday.html', 'scoreboard.html') else 'n-rdr' if base in ('radar.html', 'radar2.html') else 'n-min' if os.sep + 'issues' + os.sep in f
+        here = ('home' if base == 'index.html' and not sub else 'n-live' if base in ('sunday.html', 'scoreboard.html') else 'n-bbw' if base == 'watch.html' else 'n-rdr' if base in ('radar.html', 'radar2.html') else 'n-min' if os.sep + 'issues' + os.sep in f
                 else 'n-fo' if os.sep + 'owners' + os.sep in f or base in ('office.html', 'records.html', 'frontoffice.html', 'rules.html') else '')
         row2 = ''
         # strip the old floating home button
