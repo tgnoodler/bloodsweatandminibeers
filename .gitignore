@@ -20,3 +20,6 @@ home/build/icons/
 home/build/preview/
 minute/wk*/preview.html
 home/data/season_desk.json
+# the Bib & Bubble Watch: frozen feeds for checking the page against its Python copy
+scoreboard/watch/fixtures/
+_fx/

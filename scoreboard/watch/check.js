@@ -1,0 +1,24 @@
+/* Compares the Bib & Bubble Watch page's model (window.BBW) with ref.json in the rehearsal folder named in the address.
+   Serve the repo from its top folder (python3 -m http.server), open watch.html#fx=scoreboard/watch/fixtures/a, load this
+   file on that page, and run bbwCheck(): "bad" comes back empty when the page and ref.py agree on every count. */
+window.bbwCheck=async function(){var fx=(/[#&]fx=([\w\-\/]+)/.exec(location.hash)||[])[1],R=await fetch(fx+'/ref.json',{cache:'no-store'}).then(function(r){return r.json()}),M=window.BBW,bad=[];
+if(!M)return{bad:['no model on the page'],text:document.getElementById('bbwbody').innerText.slice(0,200)};
+function near(a,b){return a===b||(a!=null&&b!=null&&Math.abs(a-b)<1e-9)}
+['week','kweeks','pending','started','alldone','useProj','settled'].forEach(function(k){if(R[k]!==M[k])bad.push(k+': '+R[k]+' v '+M[k])});
+if(JSON.stringify(R.names)!==JSON.stringify(M.names))bad.push('names');
+if(JSON.stringify(R.order)!==JSON.stringify(M.order))bad.push('order '+M.order.join(','));
+if(!near(R.med,M.med))bad.push('med '+R.med+' v '+M.med);
+M.names.forEach(function(n,i){
+ ['w','l'].forEach(function(k){if(R.rec[n][k]!==M.rec[n][k])bad.push('rec '+n+' '+k+' '+R.rec[n][k]+' v '+M.rec[n][k])});
+ if(!near(R.rec[n].pf,M.rec[n].pf))bad.push('pf '+n+' '+R.rec[n].pf+' v '+M.rec[n].pf);
+ if(R.lo[n]!==M.lo[n])bad.push('lo '+n);if(R.hi[n]!==M.hi[n])bad.push('hi '+n);
+ ['clinched','bye','out','bibsafe','biblock'].forEach(function(k){if(R.flags[n][k]!==M.flags[n][k])bad.push('flag '+n+' '+k)});
+ if(R.T[n]){['pts','exp','tw','share'].forEach(function(k){if(!near(R.T[n][k],M.T[n][k]))bad.push('T '+n+' '+k+' '+R.T[n][k]+' v '+M.T[n][k])});
+  if(R.T[n].live!==M.T[n].live||R.T[n].done!==M.T[n].done||R.T[n].fin!==M.T[n].fin)bad.push('T live/done/fin '+n)}else if(M.T[n])bad.push('T extra '+n);
+ if(!near(R.mu[n],M.mu[i]))bad.push('mu '+n+' '+R.mu[n]+' v '+M.mu[i]);
+ ['po','bye','bib'].forEach(function(k){if(R.now[k][n]!==M.now[k][i])bad.push('now '+k+' '+n+' '+R.now[k][n]+' v '+M.now[k][i]);
+  if(R.pre){if(!M.pre||R.pre[k][n]!==M.pre[k][i])bad.push('pre '+k+' '+n)}else if(M.pre)bad.push('pre extra')})});
+if(JSON.stringify(R.games)!==JSON.stringify(M.games))bad.push('games');
+if(JSON.stringify(R.future)!==JSON.stringify(M.future))bad.push('future '+JSON.stringify(M.future));
+if(JSON.stringify(R.flips)!==JSON.stringify(M.flips))bad.push('flips '+JSON.stringify(M.flips).slice(0,600));
+return{fx:fx,bad:bad,state:[M.week,M.kweeks,M.pending,M.started,M.alldone,M.settled].join(' '),left:document.getElementById('bbwl').textContent,right:document.getElementById('bbwr').textContent}};

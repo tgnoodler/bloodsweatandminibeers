@@ -76,9 +76,46 @@ back to the line's own sentence.
 
 ## Bib & Bubble Watch
 
-The Scoreboard carries a slim bar under the median strip that opens `watch.html`, the Bib & Bubble Watch. The bar is
-in `template.html` hidden, and the page shows it only once `watch.html` answers (it asks when it loads, then every
-five minutes). So the bar can ship before the page, and it goes away by itself if the page is taken down.
+`watch.html`, at the top of the site, is the playoff bracket as it would be seeded this minute, the owners who can
+still take a seat, and the owner who is wearing the bib. It is one file, written by hand, and nothing in the build
+makes it or changes it: it carries the site's bar, the service-worker tag and `loading=` on its pictures already, so
+`navbar.py`, `repoint()` and `imgout.py` pass over it. It is not in the bar across the top. Readers reach it from the
+Scoreboard.
+
+**The door.** The Scoreboard carries a slim bar under the median strip that opens the page. The bar is in
+`template.html` hidden, and the Scoreboard shows it only once `watch.html` answers (it asks when it loads, then every
+five minutes). So the bar goes away by itself if the page is taken down.
+
+**Where the numbers come from.** Everything is worked out in the reader's browser, from `scoreboard/week.json` (the
+week, the owners, each starter's team and projection) and three of Sleeper's public feeds: the rosters for the
+records, the week's matchups for lineups and points, and the NFL game clocks. It never asks for the league file. It
+looks again every 20 to 60 seconds, and stops while the tab is hidden.
+
+- **Seeds.** Once a game has kicked off, each owner's score is projected by the Scoreboard's own rule (points so far,
+  plus each starter's projection for the share of his game still to play), and the week is scored the league's way: a
+  game against the opponent and a game against the median. The seeds are the standings that result, ties to total
+  points. Before the first kickoff and after the last whistle they are the standings as they are.
+- **Percentages.** The rest of the regular season is played out 20,000 times. The week in play is drawn around each
+  owner's projection, tighter the less he has left to play; later weeks are drawn around his season average, pulled a
+  little toward the league's. The random numbers come from a fixed seed, so every reader with the same scores sees
+  the same percentages. The arrows compare them with the same run made from the week's opening projections.
+- **Clinched, out, locked in.** Said only when it is arithmetic: no run of results could change it.
+- **The sentences.** "Closest call" and the lines under each owner come from moving one owner's projection at a time,
+  a tenth of a point a step, until the six or the bib changes hands.
+- A week that is over but not yet in Sleeper's records is counted from its final scores, so the page does not go
+  back a week on a Tuesday morning.
+
+**Checking it.** The model is written twice: in the page, and in `watch/ref.py`. They must agree run for run.
+`watch/freeze.py a` saves one moment of the feeds into `watch/fixtures/a` (ignored by git), `watch/variants.py`
+makes the other moments of a week from it (before kickoff, final, records behind, season over), and `watch/ref.py`
+writes `ref.json` for each. Serve the repo from its top folder, open
+`watch.html#fx=scoreboard/watch/fixtures/a` (the page then reads that folder instead of the live feeds), load
+`watch/check.js` and run `bbwCheck()`: it lists every number where the page and the Python copy differ, and the list
+should be empty. `test_build.py` checks the rest: the bar, the photos (the Scoreboard's own, one per owner), and that
+both copies carry the same constants. A change to the model goes in both copies.
+
+**Not done yet.** From Week 15 the page shows the final seeds from Sleeper's records. If Sleeper adds playoff games
+to those records, the seeds would move; check it when the playoffs start.
 
 ## Joining this up with the home build
 

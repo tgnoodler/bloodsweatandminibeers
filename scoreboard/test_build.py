@@ -285,4 +285,34 @@ for need in ('<a class="bbw" href="watch.html" hidden>', '.hub .bbw{', "var a=R.
     assert need in tpl, 'the door to the Bib & Bubble Watch lost %r' % need
 assert tpl.index('<div class="med"') < tpl.index('<a class="bbw"') < tpl.index('<section class="iw"'), 'the door belongs between the median strip and the Ice watch'
 print('the Scoreboard carries the door to the Bib & Bubble Watch, shut until that page exists')
+
+# the Bib & Bubble Watch itself (watch.html): the site's bar, the Scoreboard's own photo of every owner, and one model in two places
+import re
+top = os.path.dirname(os.path.dirname(os.path.abspath(build.__file__)))
+watch = open(os.path.join(top, 'watch.html')).read()
+assert 'id="sitenav"' in watch and 'class="n-min" href="issues/' in watch, 'the watch page lost the bar across the top'
+assert build.SW_TAG in watch, 'the watch page does not register the service worker, so the build would add it and rewrite the page'
+assert '<meta name="robots" content="noindex">' in watch, 'the watch page should stay out of search results'
+for tag in re.findall(r'<img\b[^>]*>', watch):
+    assert 'loading=' in tag, 'a picture on the watch page has no loading= and would be rewritten by imgout: %s' % tag[:80]
+feed = {}
+for art in re.findall(r'<article class="fgt" data-i="\d+".*?</article>', tpl, flags=re.S):
+    for src, nm in re.findall(r'<img class="ph" src="([^"]+)"[^>]*>.*?<span class="nm"><i>([^<]+)</i>', art, flags=re.S):
+        feed[nm] = src
+photos = json.loads(re.search(r'var PH=(\{[^}]*\});', watch).group(1))
+owners = json.load(open(os.path.join(top, 'scoreboard', 'week.json')))['owners'].values()
+for o in owners:
+    assert photos.get(o) == feed.get(o), 'the watch page and the Scoreboard show different photos of %s' % o
+    assert os.path.exists(os.path.join(top, photos[o])), 'the photo of %s is not on the site' % o
+ref = open(os.path.join(top, 'scoreboard', 'watch', 'ref.py')).read()
+js = re.search(r'var REG=(\d+),SEATS=(\d+),BYES=(\d+),SD=(\d+),WEEK_SD=(\d+),TAU=(\d+),RUNS=(\d+),SEED=(\d+);', watch).groups()
+py = (re.search(r'^REG, SEATS, BYES = (\d+), (\d+), (\d+)$', ref, flags=re.M).groups()
+      + re.search(r'^SD, WEEK_SD, TAU, RUNS = (\d+)\.0, (\d+)\.0, (\d+)\.0, (\d+)$', ref, flags=re.M).groups()
+      + re.search(r'^SEED = (\d+)\b', ref, flags=re.M).groups())
+assert js == py, 'the watch page and its Python copy (scoreboard/watch/ref.py) disagree on the model: %s against %s' % (js, py)
+for need in ('function mulberry32(a){', "(/[#&]fx=([\\w\\-\\/]+)/.exec(location.hash||'')", 'window.BBW=M', "'scoreboard/week.json'"):
+    assert need in watch, 'the watch page lost %r' % need
+assert '/league/\'+WK.league+\'/rosters' in watch and '/league/\'+WK.league+\'/matchups/' in watch, 'the watch page should read rosters and matchups'
+assert not re.search(r"/v1/league/'\+WK\.league(?!\+'/(rosters|matchups/))", watch), 'the watch page must never ask Sleeper for the league file itself'
+print('the watch page carries the bar, the Scoreboard\'s photos and the same model as its Python copy')
 print('\nall build checks passed')
