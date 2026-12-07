@@ -1534,5 +1534,17 @@
 "win": "SUN NIGHT",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-12-06 20:04",
+"clock": "8:04 PM",
+"kind": "cleared",
+"owner": "Will",
+"id": "10218",
+"player": "Xavier Hutchinson",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": ""
 }
 ]
