@@ -1608,5 +1608,32 @@
 "win": "SUN NIGHT",
 "game": "Q4 14:09",
 "empty": false
+},
+{
+"time": "2026-12-06 21:38",
+"clock": "9:38 PM",
+"kind": "cleared",
+"owner": "Hayden",
+"id": "5001",
+"player": "Dalton Schultz",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": ""
+},
+{
+"time": "2026-12-06 21:38",
+"clock": "9:38 PM",
+"kind": "averted",
+"owner": "Hayden",
+"id": "5001",
+"player": "Dalton Schultz",
+"pos": "TE",
+"pts": 1.9,
+"win": "SUN NIGHT",
+"game": "Q4 10:43",
+"empty": false,
+"low": 0,
+"low_at": "Q4 10:43"
 }
 ]
