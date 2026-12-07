@@ -41,15 +41,15 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 .bbw .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px}
 .bbw .gm{background:#000;box-shadow:0 0 0 1px #44403c;min-width:0}
 .bbw .gm .pic{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.bbw .gm .pic div{position:relative}
+.bbw .gm .pic a{position:relative;display:block}
 .bbw .gm img{width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:50% 18%;display:block;background:#211e1b}
 .bbw .gm .sd{position:absolute;left:0;top:0;background:#f5efe3;color:#1c1917;font:italic 800 17px/1 "Barlow Condensed",sans-serif;padding:3px 10px 2px 6px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 .bbw .gm .nm2{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.bbw .gm .nm2 div{padding:6px 6px 8px;min-width:0}
+.bbw .gm .nm2 a{display:block;padding:6px 6px 8px;min-width:0}
 .bbw .gm .nm2 b{display:block;font:italic 800 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap}
 .bbw .gm .nm2 span{display:block;margin-top:4px;font:700 12px/1.1 "Barlow Condensed",sans-serif;color:#a8a29e;letter-spacing:.04em;text-transform:uppercase}
 .bbw .gm .nm2 span.g{color:#2fbf71}
-.bbw .gm .nm2 div.hot{background:#f2c14e;color:#1c1917}.bbw .gm .nm2 div.hot span{color:#1c1917}
+.bbw .gm .nm2 a.hot{background:#f2c14e;color:#1c1917}.bbw .gm .nm2 a.hot span{color:#1c1917}
 /* the change since the week kicked off */
 .bbw .dl{display:inline-block;margin-left:5px;font:800 11px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:0;padding:2px 3px 1px;background:#000;color:#fff;vertical-align:1px;white-space:nowrap}
 .bbw .dl.up{background:#1f9d5a}.bbw .dl.dn{background:#c00c0a}
@@ -87,19 +87,102 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 .bbw .note{margin:16px 8px 0;padding:0 2px;font:400 12.5px/1.45 "Barlow",system-ui,sans-serif;color:#a8a29e}
 .bbw .note b{font-weight:600;color:#d6d0c4}
 .bbw .wait{margin:26px 8px 0;font:600 15px/1.4 "Barlow",system-ui,sans-serif;color:#d6d0c4}
+.bbw a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+/* the twelve: tap one for his card */
+.bbw .rail{display:flex;gap:6px;margin:8px 0 0;padding:1px 8px 2px;overflow-x:auto;scrollbar-width:none}
+.bbw .rail::-webkit-scrollbar{display:none}
+.bbw .rail a{flex:none;width:50px;position:relative;text-align:center}
+.bbw .rail img,.bbw .rail a.all span{display:block;width:50px;height:54px;object-fit:cover;object-position:50% 18%;background:#211e1b;border-bottom:4px solid #57534e}
+.bbw .rail a.all span{background:#000;box-shadow:inset 0 0 0 1px #44403c;font:italic 800 17px/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;padding-top:9px;color:#f5efe3;border-bottom-color:#a8a29e}
+.bbw .rail a.s1 img{border-bottom-color:#f2c14e}.bbw .rail a.s2 img{border-bottom-color:#2fbf71}.bbw .rail a.s4 img{border-bottom-color:#e01410}
+.bbw .rail i{position:absolute;left:0;top:0;background:#f5efe3;color:#1c1917;font:italic 800 12.5px/1 "Barlow Condensed",sans-serif;padding:2px 7px 1px 4px;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.bbw .rail b{display:block;margin-top:4px;font:700 11.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a8a29e;white-space:nowrap;overflow:hidden}
+.bbw .rail a.on img,.bbw .rail a.on span{outline:3px solid #f5efe3;outline-offset:-3px}.bbw .rail a.on b{color:#fff}
+.bbw .tap{margin:8px 10px 0;font:600 12.5px/1.2 "Barlow",system-ui,sans-serif;color:#a8a29e}
+/* one owner: who he is, the three races, where he finishes */
+.bbw .who{display:flex;margin:10px 8px 0;background:#000;box-shadow:0 0 0 1px #44403c}
+.bbw .who img{width:124px;min-height:138px;object-fit:cover;object-position:50% 18%;flex:none;background:#211e1b}
+.bbw .who .tx{flex:1;min-width:0;padding:10px 8px 9px 12px}
+.bbw .who em{display:block;font:italic 800 13px/1 "Barlow Condensed",sans-serif;color:#f2c14e;letter-spacing:.1em;text-transform:uppercase}
+.bbw .who b{display:block;margin-top:3px;font:italic 800 46px/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap}
+.bbw .who span{display:block;margin-top:6px;font:italic 800 22px/1 "Barlow Condensed",sans-serif}
+.bbw .who span.pf{margin-top:4px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#d6d0c4}
+.bbw .who small{display:block;margin-top:9px;font:600 12px/1.2 "Barlow",system-ui,sans-serif;color:#a8a29e}
+.bbw .tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;margin:1px 8px 0;background:#44403c;box-shadow:0 0 0 1px #44403c}
+.bbw .tri div{background:#141110;padding:8px 4px 7px 10px;min-width:0}
+.bbw .tri em{display:block;font:italic 800 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a8a29e}
+.bbw .tri b{display:block;margin-top:4px;font:italic 800 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap}
+.bbw .tri b.w{font-size:23px;line-height:30px}
+.bbw .tri .dl{vertical-align:7px}
+.bbw .c-g{color:#2fbf71}.bbw .c-n{color:#8a837b}.bbw .c-r{color:#ff5a4d}
+.bbw .gist{margin:11px 10px 0;font:600 14.5px/1.4 "Barlow",system-ui,sans-serif;color:#f5efe3}
+.bbw .fin{margin:12px 8px 0;padding:10px 10px 10px;background:#1a1716;box-shadow:0 0 0 1px #2a2623}
+.bbw .fin h3{margin:0;font:italic 800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#d6d0c4}
+.bbw .bars,.bbw .axis,.bbw .zones{display:grid;grid-template-columns:repeat(var(--n,12),1fr);gap:3px}
+.bbw .bars{height:76px;align-items:end;margin-top:4px}
+.bbw .bars i{display:block;position:relative;background:#78716c}
+.bbw .bars i.z1{background:#f2c14e}.bbw .bars i.z2{background:#2fbf71}.bbw .bars i.z4{background:#e01410}
+.bbw .bars u{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding-bottom:3px;font:800 13px/1 "Barlow Condensed",sans-serif;text-decoration:none;font-style:normal;color:#f5efe3}
+.bbw .axis{margin-top:4px;text-align:center}
+.bbw .axis b{font:700 12.5px/1 "Barlow Condensed",sans-serif;color:#a8a29e;padding:3px 0 2px}
+.bbw .axis b.now{background:#f5efe3;color:#1c1917}
+.bbw .zones{margin-top:3px;text-align:center;font:italic 800 10.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bbw .zones span{padding-top:4px;border-top:3px solid #78716c;color:#a8a29e;overflow:hidden}
+.bbw .zones .z1{border-color:#f2c14e;color:#f2c14e}.bbw .zones .z2{border-color:#2fbf71;color:#2fbf71}.bbw .zones .z4{border-color:#e01410;color:#ff5a4d}
+.bbw .fin p{margin:9px 0 0;font:600 12.5px/1.4 "Barlow",system-ui,sans-serif;color:#a8a29e}
+.bbw .fin p.r1{color:#d6d0c4;font-size:13.5px}
+/* his situations: each one opens */
+.bbw .sit{margin:12px 8px 0;display:grid;gap:6px}
+.bbw .sit details{background:#000;box-shadow:0 0 0 1px #44403c}
+.bbw .sit summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:9px 36px 8px 10px;cursor:pointer;list-style:none;position:relative}
+.bbw .sit summary::-webkit-details-marker{display:none}
+.bbw .sit summary:after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2.5px solid #a8a29e;border-bottom:2.5px solid #a8a29e;transform:translateY(-70%) rotate(45deg)}
+.bbw .sit details[open] summary:after{transform:translateY(-25%) rotate(225deg)}
+.bbw .sit details[open] summary{border-bottom:1px solid #2a2623}
+.bbw .sit summary div{flex:1;min-width:0}
+.bbw .sit summary em{display:block;font:italic 800 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f2c14e}
+.bbw .sit summary b{display:block;margin-top:4px;font:italic 800 21px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.bbw .sit summary strong{flex:none;font:italic 800 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap;text-align:right}
+.bbw .sit summary strong .dl{vertical-align:6px}
+.bbw .sit summary:focus-visible{outline:3px solid #f5efe3;outline-offset:-3px}
+.bbw .sit .in{padding:1px 10px 12px}
+.bbw .sit p{margin:10px 0 0;font:600 13.5px/1.4 "Barlow",system-ui,sans-serif;color:#d6d0c4}
+.bbw .sit p.cap{color:#a8a29e;font-size:12.5px}
+.bbw .lad{width:100%;border-collapse:collapse;margin-top:8px}
+.bbw .lad th{font:italic 700 11.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a8a29e;text-align:left;padding:0 0 5px}
+.bbw .lad td{padding:7px 0 6px;border-top:1px solid #2a2623;font:italic 800 19px/1 "Barlow Condensed",sans-serif;white-space:nowrap;vertical-align:middle}
+.bbw .lad td.t{font:600 13.5px/1.25 "Barlow",system-ui,sans-serif;font-style:normal;white-space:normal;color:#f5efe3;padding-right:8px}
+.bbw .lad .how{width:42%}
+.bbw .lad .hw{display:flex;align-items:center;gap:6px}
+.bbw .lad .hw span{flex:1;height:9px;background:#211e1b}
+.bbw .lad .hw i{display:block;height:100%;background:#a8a29e}
+.bbw .lad .hw u{flex:none;width:36px;text-align:right;text-decoration:none;font:700 14px/1 "Barlow Condensed",sans-serif;font-style:normal;color:#d6d0c4}
+.bbw .lad .v{text-align:right;width:74px}
+.bbw .lad .v2{text-align:right;width:58px}
+.bbw .lad b{text-transform:uppercase;letter-spacing:.03em;font-size:17px}
+.bbw .vs{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:10px;background:#2a2623}
+.bbw .vs div{background:#141110;padding:7px 8px 6px 9px;min-width:0;border-left:4px solid #44403c}
+.bbw .vs div.up{border-left-color:#2fbf71}
+.bbw .vs b{display:block;font:italic 800 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#d6d0c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbw .vs strong{display:block;margin-top:3px;font:italic 800 27px/1 "Barlow Condensed",sans-serif}
+.bbw .vs span{display:block;margin-top:3px;font:700 11.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a8a29e}
+.bbw .rest a{text-decoration:underline;text-decoration-color:#78716c;text-underline-offset:2px}
+.bbw .back{margin:14px 8px 0}
+.bbw .back a{display:block;background:#f2c14e;color:#1c1917;font:italic 800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:13px 10px 11px}
 /* a number that has just moved, and a man who has just changed seats */
 @keyframes bbwchg{0%{background:#f5efe3;color:#1c1917}100%{background:transparent}}
 .bbw .chg{animation:bbwchg 1.8s ease-out}
 @keyframes bbwmv{0%,60%{outline:3px solid #f2c14e}100%{outline:3px solid #f2c14e00}}
 .bbw .mv{animation:bbwmv 4s ease-out}
 .bbw a:focus-visible{outline:3px solid #f5efe3;outline-offset:2px}
-@media(max-width:359px){.bbw .conn i:after{left:50%;top:9px;transform:translateX(-50%);background:#1c1917;padding:3px 6px}.bbw .ttl{font-size:23px}.bbw .plate{padding:0 22px 0 8px;gap:6px}.bbw .rh{font-size:26px}.bbw .bye img{width:66px}.bbw .bye em{letter-spacing:.04em}.bbw .bye b{font-size:21px}.bbw .bibbox img{width:120px}.bbw .gm .nm2 b{font-size:17px}}
+@media(max-width:359px){.bbw .conn i:after{left:50%;top:9px;transform:translateX(-50%);background:#1c1917;padding:3px 6px}.bbw .ttl{font-size:23px}.bbw .plate{padding:0 22px 0 8px;gap:6px}.bbw .rh{font-size:26px}.bbw .bye img{width:66px}.bbw .bye em{letter-spacing:.04em}.bbw .bye b{font-size:21px}.bbw .bibbox img{width:120px}.bbw .gm .nm2 b{font-size:17px}.bbw .who img{width:100px}.bbw .who b{font-size:38px}.bbw .tri b{font-size:26px}.bbw .tri b.w{font-size:19px}.bbw .sit summary b{font-size:19px}.bbw .sit summary strong{font-size:24px}.bbw .lad .how{width:34%}}
 @media(min-width:900px){.bbw{max-width:1040px}.bbw .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}}
 @media(prefers-reduced-motion:reduce){.bbw .onair i,.bbw .chg,.bbw .mv{animation:none}}
 </style></head>
 <body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700&display=swap"><style>#sitenav{position:relative;z-index:9998;background:#1c1917;color:#fff;font-family:Archivo,system-ui,sans-serif;font-style:normal;padding-top:env(safe-area-inset-top,0px);line-height:1.2;text-align:left}#sitenav .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px}#sitenav a{color:#fff;text-decoration:none;white-space:nowrap;display:inline-block}#sitenav a.home{font:400 16px "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:0}#sitenav .sns{font:400 13.5px "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding-left:10px;border-left:2px solid #ffffff66;line-height:1;white-space:nowrap;color:#fff}#sitenav .snl{margin-left:auto;display:flex;gap:18px;font:600 13px Archivo,sans-serif;letter-spacing:0;text-transform:none}#sitenav .snl a{opacity:.86;padding:4px 0 3px;border-bottom:2px solid transparent}#sitenav .snl a:hover{opacity:1}#sitenav .snl a.here{opacity:1;border-bottom-color:#ff5a4d}#sitenav i.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#57534e;margin-left:6px;vertical-align:1px;transition:background .3s,box-shadow .3s}#sitenav.live i.dot{background:#ff3b4a;box-shadow:0 0 6px #ff3b4a,0 0 14px #ff3b4a;animation:navglow 2.2s ease-in-out infinite}@keyframes navglow{50%{box-shadow:0 0 3px #ff3b4a,0 0 8px #ff3b4a}}#sitenav .snb{display:none;margin-left:auto;width:42px;height:44px;margin-right:-10px;padding:0 10px;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}#sitenav .snb u{display:block;height:2.5px;background:#fff;border-radius:2px;text-decoration:none}#sitenav .snd{display:none;position:absolute;left:0;right:0;top:100%;background:#1c1917f7;padding:0 18px 8px;border-bottom:1px solid #f5efe322;box-shadow:0 14px 24px #0008}#sitenav.open .snd{display:block}#sitenav .snd a{display:flex;justify-content:space-between;align-items:center;padding:14px 0 12px;border-top:1px solid #ffffff22;font:400 19px "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:.02em}#sitenav .snd a.here{color:#ff6a5c}@media(max-width:800px){#sitenav .snl{display:none}#sitenav .snb{display:flex}}@media(max-width:350px){#sitenav .sns{font-size:11.5px}#sitenav .in{padding:0 12px}}@media(prefers-reduced-motion:reduce){#sitenav.live i.dot{animation:none}}@media print{#sitenav{display:none}}</style><nav id="sitenav" data-v="bar5" data-p=""><div class="in"><a class="home" href="index.html">BS&amp;MB</a><span class="sns">Bad moves get iced.</span><div class="snl"><a class="n-live" href="scoreboard.html">Scoreboard<i class="dot"></i></a><a class="n-bbw here" href="watch.html">Bib &amp; Bubble Watch</a><a class="n-rdr" href="radar.html">Ice Radar</a><a class="n-min" href="issues/013.html">The Minute</a><a class="n-fo" href="office.html">Front Office</a></div><button class="snb" aria-label="Menu"><u></u><u></u><u></u></button></div><div class="snd"><a class="n-live" href="scoreboard.html">Scoreboard<i class="dot"></i></a><a class="n-bbw here" href="watch.html">Bib &amp; Bubble Watch</a><a class="n-rdr" href="radar.html">Ice Radar</a><a class="n-min" href="issues/013.html">The Minute</a><a class="n-fo" href="office.html">Front Office</a></div></nav><script>(function(){var n=document.getElementById("sitenav");if(!n)return;var p=n.dataset.p;var b=n.querySelector(".snb");if(b)b.addEventListener("click",function(){n.classList.toggle("open")});function go(){fetch(p+"radar_status.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){n.classList.toggle("live",!!s.in_play)}).catch(function(){})}go();setInterval(go,60000)})();</script><main class="bbw" id="bbw">
 <header class="mast"><div class="plate"><span class="onair" id="bbwair" hidden><i></i><b>Live</b></span><h1 class="ttl">Bib &amp; Bubble Watch</h1></div><div class="clk" id="bbwclk"></div></header>
 <div class="ctr"><span id="bbwl"></span><span id="bbwr"></span></div>
+<nav class="rail" id="bbwrail" aria-label="The twelve owners" hidden></nav>
 <div id="bbwbody"><p class="wait">The standings are loading.</p></div>
 <noscript><p class="wait">This page works the numbers out in your browser, so it needs JavaScript switched on.</p></noscript>
 </main>
@@ -114,8 +197,8 @@ var REG=14,SEATS=6,BYES=2,SD=27,WEEK_SD=25,TAU=10,RUNS=20000,SEED=13;
 var API='https://api.sleeper.app';
 var PH={"Ian":"img/7a4f874e58ce46.jpg","Tanner":"img/0c2b81e52d0ccf.jpg","Brad":"img/4bc2ff3d03709f.jpg","Will":"img/6224b718e5dc84.jpg","Craig":"img/56c20b2210f05c.jpg","Ty":"img/6d81ec611d0cbd.jpg","Hayden":"img/09ee2d8c04c93e.jpg","PJ":"img/d6e8d713cf9935.jpg","Ethan":"img/ae0bbdb8ea6ed9.jpg","Sko":"img/caa41485990aef.jpg","John T":"img/66d845a900c60d.jpg","Pelan":"img/e549d33e5d14c8.jpg"};
 /* rehearsal: #fx=folder reads a frozen set of the same feeds from that folder on this site instead of the live ones */
-var FX=(/[#&]fx=([\w\-\/]+)/.exec(location.hash||'')||[])[1]||'';
-var WK=null,RO=null,MS=null,SC=null,FUT={},M=null,dirty=false,sig='',preKey='',PRE=null,okAt=0,first=true,last={},CH=[];
+var FX=(/[#&]fx=([\w\-]+(?:\/[\w\-]+)*)/.exec(location.hash||'')||[])[1]||'';
+var WK=null,RO=null,MS=null,SC=null,FUT={},M=null,dirty=false,sig='',preKey='',PRE=null,okAt=0,first=true,last={},CH=[],SEL='',OPENED={},backY=0,railH='',railSel=null;
 
 /* ---------- small helpers ---------- */
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -148,7 +231,7 @@ function gameStates(list){var s={},n=0,live=0,next=0,un=0;
 
 /* ---------- the model. scoreboard/README.md has it in words; scoreboard/watch/ref.py is the second copy it is checked against ---------- */
 function compute(){
- var W=WK.week,names=Object.keys(WK.owners).map(Number).sort(function(a,b){return a-b}).map(function(r){return WK.owners[r]}),N=names.length,ix={};
+ var t00=Date.now(),W=WK.week,names=Object.keys(WK.owners).map(Number).sort(function(a,b){return a-b}).map(function(r){return WK.owners[r]}),N=names.length,ix={};
  names.forEach(function(n,i){ix[n]=i});
  var G=gameStates(SC),base={};
  RO.forEach(function(r){var s=r.settings||{},n=WK.owners[r.roster_id];if(n)base[n]={w:+s.wins||0,l:+s.losses||0,t:+s.ties||0,pf:(+s.fpts||0)+(+s.fpts_decimal||0)/100}});
@@ -196,16 +279,25 @@ function compute(){
   names.forEach(function(x){if(x===n)return;if(hi[x]>=lo[n])can++;if(lo[x]>hi[n])above++;else lock=false;if(hi[x]<lo[n])safe=true});
   flags[n]=settled?{clinched:i<SEATS,bye:i<BYES,out:i>=SEATS,bibsafe:i<N-1,biblock:i===N-1}:{clinched:can<SEATS,bye:can<BYES,out:above>=SEATS,bibsafe:safe,biblock:lock}});
 
+ /* the same arithmetic for every win total a man can still finish on, from lo to hi: 1 certain, -1 impossible, 0 open (for the bib, 1 wears it and -1 is clear of it) */
+ var cert={};
+ names.forEach(function(n){var c={po:[],bye:[],bib:[]};
+  for(var F=lo[n];F<=hi[n];F++){var can=0,above=0,under=0;names.forEach(function(x){if(x===n)return;if(hi[x]>=F)can++;if(lo[x]>F)above++;if(hi[x]<F)under++});
+   c.po.push(can<SEATS?1:above>=SEATS?-1:0);c.bye.push(can<BYES?1:above>=BYES?-1:0);c.bib.push(above===N-1?1:under?-1:0)}
+  cert[n]=c});
+
  /* how far each line is from changing hands, one man's score moving at a time */
  var flips={po:[],bib:[]};
  if(useProj&&!alldone){var six0=order.slice(0,SEATS),bib0=order[N-1];
   names.forEach(function(a){if(T[a].share<=.001)return;
-   [1,-1].forEach(function(sign){var seen={},nseen=0;
+   [1,-1].forEach(function(sign){var seen={},nseen=0,gP=E[a]>E[opp[a]],mP=E[a]>med0;
     for(var k=1;k<=1000&&nseen<2;k++){var dd=sign*k*0.1,e={};names.forEach(function(n){e[n]=E[n]});e[a]=E[a]+dd;if(e[a]<T[a].pts)break;
-     var s2=standing(e),why=[];if((e[a]>e[opp[a]])!==(E[a]>E[opp[a]]))why.push('game');if((e[a]>s2.med)!==(E[a]>med0))why.push('median');if(!why.length)why=['points'];
+     var s2=standing(e),why=[],at=[],gN=e[a]>e[opp[a]],mN=e[a]>s2.med;if(gN!==(E[a]>E[opp[a]]))why.push('game');if(mN!==(E[a]>med0))why.push('median');if(!why.length)why=['points'];
+     /* at: which of his own two results changed on this very step, so a sentence can name what the points did */
+     if(gN!==gP)at.push('game');if(mN!==mP)at.push('median');gP=gN;mP=mN;
      var six=s2.order.slice(0,SEATS);
-     if(!seen.po&&six.some(function(x){return six0.indexOf(x)<0})){seen.po=1;nseen++;flips.po.push({who:a,d:Math.round(dd*10)/10,why:why,'in':six.filter(function(x){return six0.indexOf(x)<0}),out:six0.filter(function(x){return six.indexOf(x)<0})})}
-     if(!seen.bib&&s2.order[N-1]!==bib0){seen.bib=1;nseen++;flips.bib.push({who:a,d:Math.round(dd*10)/10,why:why,to:s2.order[N-1],from:bib0})}}})});
+     if(!seen.po&&six.some(function(x){return six0.indexOf(x)<0})){seen.po=1;nseen++;flips.po.push({who:a,d:Math.round(dd*10)/10,why:why,at:at,'in':six.filter(function(x){return six0.indexOf(x)<0}),out:six0.filter(function(x){return six.indexOf(x)<0})})}
+     if(!seen.bib&&s2.order[N-1]!==bib0){seen.bib=1;nseen++;flips.bib.push({who:a,d:Math.round(dd*10)/10,why:why,at:at,to:s2.order[N-1],from:bib0})}}})});
   flips.po.sort(function(a,b){return Math.abs(a.d)-Math.abs(b.d)});flips.bib.sort(function(a,b){return Math.abs(a.d)-Math.abs(b.d)})}
 
  /* the rest of the regular season, 20,000 times */
@@ -213,39 +305,58 @@ function compute(){
  var lm=kweeks?sum/N/kweeks:110,wgt=kweeks?kweeks*TAU*TAU/(kweeks*TAU*TAU+WEEK_SD*WEEK_SD):0,mu=names.map(function(n){return kweeks?wgt*base[n].pf/kweeks+(1-wgt)*lm:lm});
  var bw=names.map(function(n){return base[n].w}),bp=names.map(function(n){return base[n].pf}),gi=function(gs){return gs.map(function(g){return[ix[g[0]],ix[g[1]]]})};
  var weeks=(pending?[{g:gi(games),first:true}]:[]).concat(future.map(function(f){return{g:gi(f.games),first:false}}));
- function play(seed,firstFn){var Gs=Gauss(seed),po=new Int32Array(N),bye=new Int32Array(N),bib=new Int32Array(N),wins=new Float64Array(N),pf=new Float64Array(N),s=new Float64Array(N),tmp=new Float64Array(N),idx=new Array(N),h=N>>1,i,k,r,w,md,wk,a,b;
+ /* with full, a run also keeps what each owner's card is drawn from: where he finished (place), who he met in the first round (r1), his chances by
+    finishing win total (lad*), game and median wins by week (gw, mw), and, for the first week still to be decided, his chances by his own two
+    results (oc*) and by every other result of that week (ev*: the games first, then each owner against the median), and the week's high score (top).
+    evW is that week's place in the list: the week in play, or the one after it once the week in play is final */
+ var evW=pending&&alldone&&weeks.length>1?1:0,K=2*weeks.length,G0=weeks.length?weeks[evW].g.length:0,EV=G0+N;
+ function play(seed,firstFn,full){var Gs=Gauss(seed),po=new Int32Array(N),bye=new Int32Array(N),bib=new Int32Array(N),wins=new Float64Array(N),pf=new Float64Array(N),s=new Float64Array(N),tmp=new Float64Array(N),idx=new Array(N),h=N>>1,i,k,r,w,md,wk,a,b,c,e,t,win,
+   g0=new Int8Array(N),m0=new Int8Array(N),L=K+1,X=null,I=function(n){return new Int32Array(n)};
+  if(full)X={place:I(N*N),r1:I(N*N),lad:I(N*L),ladPo:I(N*L),ladBye:I(N*L),ladBib:I(N*L),gw:I(weeks.length*N),mw:I(weeks.length*N),oc:I(N*4),ocPo:I(N*4),ocBye:I(N*4),ocBib:I(N*4),evN:I(EV*2),evPo:I(EV*2*N),evBye:I(EV*2*N),evBib:I(EV*2*N),top:I(N)};
   function cmp(x,y){return wins[y]-wins[x]||pf[y]-pf[x]}
   for(r=0;r<RUNS;r++){for(i=0;i<N;i++){wins[i]=bw[i];pf[i]=bp[i]}
+   if(full){g0.fill(0);m0.fill(0)}
    for(w=0;w<weeks.length;w++){wk=weeks[w];for(i=0;i<N;i++)s[i]=wk.first?firstFn(i,Gs):Gs(mu[i],WEEK_SD);
     tmp.set(s);tmp.sort();md=N%2?tmp[h]:(tmp[h-1]+tmp[h])/2;
-    for(i=0;i<N;i++){pf[i]+=s[i];if(s[i]>md)wins[i]++}
-    for(k=0;k<wk.g.length;k++){a=wk.g[k][0];b=wk.g[k][1];wins[s[a]>s[b]?a:b]++}}
+    for(i=0;i<N;i++){pf[i]+=s[i];if(s[i]>md){wins[i]++;if(full){X.mw[w*N+i]++;if(w===evW)m0[i]=1}}}
+    for(k=0;k<wk.g.length;k++){a=wk.g[k][0];b=wk.g[k][1];win=s[a]>s[b]?a:b;wins[win]++;if(full){X.gw[w*N+win]++;if(w===evW)g0[win]=1}}
+    if(full&&!w){t=0;for(i=1;i<N;i++)if(s[i]>s[t])t=i;X.top[t]++}}
    for(i=0;i<N;i++)idx[i]=i;idx.sort(cmp);
-   for(i=0;i<SEATS;i++)po[idx[i]]++;for(i=0;i<BYES;i++)bye[idx[i]]++;bib[idx[N-1]]++}
-  return{po:po,bye:bye,bib:bib}}
+   for(i=0;i<SEATS;i++)po[idx[i]]++;for(i=0;i<BYES;i++)bye[idx[i]]++;bib[idx[N-1]]++;
+   if(full){
+    for(k=0;k<N;k++){i=idx[k];X.place[i*N+k]++;c=i*L+(wins[i]-bw[i]);X.lad[c]++;if(k<SEATS)X.ladPo[c]++;if(k<BYES)X.ladBye[c]++;if(k===N-1)X.ladBib[c]++;
+     if(weeks.length){c=i*4+g0[i]*2+m0[i];X.oc[c]++;if(k<SEATS)X.ocPo[c]++;if(k<BYES)X.ocBye[c]++;if(k===N-1)X.ocBib[c]++}}
+    X.r1[idx[BYES]*N+idx[SEATS-1]]++;X.r1[idx[SEATS-1]*N+idx[BYES]]++;X.r1[idx[BYES+1]*N+idx[SEATS-2]]++;X.r1[idx[SEATS-2]*N+idx[BYES+1]]++;
+    for(e=0;e<EV;e++){c=e*2+(e<G0?g0[weeks[evW].g[e][0]]:m0[e-G0]);X.evN[c]++;c*=N;for(k=0;k<SEATS;k++)X.evPo[c+idx[k]]++;for(k=0;k<BYES;k++)X.evBye[c+idx[k]]++;X.evBib[c+idx[N-1]]++}}}
+  return{po:po,bye:bye,bib:bib,x:X}}
+ function wkAt(i){if(i>=weeks.length)return null;var f=pending?(i?future[i-1]:{week:W,games:games}):future[i];return{week:f.week,games:f.games,live:pending&&!i,i:i}}
  var ex=names.map(function(n){return pending?T[n].exp:0}),sh=names.map(function(n){return pending?T[n].share:0}),tw=names.map(function(n){return pending?T[n].tw:0});
- var now=play(SEED,function(i,Gs){return sh[i]>.001?Gs(ex[i],SD*Math.sqrt(sh[i])):ex[i]}),pre=null;
+ var now=play(SEED,function(i,Gs){return sh[i]>.001?Gs(ex[i],SD*Math.sqrt(sh[i])):ex[i]},true),pre=null;
  if(pending){var key=JSON.stringify([W,bw,bp,tw,weeks]);if(key!==preKey){preKey=key;PRE=play(SEED,function(i,Gs){return Gs(tw[i]||mu[i],SD)})}pre=PRE}
  var p={},open={};
- names.forEach(function(n,i){p[n]={po:100*now.po[i]/RUNS,bye:100*now.bye[i]/RUNS,bib:100*now.bib[i]/RUNS,po0:pre?100*pre.po[i]/RUNS:null,bib0:pre?100*pre.bib[i]/RUNS:null};open[n]=hi[n]-lo[n]});
+ names.forEach(function(n,i){p[n]={po:100*now.po[i]/RUNS,bye:100*now.bye[i]/RUNS,bib:100*now.bib[i]/RUNS,po0:pre?100*pre.po[i]/RUNS:null,bib0:pre?100*pre.bib[i]/RUNS:null,bye0:pre?100*pre.bye[i]/RUNS:null};open[n]=hi[n]-lo[n]});
  return{week:W,kweeks:kweeks,pending:pending,started:started,alldone:alldone,useProj:useProj,settled:settled,names:names,order:order,med:med0,rec:rec,lo:lo,hi:hi,open:open,flags:flags,flips:flips,
-  T:T,opp:opp,games:games,future:future,mu:mu,p:p,now:now,pre:pre,nfl:{live:G.live,next:G.next,n:G.n},at:Date.now()}}
+  T:T,opp:opp,games:games,future:future,mu:mu,p:p,now:now,pre:pre,x:now.x,K:K,G0:G0,evW:evW,cert:cert,base:base,wkE:wkAt(evW),wkN:wkAt(evW+1),nfl:{live:G.live,next:G.next,n:G.n},at:Date.now(),ms:Date.now()-t00}}
 
 /* ---------- the words ---------- */
 function recS(n){var r=M.rec[n];return r.w+'-'+r.l+(r.t?'-'+r.t:'')}
 function still(n){var t=M.T[n];if(!M.useProj||!t||M.alldone)return '';return t.live?' Still has '+esc(listOf(t.left))+'.':' Has nobody left to play.'}
 function why(f){return f.why.length>1?'both':f.why[0]}
+/* what another man's points would do, for the sentence about a line he holds for somebody else */
+function how(f){var o=M.opp[f.who],t=f.at||[],g=t.indexOf('game')>=0&&!!o,m=t.indexOf('median')>=0;
+ if(f.d>0)return g&&m?' to beat '+o+' and clear the median cut':g?' to beat '+o:m?' to clear the median cut':'';
+ return g&&m?', loses to '+o+' and misses the median cut':g?' and loses to '+o:m?' and misses the median cut':''}
 function sayPo(f){var a=f.who,d=f1(f.d),w=why(f),I=f['in'][0],O=f.out[0],o=M.opp[a];
  if(a===O&&f.d<0)return w==='median'?a+' is '+d+' over the median cut. Under it, '+I+' takes his seat.':w==='game'?a+' is '+d+' up on '+o+'. Lose that game and '+I+' takes his seat.':
   w==='both'?a+' is '+d+' away from losing to '+o+' and missing the median cut. If both happen, '+I+' takes his seat.':a+' is '+d+' ahead of '+I+' on total points for the seat.';
  if(a===I&&f.d>0)return w==='median'?a+' needs '+d+' more to get over the median cut and take '+posv(O)+' seat.':w==='game'?a+' needs '+d+' more to beat '+o+' and take '+posv(O)+' seat.':
   w==='both'?a+' needs '+d+' more to beat '+o+' and clear the median cut. Both together take '+posv(O)+' seat.':a+' needs '+d+' more to pass '+O+' on total points.';
- return 'If '+a+(f.d>0?' finds ':' drops ')+d+', '+I+' is in and '+O+' is out.'}
+ return 'If '+a+(f.d>0?' finds ':' drops ')+d+how(f)+', '+I+' is in and '+O+' is out.'}
 function sayBib(f){var a=f.who,d=f1(f.d),w=why(f),o=M.opp[a];
  if(a===f.from&&f.d>0)return w==='game'?a+' is projected '+d+' short of '+o+'. Catch him and the bib goes to '+f.to+'.':w==='median'?a+' needs '+d+' more to get over the median cut and hand the bib to '+f.to+'.':
   w==='both'?a+' needs '+d+' more to beat '+o+' and clear the median cut. That hands the bib to '+f.to+'.':a+' needs '+d+' more to pass '+f.to+' on total points.';
  if(a===f.to&&f.d<0)return w==='points'?a+' is '+d+' ahead of '+f.from+' on total points. Give that back and he wears it.':a+' is '+d+' clear of it. Give that back and he wears it.';
- return 'If '+a+(f.d>0?' finds ':' drops ')+d+', the bib moves to '+f.to+'.'}
+ return 'If '+a+(f.d>0?' finds ':' drops ')+d+how(f)+', the bib moves to '+f.to+'.'}
 /* a man's own shortest road into the six, in a few words */
 function needs(n){var f=M.flips.po.filter(function(x){return x.who===n&&x['in'].indexOf(n)>=0&&x.d>0})[0];if(!f){f=M.flips.po.filter(function(x){return x['in'].indexOf(n)>=0})[0];
   return f?'Gets in if '+f.who+(f.d>0?' finds ':' drops ')+f1(f.d)+'.':(M.T[n]&&M.T[n].done?'Is done for the week and needs help.':'Needs help this week.')}
@@ -257,17 +368,167 @@ function chase(n,six){var g=M.rec[six].w-M.rec[n].w;return recS(n)+', '+(g>0?man
 function dl(now,was,goodUp){if(was==null||!M.started||Math.abs(now-was)<1)return '';var d=Math.round(now)-Math.round(was);if(!d)return '';return '<i class="dl '+((d>0)===goodUp?'up':'dn')+'">'+(d>0?'▲':'▼')+Math.abs(d)+'</i>'}
 function num(k,html){return '<u data-k="'+k+'" style="text-decoration:none">'+html+'</u>'}
 
+/* ---------- one owner's card: where he stands, and each situation he is in, opened one at a time ---------- */
+var EVK={po:'evPo',bye:'evBye',bib:'evBib'},LADK={po:'ladPo',bye:'ladBye',bib:'ladBib'},OCK={po:'ocPo',bye:'ocBye',bib:'ocBib'},RACE={po:'a seat',bye:'a bye',bib:'the bib'},COL={po:'Seat',bye:'Bye',bib:'Bib'};
+function slug(n){return String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-')}
+function link(n){return '#'+(FX?'fx='+FX+(n?'&':''):'')+(n?slug(n):'')}
+function pick(){var s='',hit='';(location.hash||'').slice(1).split('&').forEach(function(x){if(x&&x.indexOf('=')<0)s=x});if(M&&s)M.names.forEach(function(n){if(slug(n)===s)hit=n});return hit}
+function ord(k){var t=k%100;return k+(t>10&&t<14?'th':['th','st','nd','rd'][k%10]||'th')}
+function big(x){var s=x.toFixed(1).split('.');return s[0].replace(/\B(?=(\d{3})+$)/g,',')+'.'+s[1]}
+function pct(x){return x>=99.5?'more than 99%':x<0.5?'less than 1%':Math.round(x)+'%'}
+function oppIn(w,n){var o='';if(w)w.games.forEach(function(g){if(g[0]===n)o=g[1];if(g[1]===n)o=g[0]});return o}
+function leftS(n){var t=M.T[n];return t.live?n+' still has '+listOf(t.left)+'.':n+' has nobody left to play.'}
+/* the race that is still open for him: a seat first, then the bib, then a bye */
+function race(n){var f=M.flags[n],p=M.p[n],c=M.cert[n];if(M.settled)return '';
+ if(!f.clinched&&!f.out&&p.po>=.5&&p.po<99.5)return 'po';
+ if(!f.bibsafe&&!f.biblock&&p.bib>=.5&&p.bib<99.5)return 'bib';
+ if(!f.bye&&!f.out&&c.bye[c.bye.length-1]>=0&&p.bye>=.5&&p.bye<99.5)return 'bye';return ''}
+/* the week's other results: the games first, then each owner against the median cut */
+function evName(e,o){if(e<M.G0){var g=M.wkE.games[e];return o?g[0]+' over '+g[1]:g[1]+' over '+g[0]}return M.names[e-M.G0]+(o?' over':' under')+' the median cut'}
+function evWho(e){return e<M.G0?M.wkE.games[e]:[M.names[e-M.G0]]}
+function evP(k,e,o,i){var c=e*2+o,n=M.x.evN[c];return n?100*M.x[EVK[k]][c*M.names.length+i]/n:0}
+function helpers(n){var k=race(n),i=M.names.indexOf(n),N=M.names.length,all=[],keep=[],seen={};if(!k||!M.wkE)return{k:k,list:keep};seen[oppIn(M.wkE,n)]=1;
+ for(var e=0;e<M.G0+N;e++){var who=evWho(e);if(who.indexOf(n)>=0||M.x.evN[e*2]<400||M.x.evN[e*2+1]<400)continue;
+  var a=evP(k,e,1,i),b=evP(k,e,0,i),good=k==='bib'?a<b:a>b;all.push({e:e,o:good?1:0,yes:good?a:b,no:good?b:a,gap:Math.abs(a-b),who:who})}
+ all.sort(function(p,q){return q.gap-p.gap});
+ all.forEach(function(h){if(h.gap<3||keep.length>=4||h.who.some(function(x){return seen[x]}))return;h.who.forEach(function(x){seen[x]=1});keep.push(h)});
+ return{k:k,list:keep}}
+function riding(n){var w=M.wkE,e=-1,res=[];if(!w)return res;w.games.forEach(function(g,j){if(g.indexOf(n)>=0)e=j});if(e<0||M.x.evN[e*2]<400||M.x.evN[e*2+1]<400)return res;
+ var g=w.games[e],mine=g[0]===n?1:0;
+ M.names.forEach(function(x,i){if(g.indexOf(x)>=0)return;var k=race(x);if(!k)return;var a=evP(k,e,mine,i),b=evP(k,e,1-mine,i);if(Math.abs(a-b)>=3)res.push({x:x,k:k,win:a,lose:b,gap:Math.abs(a-b)})});
+ res.sort(function(p,q){return q.gap-p.gap});return res.slice(0,2)}
+function bar(share){return '<div class="hw"><span><i style="width:'+Math.max(2,Math.round(share))+'%"></i></span><u>'+pc(share)+'%</u></div>'}
+/* his chance in one race by the record he finishes on. A word instead of a number is arithmetic */
+function ladder(n,k){var i=M.names.indexOf(n),K=M.K,L=K+1,b=M.base[n],c=M.cert[n][k],X=M.x,rows='';
+ for(var j=K;j>=0;j--){var F=b.w+j;if(F<M.lo[n]||F>M.hi[n])continue;var cnt=X.lad[i*L+j],ct=c[F-M.lo[n]],v;if(cnt<200&&(!ct||cnt<20))continue;
+  if(k==='bib')v=ct>0?'<b class="c-r">Wears it</b>':ct<0?'<b class="c-g">Safe</b>':pc(100*X.ladBib[i*L+j]/cnt)+'%';
+  else v=ct>0?'<b class="c-g">'+(k==='po'?'In':'Bye')+'</b>':ct<0?'<b class="c-n">'+(k==='po'?'Out':'No')+'</b>':pc(100*X[LADK[k]][i*L+j]/cnt)+'%';
+  rows+='<tr><td>'+F+'-'+(b.l+K-j)+(b.t?'-'+b.t:'')+'</td><td class="how">'+bar(100*cnt/RUNS)+'</td><td class="v">'+v+'</td></tr>'}
+ return rows?'<table class="lad"><thead><tr><th>Finishes</th><th>How often</th><th class="v">'+COL[k]+'</th></tr></thead><tbody>'+rows+'</tbody></table>':''}
+/* what his own results settle, whatever anyone else does */
+function arith(n,k){var c=M.cert[n][k],m=M.hi[n]-M.lo[n],s=[],a,j,yes=k==='bib'?-1:1;if(!m)return '';
+ for(a=0;a<c.length&&c[a]!==yes;a++);for(j=0;j<c.length&&c[j]===-yes;j++);
+ if(a>0&&a<c.length)s.push(k==='bib'?(a===m?'Winning out makes him safe.':'Is safe with '+many(a,'more win')+' from his last '+m+' results.'):
+  a===m?'Winning out locks '+(k==='po'?'his seat':'a bye')+'.':'Locks '+(k==='po'?'his seat':'a bye')+' with '+many(a,'more win')+' from his last '+m+' results.');
+ if(j>0&&j<c.length)s.push(k==='bib'?'Wears the bib for certain '+(j===m?'unless he wins out.':j===1?'if he does not win again.':'with fewer than '+j+' more wins.'):
+  (j===m?'Has to win out':'Needs at least '+many(j,'more win'))+' to stay alive'+(k==='bye'?' for a bye':'')+'.');
+ return s.join(' ')}
+function stat(x){var f=M.flags[x],p=M.p[x];return f.bye?x+' has clinched a bye.':f.clinched?x+' has clinched a seat.':f.biblock?x+' is locked into last place.':
+ f.out?(f.bibsafe?x+' is out of the playoffs and clear of the bib.':x+' is out of the playoffs and '+pct(p.bib)+' to wear the bib.'):x+' is '+pct(p.po)+' for a seat.'}
+function gist(n){var O=M.order,N=O.length,i=O.indexOf(n),f=M.flags[n],s=[],live=M.useProj&&!M.alldone,q=live?' as projected':'';
+ if(M.settled)return i<BYES?n+' finished '+ord(i+1)+' at '+recS(n)+' and has a bye into the second round.':i<SEATS?n+' finished '+ord(i+1)+' at '+recS(n)+' and plays '+O[SEATS+BYES-1-i]+' in the first round.':
+  i===N-1?n+' finished last at '+recS(n)+' and wears the bib.':n+' finished '+ord(i+1)+' at '+recS(n)+'. His season is over.';
+ if(i<BYES)s.push(n+' is the '+(i+1)+' seed'+q+', which comes with a bye.');
+ else if(i<SEATS)s.push(n+' is the '+(i+1)+' seed'+q+' and would play '+O[SEATS+BYES-1-i]+' in the first round.');
+ else if(i===N-1)s.push(n+' is last'+q+' and would wear the bib.');
+ else s.push(n+' is '+ord(i+1)+q+(f.out?'.':' and outside the six.'));
+ if(live){var po=M.flips.po.filter(function(x){return x['in'].indexOf(n)>=0||x.out.indexOf(n)>=0}),bb=M.flips.bib.filter(function(x){return x.to===n||x.from===n}),mine=function(x){return x.who===n},else1=function(x){return x.who!==n};
+  var he=function(t,x){return x.who===n&&t.indexOf(n+' ')===0?'He '+t.slice(n.length+1):t};
+  [po.filter(mine)[0],po.filter(else1)[0]].forEach(function(x){if(x)s.push(he(sayPo(x),x))});[bb.filter(mine)[0],bb.filter(else1)[0]].forEach(function(x){if(x)s.push(he(sayBib(x),x))})}
+ return s.join(' ')}
+function decided(n){var f=M.flags[n],p=M.p[n],c=M.cert[n],i=M.order.indexOf(n),s=[],byeDead=c.bye[c.bye.length-1]<0;
+ if(f.bye)s.push('Has clinched a bye.');else if(f.clinched)s.push('Has clinched a seat.');
+ if(f.out)s.push('Is out of the playoffs.');
+ else if(!f.bye&&byeDead)s.push('Cannot get a bye.');else if(!f.bye&&p.bye<.5)s.push('A bye is under 1%.');
+ if(f.biblock)s.push('Is locked into last place.');else if(f.bibsafe)s.push('Is safe from the bib.');else if(p.bib<.5&&i<M.order.length-2)s.push('The bib is under 1%.');
+ return s.join(' ')}
+function vs(a,av,as,b,bv,bs,up){return '<div class="vs"><div'+(up>0?' class="up"':'')+'><b>'+esc(a)+'</b><strong>'+av+'</strong><span>'+as+'</span></div><div'+(up<0?' class="up"':'')+'><b>'+esc(b)+'</b><strong>'+bv+'</strong><span>'+bs+'</span></div></div>'}
+function person(n){
+ var O=M.order,N=O.length,i=O.indexOf(n),ni=M.names.indexOf(n),F=M.flags[n],P=M.p[n],C=M.cert[n],X=M.x,live=M.useProj&&!M.alldone,k0=race(n),h='',cards=[],byeDead=C.bye[C.bye.length-1]<0,open=M.hi[n]-M.lo[n],j,b,ln;
+ function card(key,label,line,val,body){cards.push({key:key,label:label,line:line,val:val,body:body})}
+ function say(t){return t?'<p>'+esc(t)+'</p>':''}
+ function cell(label,html,cls){return '<div><em>'+label+'</em><b'+(cls?' class="'+cls+'"':'')+'>'+html+'</b></div>'}
+ function gapS(x,tail){var d=M.rec[n].pf-M.rec[x].pf;return 'Ties go to total points. He is '+f1(d)+(d>=0?' ahead of ':' behind ')+x+tail}
+ var cap=open?'<p class="cap">His chance by the record he finishes on. He has '+many(open,'result')+' left.</p>':'';
+ var tag=i<BYES?(i+1)+' seed &middot; bye':i<SEATS?(i+1)+' seed'+(i===SEATS-1&&!M.settled&&!F.clinched?' &middot; last seat':''):
+  i===N-1?ord(N)+' &middot; '+(M.settled||F.biblock?'wears the bib':'wearing the bib'):ord(i+1)+(i===SEATS&&!M.settled&&!F.out?' &middot; first man out':'');
+ h+='<div class="cols"><section><div class="who" data-o="'+esc(n)+'">'+img(n,1)+'<div class="tx"><em>'+tag+'</em><b>'+esc(n)+'</b><span>'+recS(n)+'</span><span class="pf">'+big(M.rec[n].pf)+' points</span><small>'+(M.settled?'Final':live?'As projected right now':'As it stands')+'</small></div></div>';
+ h+='<div class="tri">'+(M.settled?cell('Seat',i<SEATS?'In':'Out',(i<SEATS?'c-g':'c-n')+' w'):F.clinched?cell('Seat','Clinched','c-g w'):F.out?cell('Seat','Out','c-n w'):cell('Seat',num('po:'+n,pc(P.po)+'%')+dl(P.po,P.po0,true)))+
+  (M.settled?cell('Bye',i<BYES?'Yes':'No',(i<BYES?'c-g':'c-n')+' w'):F.bye?cell('Bye','Clinched','c-g w'):F.out||byeDead?cell('Bye','No','c-n w'):cell('Bye',num('bye:'+n,pc(P.bye)+'%')+dl(P.bye,P.bye0,true)))+
+  (M.settled?cell('Bib',i===N-1?'Wears it':'Safe',(i===N-1?'c-r':'c-n')+' w'):F.biblock?cell('Bib','Locked in','c-r w'):F.bibsafe?cell('Bib','Safe','c-n w'):cell('Bib',num('bib:'+n,pc(P.bib)+'%')+dl(P.bib,P.bib0,false)))+'</div>';
+ h+='<p class="gist">'+esc(gist(n))+'</p>';
+ if(!M.settled){var pl=[],mx=0;for(j=0;j<N;j++){pl[j]=100*X.place[ni*N+j]/RUNS;if(pl[j]>mx)mx=pl[j]}
+  h+='<div class="fin" style="--n:'+N+'"><h3>Where he finishes</h3><div class="bars">';
+  for(j=0;j<N;j++)h+='<i class="z'+(j<BYES?1:j<SEATS?2:j===N-1?4:3)+'" style="height:'+(pl[j]>0?Math.max(2,Math.round(54*pl[j]/mx)):0)+'px">'+(pl[j]>=4.5?'<u>'+Math.round(pl[j])+'</u>':'')+'</i>';
+  h+='</div><div class="axis">';for(j=0;j<N;j++)h+='<b'+(j===i?' class="now"':'')+'>'+(j+1)+'</b>';
+  h+='</div><div class="zones"><span class="z1" style="grid-column:span '+BYES+'">Bye</span><span class="z2" style="grid-column:span '+(SEATS-BYES)+'">In</span><span class="z3" style="grid-column:span '+(N-SEATS-1)+'">Out</span><span class="z4">Bib</span></div>';
+  if(P.po>=50&&P.bye<50){var r1=[];M.names.forEach(function(x,xi){var v=100*X.r1[ni*N+xi]/RUNS;if(v>=10)r1.push({x:x,v:v})});r1.sort(function(a,b){return b.v-a.v});r1=r1.slice(0,2);
+   if(r1.length)h+='<p class="r1">His first-round game is most often against '+r1.map(function(q){return esc(q.x)+' ('+Math.round(q.v)+'%)'}).join(' or ')+'.</p>'}
+  h+='<p>Each bar is how often he ends the regular season in that place, out of 20,000 plays of what is left. The white number is where he sits now.</p></div>'}
+ h+='</section><section>';
+ if(!M.settled){
+  /* the seat */
+  if(!F.clinched&&!F.out){var six=O[SEATS-1],g=M.rec[six].w-M.rec[n].w;
+   ln=i<SEATS?(i===SEATS-1?'Holding the last seat':'In as the '+(i+1)+' seed'):i===SEATS?'First man out':g>0?many(g,'game')+' back of the last seat':'Level with '+six+', behind on points';
+   card('po','The seat',ln,num('po:'+n,pc(P.po)+'%')+dl(P.po,P.po0,true),'<p>'+esc(gapS(i<SEATS?O[SEATS]:six,i<SEATS?', the first man out.':', who holds the last seat.'))+'</p>'+cap+ladder(n,'po')+say(arith(n,'po')))}
+  /* the bye */
+  if(!F.bye&&!F.out&&!byeDead&&P.bye>=.5){var two=O[BYES-1],g2=M.rec[two].w-M.rec[n].w;
+   ln=i<BYES?'Holding the '+(i+1)+' seed':g2>0?many(g2,'game')+' back of a bye':'Level with '+two+', behind on points';
+   card('bye','The bye',ln,num('bye:'+n,pc(P.bye)+'%')+dl(P.bye,P.bye0,true),'<p>'+esc('The top two seeds skip the first round. '+gapS(i<BYES?O[BYES]:two,i<BYES?', the '+(BYES+1)+' seed.':', the '+BYES+' seed.'))+'</p>'+cap+ladder(n,'bye')+say(arith(n,'bye')))}
+  /* the bib */
+  if(!F.bibsafe&&!F.biblock&&(P.bib>=.5||i>=N-2)){var lastN=O[N-1],nb=i===N-1?O[N-2]:lastN,g3=Math.abs(M.rec[n].w-M.rec[nb].w);
+   ln=i===N-1?'Wearing it right now':g3>0?many(g3,'game')+' clear of '+lastN:'Level with '+lastN+', ahead on points';
+   card('bib','The bib',ln,num('bib:'+n,pc(P.bib)+'%')+dl(P.bib,P.bib0,false),'<p>'+esc('Last place at the end of Week '+REG+' wears the bib. '+gapS(nb,i===N-1?', the man above him.':', who is last.'))+'</p>'+cap+ladder(n,'bib')+say(arith(n,'bib')))}
+  /* the week in play */
+  var wE=M.wkE,o,pg,pm;
+  function worth(){var out='';if(k0){var rows='',nrow=0;[[3,'Wins both'],[2,'Wins his game, misses the cut'],[1,'Loses his game, clears the cut'],[0,'Loses both']].forEach(function(q){var cnt=X.oc[ni*4+q[0]];if(cnt<200)return;nrow++;
+     rows+='<tr><td class="t">'+q[1]+'</td><td class="how">'+bar(100*cnt/RUNS)+'</td><td class="v">'+pc(100*X[OCK[k0]][ni*4+q[0]]/cnt)+'%</td></tr>'});
+    if(nrow>1)out+='<p class="cap">What '+(wE.live?'this week':'Week '+wE.week)+' does to his chance of '+RACE[k0]+'.</p><table class="lad"><thead><tr><th>His week</th><th>How often</th><th class="v">'+COL[k0]+'</th></tr></thead><tbody>'+rows+'</tbody></table>'}
+   var rd=riding(n),oo=oppIn(wE,n);if(rd.length)out+='<p>'+esc('His game matters to '+rd.map(function(q){return q.x+', whose chance of '+RACE[q.k]+' is '+pct(q.win)+' if '+n+' wins and '+pct(q.lose)+' if '+oo+' wins'}).join(', and to ')+'.')+'</p>';
+   return out}
+  if(M.pending){var t=M.T[n],to,gw,mw=t.exp>M.med,gf,val='';o=M.opp[n];to=M.T[o];gw=t.exp>to.exp;gf=t.fin&&to.fin;pg=100*X.gw[ni]/RUNS;pm=100*X.mw[ni]/RUNS;b='';
+   if(!M.started){ln='Plays '+o;
+    b+=vs(n,f1(t.exp),'projected',o,f1(to.exp),'projected',gw?1:-1)+'<p>'+esc(n+' wins this game '+pct(pg)+' of the time.')+'</p>';
+    b+=vs(n,f1(t.exp),'projected','Median cut',f1(M.med),'projected',mw?1:-1)+'<p>'+esc('He clears the cut '+pct(pm)+' of the time.')+'</p>'}
+   else{ln=(gf?(gw?'Beat ':'Lost to '):(gw?'Beating ':'Losing to '))+o+', '+(M.alldone?(mw?'cleared':'missed'):(mw?'over':'under'))+' the cut';val=((gw?1:0)+(mw?1:0))+'-'+((gw?0:1)+(mw?0:1));
+    b+=vs(n,f1(t.pts),t.fin?'final':'proj '+f1(t.exp),o,f1(to.pts),to.fin?'final':'proj '+f1(to.exp),gw?1:-1);
+    b+='<p>'+esc(gf?n+(gw?' beat ':' lost to ')+o+' by '+f1(t.pts-to.pts)+'.':n+' wins this game '+pct(pg)+' of the time. '+leftS(n)+' '+leftS(o))+'</p>';
+    b+=vs(n,f1(t.exp),t.fin?'final':'projected','Median cut',f1(M.med),M.alldone?'final':'projected',mw?1:-1);
+    b+='<p>'+esc(M.alldone?n+(mw?' cleared':' missed')+' the cut by '+f1(t.exp-M.med)+'.':'He is '+f1(t.exp-M.med)+(mw?' over':' under')+' the cut as projected and clears it '+pct(pm)+' of the time.')+'</p>'}
+   if(wE&&wE.live)b+=worth();
+   card('wk','Week '+M.week,ln,val,b)}
+  /* the next week to be decided, when that is not the week in play */
+  if(wE&&!wE.live){o=oppIn(wE,n);
+   card('nx','Week '+wE.week,'Plays '+o,'','<p>'+esc(n+' wins that game '+pct(100*X.gw[wE.i*N+ni]/RUNS)+' of the time and clears the median cut '+pct(100*X.mw[wE.i*N+ni]/RUNS)+' of the time. '+stat(o))+'</p>'+worth())}
+  /* who he needs */
+  var hp=helpers(n);
+  if(hp.list.length){var rws='';hp.list.forEach(function(q){rws+='<tr><td class="t">'+esc(evName(q.e,q.o))+'</td><td class="v2">'+pc(q.yes)+'%</td><td class="v2 c-n">'+pc(q.no)+'%</td></tr>'});
+   card('help','Who he needs '+{po:'for a seat',bye:'for a bye',bib:'to stay out of the bib'}[hp.k]+(wE.live?'':' in Week '+wE.week),evName(hp.list[0].e,hp.list[0].o),(hp.k==='bib'?'&minus;':'+')+Math.round(hp.list[0].gap),
+    '<p class="cap">His chance of '+RACE[hp.k]+' if each result goes his way, and if it does not.</p><table class="lad"><thead><tr><th>Result</th><th class="v2">If so</th><th class="v2">If not</th></tr></thead><tbody>'+rws+'</tbody></table>')}
+  /* the week after that */
+  var wN=M.wkN;
+  if(wN){var o1=oppIn(wN,n),a1=M.kweeks?' '+o1+' averages '+f1(M.base[o1].pf/M.kweeks)+' a week and '+n+' averages '+f1(M.base[n].pf/M.kweeks)+'.':'';
+   card('nx2','Week '+wN.week,'Plays '+o1,'','<p>'+esc(n+' wins that game '+pct(100*X.gw[wN.i*N+ni]/RUNS)+' of the time.'+a1+' '+stat(o1))+'</p>')}
+  /* the week's high score */
+  if(M.pending){var ex=M.names.map(function(x){return{x:x,e:M.T[x].exp}}).sort(function(a,b){return b.e-a.e}),ld=ex[0].x,pt=100*X.top[ni]/RUNS;
+   if(ld===n||pt>=5)card('hi','The $50',ld===n?(M.alldone?'Had the week’s high score':'Projected for the week’s high score'):f1(ex[0].e-M.T[n].exp)+' behind '+ld,M.alldone?'':num('hi:'+n,pc(pt)+'%'),
+    '<p>'+esc('The week’s high score pays $50. '+(M.alldone?ld+' had it with '+f1(ex[0].e)+'.':ld+' is projected for '+f1(ex[0].e)+(M.started?' and has '+f1(M.T[ld].pts)+' now':'')+'. '+(ld===n?ex[1].x+' is next, projected for '+f1(ex[1].e)+'.':n+' is projected for '+f1(M.T[n].exp)+'.')))+'</p>')}}
+ if(cards.length){var first1=cards[0].key;
+  h+='<div class="sit">'+cards.map(function(c){var key=n+':'+c.key,op=OPENED[key]==null?c.key===first1:OPENED[key];
+   return '<details data-c="'+esc(key)+'"'+(op?' open':'')+'><summary><div><em>'+esc(c.label)+'</em><b>'+esc(c.line)+'</b></div>'+(c.val?'<strong>'+c.val+'</strong>':'')+'</summary><div class="in">'+c.body+'</div></details>'}).join('')+'</div>'}
+ var dc=M.settled?'':decided(n);if(dc)h+='<div class="rest"><h3>Already settled</h3><p>'+esc(dc)+'</p></div>';
+ h+='<p class="back"><a href="'+link('')+'">Back to the bracket</a></p></section></div>';
+ h+='<p class="note">'+(M.settled?'<b>The regular season is over.</b> These are the final seeds. The top six get in, the top two get a bye, and 12th wears the bib.':
+  '<b>How this is figured.</b> Every week is two results for each owner: his game, and the median cut, which the top six scores of the week clear. The percentages come from playing out the rest of the regular season 20,000 times'+(live?' from the live scores':'')+
+  '. A word where a percentage would be (In, Out, Safe, Clinched) is arithmetic: no run of results could change it. The top six get in, the top two get a bye, and 12th wears the bib. Ties go to total points.'+(M.pending&&M.started?' The arrows show the change since Week '+M.week+' kicked off.':''))+'</p>';
+ return h}
+/* the twelve across the top, in seed order */
+function rail(){var el=D.getElementById('bbwrail');if(!el||!M)return;var O=M.order,N=O.length,h='<a class="all'+(SEL?'':' on')+'" href="'+link('')+'"><span>All<br>'+N+'</span><b>Bracket</b></a>';
+ O.forEach(function(n,i){h+='<a class="s'+(i<BYES?1:i<SEATS?2:i===N-1?4:3)+(n===SEL?' on':'')+'" href="'+link(n)+'">'+img(n,1)+'<i>'+(i+1)+'</i><b>'+esc(n)+'</b></a>'});
+ if(h!==railH){var x=el.scrollLeft;el.innerHTML=h;railH=h;el.scrollLeft=x}el.hidden=false;
+ if(railSel!==SEL){railSel=SEL;var on=el.querySelector('a.on');if(on)el.scrollLeft=Math.max(0,on.offsetLeft-(el.clientWidth-on.offsetWidth)/2)}}
+
 /* ---------- the page ---------- */
-function paint(){
+function league(){
  var O=M.order,N=O.length,P=M.p,F=M.flags,live=M.useProj&&!M.alldone,six=O[SEATS-1],h='',shown={};
  function seat(n,hot){return M.settled?recS(n):F[n].clinched?'Clinched':(hot?'Last seat<br>':'In ')+num('po:'+n,pc(P[n].po)+'%')+dl(P[n].po,P[n].po0,true)}
  function bye(i){var n=O[i],s;shown[n]=1;
   if(M.settled)s='<span class="n">'+recS(n)+'</span>';else if(F[n].bye)s='<span>Bye clinched</span>';
   else if(F[n].clinched)s='<span>Clinched</span><span class="n">Bye '+num('bye:'+n,pc(P[n].bye)+'%')+'</span>';else s='<span class="n">'+seat(n)+'</span>';
-  return '<div class="bye" data-o="'+esc(n)+'">'+img(n,1)+'<div><em>'+(i+1)+' seed &middot; bye</em><b>'+esc(n)+'</b>'+s+'</div></div>'}
- function half(i){var n=O[i],hot=i===SEATS-1&&!M.settled&&!F[n].clinched;return '<div'+(hot?' class="hot"':'')+'><b>'+esc(n)+'</b><span'+(F[n].clinched&&!M.settled?' class="g"':'')+'>'+seat(n,hot)+'</span></div>'}
- function game(a,b){shown[O[a]]=shown[O[b]]=1;return '<div class="gm" data-o="'+esc(O[a])+'|'+esc(O[b])+'"><div class="pic"><div>'+img(O[a],1)+'<span class="sd">'+(a+1)+'</span></div><div>'+img(O[b],1)+'<span class="sd">'+(b+1)+'</span></div></div><div class="nm2">'+half(a)+half(b)+'</div></div>'}
- h+='<div class="cols"><section><h2 class="rh"><b>'+(M.settled?'The bracket is set':'If it ended right now')+'</b><span>'+(M.settled?'final':live?'as projected':'as it stands')+'</span></h2>';
+  return '<a class="bye" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n,1)+'<div><em>'+(i+1)+' seed &middot; bye</em><b>'+esc(n)+'</b>'+s+'</div></a>'}
+ function half(i){var n=O[i],hot=i===SEATS-1&&!M.settled&&!F[n].clinched;return '<a href="'+link(n)+'"'+(hot?' class="hot"':'')+'><b>'+esc(n)+'</b><span'+(F[n].clinched&&!M.settled?' class="g"':'')+'>'+seat(n,hot)+'</span></a>'}
+ function game(a,b){shown[O[a]]=shown[O[b]]=1;return '<div class="gm" data-o="'+esc(O[a])+'|'+esc(O[b])+'"><div class="pic"><a href="'+link(O[a])+'">'+img(O[a],1)+'<span class="sd">'+(a+1)+'</span></a><a href="'+link(O[b])+'">'+img(O[b],1)+'<span class="sd">'+(b+1)+'</span></a></div><div class="nm2">'+half(a)+half(b)+'</div></div>'}
+ h+='<p class="tap">Tap any owner for where he stands and what he needs.</p><div class="cols"><section><h2 class="rh"><b>'+(M.settled?'The bracket is set':'If it ended right now')+'</b><span>'+(M.settled?'final':live?'as projected':'as it stands')+'</span></h2>';
  h+='<div class="byes">'+bye(0)+bye(1)+'</div><div class="conn"><i></i><i></i></div><div class="g2">'+game(3,4)+game(2,5)+'</div>';
  if(live&&M.flips.po.length)h+='<div class="l3"><b>Closest call</b><span>'+esc(sayPo(M.flips.po[0]))+'</span></div>';
  /* the men outside the six who can still get in */
@@ -275,7 +536,7 @@ function paint(){
  if(!M.settled){h+='<div class="knock"><h3>Knocking</h3>';
   if(!kn.length)h+='<p>'+(O.slice(SEATS).every(function(n){return F[n].out})?'Nobody. The six are in.':'Nobody outside the six is above 1%.')+'</p>';
   kn.forEach(function(n){shown[n]=1;var first1=n===O[SEATS]?'First man out. ':'';
-   h+='<div class="kr" data-o="'+esc(n)+'">'+img(n)+'<div><b>'+esc(n)+'</b><span>'+first1+(live?esc(needs(n))+still(n):esc(chase(n,six)+nextGame(n)))+'</span></div><em>'+num('po:'+n,pc(P[n].po)+'%')+dl(P[n].po,P[n].po0,true)+'</em></div>'});
+   h+='<a class="kr" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n)+'<div><b>'+esc(n)+'</b><span>'+first1+(live?esc(needs(n))+still(n):esc(chase(n,six)+nextGame(n)))+'</span></div><em>'+num('po:'+n,pc(P[n].po)+'%')+dl(P[n].po,P[n].po0,true)+'</em></a>'});
   h+='</div>'}
  h+='</section><section>';
  /* the last slot */
@@ -283,30 +544,31 @@ function paint(){
  if(M.settled)line=w+' finished last at '+recS(w)+' and wears the bib.';
  else if(live&&own)line=sayBib(own);
  else{var g=M.rec[x].w-M.rec[w].w;line=g>0?w+' is '+many(g,'game')+' back of '+x+toPlay(w)+'.':w+' and '+x+' are level at '+recS(w)+'. '+w+' is last by '+f1(M.rec[x].pf-M.rec[w].pf)+' points.';if(!live)line+=nextGame(w)}
- h+='<h2 class="rh"><b>The last slot</b><span>12th wears the bib</span></h2><div class="bibbox" data-o="'+esc(w)+'"><div class="in">'+img(w,1)+'<div class="tx"><em>'+N+' seed &middot; '+(M.settled||F[w].biblock?'wears it':'wearing it')+'</em><b>'+esc(w)+'</b>'+
-  (M.settled?'':'<strong>'+(F[w].biblock?'Locked in':num('bib:'+w,pc(P[w].bib)+'%')+dl(P[w].bib,P[w].bib0,false))+'</strong>')+'<span>'+esc(line)+(live?still(w):'')+'</span></div></div></div>';
+ h+='<h2 class="rh"><b>The last slot</b><span>12th wears the bib</span></h2><div class="bibbox" data-o="'+esc(w)+'"><a class="in" href="'+link(w)+'">'+img(w,1)+'<div class="tx"><em>'+N+' seed &middot; '+(M.settled||F[w].biblock?'wears it':'wearing it')+'</em><b>'+esc(w)+'</b>'+
+  (M.settled?'':'<strong>'+(F[w].biblock?'Locked in':num('bib:'+w,pc(P[w].bib)+'%')+dl(P[w].bib,P[w].bib0,false))+'</strong>')+'<span>'+esc(line)+(live?still(w):'')+'</span></div></a></div>';
  var nx=O.slice(0,N-1).filter(function(n){return !F[n].bibsafe&&P[n].bib>=0.5}).sort(function(a,b){return P[b].bib-P[a].bib});
  if(!M.settled&&nx.length){h+='<div class="knock"><h3>Next in line</h3>';
   nx.forEach(function(n){shown[n]=1;var g=M.rec[n].w-M.rec[w].w;
-   h+='<div class="kr" data-o="'+esc(n)+'">'+img(n)+'<div><b>'+esc(n)+'</b><span>'+esc(recS(n)+', '+(g>0?many(g,'game')+' up on '+w+'.':'level with '+w+' and '+f1(M.rec[n].pf-M.rec[w].pf)+' points ahead.'))+(live?still(n):esc(nextGame(n)))+'</span></div><em>'+num('bib:'+n,pc(P[n].bib)+'%')+dl(P[n].bib,P[n].bib0,false)+'</em></div>'});
+   h+='<a class="kr" href="'+link(n)+'" data-o="'+esc(n)+'">'+img(n)+'<div><b>'+esc(n)+'</b><span>'+esc(recS(n)+', '+(g>0?many(g,'game')+' up on '+w+'.':'level with '+w+' and '+f1(M.rec[n].pf-M.rec[w].pf)+' points ahead.'))+(live?still(n):esc(nextGame(n)))+'</span></div><em>'+num('bib:'+n,pc(P[n].bib)+'%')+dl(P[n].bib,P[n].bib0,false)+'</em></a>'});
   h+='</div>'}
  /* everyone the two races have left behind */
  var rest=O.filter(function(n){return !shown[n]});
  if(rest.length){var grp={},keys=[];rest.forEach(function(n){var o=M.settled||F[n].out,c=M.settled||F[n].bibsafe,k=M.settled?'missed the playoffs and stayed clear of the bib':
-    (o?'out of the playoffs':'under 1% for a seat')+' and '+(c?'clear of the bib':o?'under 1% for the bib':'for the bib');if(!grp[k]){grp[k]=[];keys.push(k)}grp[k].push(n+' ('+recS(n)+')')});
-  h+='<div class="rest"><h3>Everyone else</h3>'+keys.map(function(k){var g=grp[k];return '<p>'+esc((g.length>1?g.slice(0,-1).join(', ')+' and '+g[g.length-1]:g[0])+(M.settled?' ':g.length>1?' are ':' is ')+k)+'.</p>'}).join('')+'</div>'}
+    (o?'out of the playoffs':'under 1% for a seat')+' and '+(c?'clear of the bib':o?'under 1% for the bib':'for the bib');if(!grp[k]){grp[k]=[];keys.push(k)}grp[k].push('<a href="'+link(n)+'">'+esc(n)+'</a> ('+recS(n)+')')});
+  h+='<div class="rest"><h3>Everyone else</h3>'+keys.map(function(k){var g=grp[k];return '<p>'+(g.length>1?g.slice(0,-1).join(', ')+' and '+g[g.length-1]:g[0])+esc((M.settled?' ':g.length>1?' are ':' is ')+k)+'.</p>'}).join('')+'</div>'}
  h+='</section></div>';
  h+='<p class="note">'+(M.settled?'<b>The regular season is over.</b> These are the final seeds. ':'<b>How this is figured.</b> '+(live?'The seeds and records are the standings if every game ended at its current projection. ':'The seeds are the standings as they are. ')+
   'The percentages come from playing out the rest of the regular season 20,000 times'+(live?' from the live scores':M.alldone?' from Week '+M.week+'\u2019s final scores':'')+'. ')+'The top six get in, the top two get a bye, and 12th wears the bib. Ties go to total points.'+
   (M.pending&&M.started&&!M.settled?' The arrows show the change since Week '+M.week+' kicked off.':'')+'</p>';
- BODY.innerHTML=h;
+ return h}
+function paint(){SEL=pick();BODY.innerHTML=SEL?person(SEL):league();
  /* a number that moved since the last look flashes once */
  var cur={};[].forEach.call(BODY.querySelectorAll('[data-k]'),function(e){var k=e.getAttribute('data-k');cur[k]=e.textContent;if(!first&&last[k]!=null&&last[k]!==cur[k])e.classList.add('chg')});last=cur;
  if(MOVED.length){MOVED.forEach(function(n){[].forEach.call(BODY.querySelectorAll('[data-o]'),function(e){if(e.getAttribute('data-o').split('|').indexOf(n)>=0)e.classList.add('mv')})});MOVED=[]}
- head();first=false}
+ rail();head();first=false}
 function head(){if(!M)return;var live=M.nfl.live,nx=M.nfl.next,l,r='';
  l=M.settled?'Regular season final':M.pending?(M.alldone?'Week '+M.week+' final':M.started?'Week '+M.week+', as projected'+(window.innerWidth<372?'':' right now'):'Week '+M.week+' has not kicked off'):'Through Week '+M.kweeks;
- if(live)r=many(live,'NFL game')+' on'+(nx?', next '+hhmm(nx):'');else if(nx){var d=new Date(nx),t=new Date();r='Next kickoff '+(d.toDateString()===t.toDateString()?'':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' ')+hhmm(nx)}
+ if(live)r=many(live,'NFL game')+' on'+(nx&&new Date(nx).toDateString()===new Date().toDateString()?', next '+hhmm(nx):'');else if(nx){var d=new Date(nx),t=new Date();r='Next kickoff '+(d.toDateString()===t.toDateString()?'':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' ')+hhmm(nx)}
  if(M.settled)r=M.week<=REG?'Playoffs start in Week '+(REG+1):'';
  if(okAt&&M.nfl.live&&Date.now()-okAt>150000)r='Scores are running late';
  D.getElementById('bbwl').textContent=l;D.getElementById('bbwr').textContent=r;D.getElementById('bbwair').hidden=!live}
@@ -349,6 +611,10 @@ function tick(){if(D.hidden)return;var n=Date.now(),live=!!(M&&M.nfl.live);
    if(s!==sig){var m2=compute();if(m2){sig=s;M=m2;window.BBW=M;changes();paint()}}}}
  if(!M&&n-t0>20000&&BODY.querySelector('.wait'))BODY.querySelector('.wait').textContent='The standings have not loaded. Check the connection, then reload the page.'}
 try{var mem=FX?null:JSON.parse(sessionStorage.getItem('bbw:ch')||'null');if(mem&&mem.c&&mem.c.every(function(c){return c&&c.at&&typeof c.m==='string'})){CH=mem.c;CHW=mem.w}}catch(e){}
+/* a name in the address (watch.html#ty) opens that owner's card. Back returns to the bracket where the reader left it */
+window.addEventListener('hashchange',function(){if(!M)return;var was=SEL,to=pick();if(to===was)return;if(!was)backY=window.pageYOffset;last={};first=true;paint();
+ var top=D.getElementById('bbw').getBoundingClientRect().top+window.pageYOffset,y=to?Math.min(window.pageYOffset,top):backY;window.scrollTo(0,y);if(window.requestAnimationFrame)requestAnimationFrame(function(){window.scrollTo(0,y)})});
+BODY.addEventListener('toggle',function(e){var k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-c');if(k)OPENED[k]=e.target.open},true);
 clock();setInterval(clock,5000);tick();setInterval(tick,5000);setInterval(function(){if(!D.hidden){head();flash()}},30000);
 D.addEventListener('visibilitychange',function(){if(!D.hidden){due={w:0,r:due.r,m:0,s:0,f:0};tick()}});
 })();

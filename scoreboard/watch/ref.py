@@ -150,6 +150,18 @@ for i, n in enumerate(order):
         flags[n] = {'clinched': can < SEATS, 'bye': can < BYES, 'out': sum(1 for x in oth if lo[x] > hi[n]) >= SEATS,
                     'bibsafe': any(hi[x] < lo[n] for x in oth), 'biblock': all(lo[x] > hi[n] for x in oth)}
 
+# ---- the same arithmetic for every win total an owner can still finish on: 1 certain, -1 impossible, 0 open ----
+# (for the bib, 1 is certain to wear it and -1 is certain to be clear of it). The list starts at lo and ends at hi.
+cert = {}
+for n in names:
+    oth = [x for x in names if x != n]; c = {'po': [], 'bye': [], 'bib': []}
+    for F in range(lo[n], hi[n] + 1):
+        can = sum(1 for x in oth if hi[x] >= F); above = sum(1 for x in oth if lo[x] > F)
+        c['po'].append(1 if can < SEATS else -1 if above >= SEATS else 0)
+        c['bye'].append(1 if can < BYES else -1 if above >= BYES else 0)
+        c['bib'].append(1 if above == len(oth) else -1 if any(hi[x] < F for x in oth) else 0)
+    cert[n] = c
+
 # ---- how far each line is from changing hands, one owner's score moving at a time ----
 flips = {'po': [], 'bib': []}
 if use_proj and not alldone:
@@ -157,17 +169,21 @@ if use_proj and not alldone:
     for a in names:
         if T[a]['share'] <= .001: continue
         for sign in (1, -1):
-            seen = set()
+            seen = set(); gp = E[a] > E[opp[a]]; mp = E[a] > med0
             for k in range(1, 1001):
                 dd = sign * k * 0.1; e = dict(E); e[a] = E[a] + dd
                 if e[a] < T[a]['pts']: break
-                o2, med, _ = standing(e); why = []
-                if (e[a] > e[opp[a]]) != (E[a] > E[opp[a]]): why.append('game')
-                if (e[a] > med) != (E[a] > med0): why.append('median')
+                o2, med, _ = standing(e); why = []; at = []
+                gn = e[a] > e[opp[a]]; mn = e[a] > med
+                if gn != (E[a] > E[opp[a]]): why.append('game')
+                if mn != (E[a] > med0): why.append('median')
+                if gn != gp: at.append('game')          # at: which of his own two results changed on this very step
+                if mn != mp: at.append('median')
+                gp, mp = gn, mn
                 if 'po' not in seen and set(o2[:SEATS]) != six0:
-                    seen.add('po'); flips['po'].append({'who': a, 'd': round(dd, 1), 'why': why or ['points'], 'in': [x for x in o2[:SEATS] if x not in six0], 'out': [x for x in order[:SEATS] if x not in o2[:SEATS]]})
+                    seen.add('po'); flips['po'].append({'who': a, 'd': round(dd, 1), 'why': why or ['points'], 'at': at, 'in': [x for x in o2[:SEATS] if x not in six0], 'out': [x for x in order[:SEATS] if x not in o2[:SEATS]]})
                 if 'bib' not in seen and o2[-1] != bib0:
-                    seen.add('bib'); flips['bib'].append({'who': a, 'd': round(dd, 1), 'why': why or ['points'], 'to': o2[-1], 'from': bib0})
+                    seen.add('bib'); flips['bib'].append({'who': a, 'd': round(dd, 1), 'why': why or ['points'], 'at': at, 'to': o2[-1], 'from': bib0})
                 if len(seen) == 2: break
     for k in flips: flips[k].sort(key=lambda f: abs(f['d']))        # stable: ties keep the order found
 
@@ -176,32 +192,96 @@ lm = sum(base[n]['pf'] for n in names) / len(names) / kweeks if kweeks else 110.
 wgt = kweeks * TAU ** 2 / (kweeks * TAU ** 2 + WEEK_SD ** 2) if kweeks else 0.0
 mu = {n: (wgt * base[n]['pf'] / kweeks + (1 - wgt) * lm) if kweeks else lm for n in names}
 
-def play(seed, first):
-    """first(n, gauss) gives owner n's score for the week in play, or None when that week is already in the records."""
-    G = Gauss(seed); po = dict.fromkeys(names, 0); bye = dict.fromkeys(names, 0); bib = dict.fromkeys(names, 0)
-    for _ in range(RUNS):
-        wins = {n: base[n]['w'] for n in names}; pf = {n: base[n]['pf'] for n in names}
-        weeks = ([(games, None)] if pending else []) + [(f['games'], f) for f in future]
-        for gs, fut in weeks:
-            s = {n: (first(n, G) if fut is None else G(mu[n], WEEK_SD)) for n in names}
-            md = median(s.values())
-            for n in names:
-                pf[n] += s[n]
-                if s[n] > md: wins[n] += 1
-            for a, b in gs: wins[a if s[a] > s[b] else b] += 1
-        o = sorted(names, key=lambda n: (-wins[n], -pf[n]))
-        for n in o[:SEATS]: po[n] += 1
-        for n in o[:BYES]: bye[n] += 1
-        bib[o[-1]] += 1
-    return {'po': po, 'bye': bye, 'bib': bib}
+NI = len(names); IX = {n: i for i, n in enumerate(names)}
+WEEKS = ([(games, True)] if pending else []) + [(f['games'], False) for f in future]
+WG = [[(IX[a], IX[b]) for a, b in gs] for gs, _ in WEEKS]
+EVW = 1 if pending and alldone and len(WEEKS) > 1 else 0      # the first week not yet decided: the week in play, or the one after it
+K = 2 * len(WEEKS); G0 = len(WG[EVW]) if WEEKS else 0; EV = G0 + NI
+XK = ('place', 'r1', 'lad', 'ladPo', 'ladBye', 'ladBib', 'gw', 'mw', 'oc', 'ocPo', 'ocBye', 'ocBib', 'evN', 'evPo', 'evBye', 'evBib', 'top')
 
-now = play(SEED, lambda n, G: G(T[n]['exp'], SD * math.sqrt(T[n]['share'])) if T[n]['share'] > .001 else T[n]['exp'])
-pre = play(SEED, lambda n, G: G(T[n]['tw'] or mu[n], SD)) if pending else None
+def play(seed, first, full=False):
+    """first(i, gauss) gives owner i's score for the week in play. With full, the run also keeps what each owner's card
+    is drawn from: where he finished (place), who he met in the first round (r1), his chances by finishing win total
+    (lad*), game and median wins by week (gw, mw), and, for the first week still to be decided (EVW), his chances by his own
+    two results (oc*) and by every other result of that week (ev*: the games first, then each owner against the
+    median), and who had the week's high score (top)."""
+    G = Gauss(seed); po = [0] * NI; bye = [0] * NI; bib = [0] * NI
+    X = None
+    if full:
+        size = {'place': NI * NI, 'r1': NI * NI, 'lad': NI * (K + 1), 'ladPo': NI * (K + 1), 'ladBye': NI * (K + 1), 'ladBib': NI * (K + 1),
+                'gw': len(WEEKS) * NI, 'mw': len(WEEKS) * NI, 'oc': NI * 4, 'ocPo': NI * 4, 'ocBye': NI * 4, 'ocBib': NI * 4,
+                'evN': EV * 2, 'evPo': EV * 2 * NI, 'evBye': EV * 2 * NI, 'evBib': EV * 2 * NI, 'top': NI}
+        X = {k: [0] * size[k] for k in XK}
+    bw = [base[n]['w'] for n in names]; bp = [base[n]['pf'] for n in names]; ml = [mu[n] for n in names]
+    for _ in range(RUNS):
+        wins = bw[:]; pf = bp[:]; g0 = [0] * NI; m0 = [0] * NI
+        for w, (gs, isfirst) in enumerate(WEEKS):
+            s = [first(i, G) if isfirst else G(ml[i], WEEK_SD) for i in range(NI)]
+            md = median(s)
+            for i in range(NI):
+                pf[i] += s[i]
+                if s[i] > md:
+                    wins[i] += 1
+                    if full:
+                        X['mw'][w * NI + i] += 1
+                        if w == EVW: m0[i] = 1
+            for a, b in WG[w]:
+                win = a if s[a] > s[b] else b; wins[win] += 1
+                if full:
+                    X['gw'][w * NI + win] += 1
+                    if w == EVW: g0[win] = 1
+            if full and w == 0:
+                t = 0
+                for i in range(1, NI):
+                    if s[i] > s[t]: t = i
+                X['top'][t] += 1
+        o = sorted(range(NI), key=lambda i: (-wins[i], -pf[i]))
+        for i in o[:SEATS]: po[i] += 1
+        for i in o[:BYES]: bye[i] += 1
+        bib[o[-1]] += 1
+        if full:
+            for pos, i in enumerate(o):
+                X['place'][i * NI + pos] += 1
+                c = i * (K + 1) + (wins[i] - bw[i]); X['lad'][c] += 1
+                if pos < SEATS: X['ladPo'][c] += 1
+                if pos < BYES: X['ladBye'][c] += 1
+                if pos == NI - 1: X['ladBib'][c] += 1
+                if WEEKS:
+                    c = i * 4 + g0[i] * 2 + m0[i]; X['oc'][c] += 1
+                    if pos < SEATS: X['ocPo'][c] += 1
+                    if pos < BYES: X['ocBye'][c] += 1
+                    if pos == NI - 1: X['ocBib'][c] += 1
+            for a, b in ((BYES, SEATS - 1), (BYES + 1, SEATS - 2)):          # 3 against 6, 4 against 5
+                X['r1'][o[a] * NI + o[b]] += 1; X['r1'][o[b] * NI + o[a]] += 1
+            for e in range(EV):
+                c = e * 2 + (g0[WG[EVW][e][0]] if e < G0 else m0[e - G0]); X['evN'][c] += 1
+                for i in o[:SEATS]: X['evPo'][c * NI + i] += 1
+                for i in o[:BYES]: X['evBye'][c * NI + i] += 1
+                X['evBib'][c * NI + o[-1]] += 1
+    byname = lambda v: {n: v[i] for i, n in enumerate(names)}
+    return {'po': byname(po), 'bye': byname(bye), 'bib': byname(bib), 'x': X}
+
+now = play(SEED, lambda i, G: G(T[names[i]]['exp'], SD * math.sqrt(T[names[i]]['share'])) if T[names[i]]['share'] > .001 else T[names[i]]['exp'], True)
+pre = play(SEED, lambda i, G: G(T[names[i]]['tw'] or mu[names[i]], SD)) if pending else None
+X = now.pop('x')
+if pre: pre.pop('x')
+
+# the arithmetic and the plays must never disagree: a total marked certain is certain in every play that reached it
+wrong = []
+for i, n in enumerate(names):
+    for F in range(lo[n], hi[n] + 1):
+        c = i * (K + 1) + (F - base[n]['w'])
+        for k, key in (('po', 'ladPo'), ('bye', 'ladBye'), ('bib', 'ladBib')):
+            v = cert[n][k][F - lo[n]]
+            if (v == 1 and X[key][c] != X['lad'][c]) or (v == -1 and X[key][c] != 0): wrong.append((n, F, k, v, X[key][c], X['lad'][c]))
+    if sum(X['lad'][i * (K + 1) + j] for j in range(K + 1) if not lo[n] <= base[n]['w'] + j <= hi[n]): wrong.append((n, 'a total outside lo..hi was reached'))
+assert not wrong, wrong
 
 out = {'week': W, 'kweeks': kweeks, 'pending': pending, 'started': started, 'alldone': alldone, 'useProj': use_proj, 'settled': settled,
        'names': names, 'order': order, 'med': med0, 'rec': rec, 'lo': lo, 'hi': hi, 'flags': flags, 'flips': flips,
-       'T': T, 'mu': mu, 'future': future, 'games': games, 'now': now, 'pre': pre, 'runs': RUNS}
-json.dump(out, open(os.path.join(d, 'ref.json'), 'w'), indent=1)
+       'T': T, 'mu': mu, 'future': future, 'games': games, 'now': now, 'pre': pre, 'runs': RUNS, 'K': K, 'G0': G0, 'evW': EVW, 'cert': cert, 'x': X,
+       'base': {n: base[n]['w'] for n in names}}
+json.dump(out, open(os.path.join(d, 'ref.json'), 'w'))
 pc = lambda c, n: 100.0 * c[n] / RUNS
 print('week', W, 'kweeks', kweeks, 'pending', pending, 'started', started, 'alldone', alldone, 'median', None if med0 is None else round(med0, 2))
 for i, n in enumerate(order):

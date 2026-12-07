@@ -78,9 +78,10 @@ back to the line's own sentence.
 
 `watch.html`, at the top of the site, is the playoff bracket as it would be seeded this minute, the owners who can
 still take a seat, and the owner who is wearing the bib. It is one file, written by hand, and nothing in the build
-makes it or changes it: it carries the site's bar, the service-worker tag and `loading=` on its pictures already, so
-`navbar.py`, `repoint()` and `imgout.py` pass over it. It is not in the bar across the top. Readers reach it from the
-Scoreboard.
+makes it: it carries the site's bar, the service-worker tag and `loading=` on its pictures already, so `navbar.py`,
+`repoint()` and `imgout.py` pass over it. The one thing the build does change is the bar itself, which `navbar.py`
+restamps here as on every page when its `VER` is bumped (bar5 on 2026-12-06, when the page joined the bar across
+the top, second after the Scoreboard). Readers reach it from that bar and from the Scoreboard.
 
 **The door.** The Scoreboard carries a slim bar under the median strip that opens the page. The bar is in
 `template.html` hidden, and the Scoreboard shows it only once `watch.html` answers (it asks when it loads, then every
@@ -101,9 +102,30 @@ looks again every 20 to 60 seconds, and stops while the tab is hidden.
   the same percentages. The arrows compare them with the same run made from the week's opening projections.
 - **Clinched, out, locked in.** Said only when it is arithmetic: no run of results could change it.
 - **The sentences.** "Closest call" and the lines under each owner come from moving one owner's projection at a time,
-  a tenth of a point a step, until the six or the bib changes hands.
+  a tenth of a point a step, until the six or the bib changes hands. Each such flip also records which of his own
+  two results changed on that very step (`at`), so a sentence about a line one owner holds for another can say what
+  the points do: "If Ethan finds 51.1 to beat Craig, the bib moves to Craig."
 - A week that is over but not yet in Sleeper's records is counted from its final scores, so the page does not go
   back a week on a Tuesday morning.
+
+**Owner cards.** Every owner on the page is a link, and the row of faces under the title has all twelve in seed
+order. `watch.html#ty` (the first name in small letters, `john-t` for John T) opens his card: his seed, record and
+points; his chance of a seat, a bye and the bib; a strip showing how often he finishes in each of the twelve places;
+and then one block for each thing still open for him, which the reader taps to open.
+
+- **The seat, the bye, the bib.** His chance by the record he finishes on, and what his own results settle whatever
+  anyone else does ("Locks his seat with 2 more wins from his last 4 results"). A word where a percentage would be
+  (In, Out, Safe) is arithmetic.
+- **The week.** His game and the median cut as they stand, how often he wins each, and what each of his four possible
+  weeks does to his chance. Once the week in play is final this looks ahead to the next one.
+- **Who he needs.** The other results of that week that move his chance most: the games, and each owner against the
+  median cut. His own opponent is left out, and so is any result that is all but decided.
+- **The week after**, and **the $50** for an owner with a real chance at the week's high score.
+
+For this the 20,000 plays also keep, for every owner, where he finished, who he met in the first round, his chance by
+finishing win total, and his chance given each result of the first week not yet decided. `ref.py` keeps the same
+counts and `check.js` compares every one of them. `ref.py` also stops if the arithmetic and the plays ever disagree:
+a win total marked certain has to be certain in every play that reached it.
 
 **Checking it.** The model is written twice: in the page, and in `watch/ref.py`. They must agree run for run.
 `watch/freeze.py a` saves one moment of the feeds into `watch/fixtures/a` (ignored by git), `watch/variants.py`

@@ -18,6 +18,10 @@ M.names.forEach(function(n,i){
  if(!near(R.mu[n],M.mu[i]))bad.push('mu '+n+' '+R.mu[n]+' v '+M.mu[i]);
  ['po','bye','bib'].forEach(function(k){if(R.now[k][n]!==M.now[k][i])bad.push('now '+k+' '+n+' '+R.now[k][n]+' v '+M.now[k][i]);
   if(R.pre){if(!M.pre||R.pre[k][n]!==M.pre[k][i])bad.push('pre '+k+' '+n)}else if(M.pre)bad.push('pre extra')})});
+if(R.K!==M.K||R.G0!==M.G0||R.evW!==M.evW)bad.push('K, G0 or evW '+M.K+' '+M.G0+' '+M.evW);
+/* what each owner's card is drawn from: every count, and the arithmetic by finishing win total */
+Object.keys(R.x||{}).forEach(function(k){var a=R.x[k],b=M.x&&M.x[k];if(!b||a.length!==b.length){bad.push('x '+k+' length');return}for(var i=0;i<a.length;i++)if(a[i]!==b[i]){bad.push('x '+k+'['+i+'] '+a[i]+' v '+b[i]);return}});
+M.names.forEach(function(n){['po','bye','bib'].forEach(function(k){if(JSON.stringify(R.cert[n][k])!==JSON.stringify(M.cert[n][k]))bad.push('cert '+n+' '+k+' '+JSON.stringify(M.cert[n][k]))})});
 if(JSON.stringify(R.games)!==JSON.stringify(M.games))bad.push('games');
 if(JSON.stringify(R.future)!==JSON.stringify(M.future))bad.push('future '+JSON.stringify(M.future));
 if(JSON.stringify(R.flips)!==JSON.stringify(M.flips))bad.push('flips '+JSON.stringify(M.flips).slice(0,600));

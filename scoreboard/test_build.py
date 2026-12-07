@@ -310,9 +310,16 @@ py = (re.search(r'^REG, SEATS, BYES = (\d+), (\d+), (\d+)$', ref, flags=re.M).gr
       + re.search(r'^SD, WEEK_SD, TAU, RUNS = (\d+)\.0, (\d+)\.0, (\d+)\.0, (\d+)$', ref, flags=re.M).groups()
       + re.search(r'^SEED = (\d+)\b', ref, flags=re.M).groups())
 assert js == py, 'the watch page and its Python copy (scoreboard/watch/ref.py) disagree on the model: %s against %s' % (js, py)
-for need in ('function mulberry32(a){', "(/[#&]fx=([\\w\\-\\/]+)/.exec(location.hash||'')", 'window.BBW=M', "'scoreboard/week.json'"):
+# the rehearsal hook takes a folder on this site only: words and hyphens between single slashes, so no leading slash
+# (which would name another host), no dots and no scheme
+for need in ('function mulberry32(a){', "(/[#&]fx=([\\w\\-]+(?:\\/[\\w\\-]+)*)/.exec(location.hash||'')", 'window.BBW=M', "'scoreboard/week.json'"):
     assert need in watch, 'the watch page lost %r' % need
+# the owner cards: the page keeps every count its Python copy keeps, and still has the row of faces and the address that opens a card
+for k in re.search(r"^XK = \(([^)]*)\)", ref, flags=re.M).group(1).replace("'", '').replace(' ', '').split(','):
+    assert re.search(r'\b%s:I\(' % k, watch), 'the watch page does not keep the count %r that its Python copy keeps' % k
+for need in ('id="bbwrail"', 'function person(n){', "window.addEventListener('hashchange'"):
+    assert need in watch, 'the watch page lost its owner cards: %r' % need
 assert '/league/\'+WK.league+\'/rosters' in watch and '/league/\'+WK.league+\'/matchups/' in watch, 'the watch page should read rosters and matchups'
 assert not re.search(r"/v1/league/'\+WK\.league(?!\+'/(rosters|matchups/))", watch), 'the watch page must never ask Sleeper for the league file itself'
-print('the watch page carries the bar, the Scoreboard\'s photos and the same model as its Python copy')
+print('the watch page carries the bar, the Scoreboard\'s photos, the owner cards and the same model as its Python copy')
 print('\nall build checks passed')
