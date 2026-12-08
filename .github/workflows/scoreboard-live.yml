@@ -1,8 +1,9 @@
 # Writes the Scoreboard's Rundown while games are on: touchdowns, starters at zero, Ices, lead changes.
 # GitHub starts scheduled runs hours late, so this does not rely on the schedule alone. A run that finds a kickoff
 # within 16 hours stays up, watches the games, and starts its own replacement before GitHub's six-hour limit.
-# It is started three ways: on the schedule below, by the Scoreboard week job, and whenever the home computer
-# pushes a build. Only the oldest run keeps the watch; any other steps aside in a few seconds.
+# It is started four ways: on the schedule below, by the Scoreboard week job, whenever the home computer pushes a
+# build, and by a change to .github/wake.txt, which starts it by hand without the Actions tab. Only the oldest run
+# keeps the watch; any other steps aside in a few seconds.
 # See scoreboard/live.py.
 name: Scoreboard live
 on:
@@ -10,7 +11,7 @@ on:
     - cron: '*/10 * * * *'
   push:
     branches: [main]
-    paths: ['radar_status.json']
+    paths: ['radar_status.json', '.github/wake.txt']
   workflow_dispatch:
     inputs:
       takeover:

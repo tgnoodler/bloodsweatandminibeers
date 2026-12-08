@@ -1,0 +1,6 @@
+Changing this file and pushing it to main starts the Scoreboard's live watch (workflows/scoreboard-live.yml).
+It is the way to start the watch by hand from a computer that is not signed in to GitHub's Actions tab.
+It is always safe: a run that starts while another is already watching steps aside within seconds.
+Add a line below saying when and why.
+
+2026-12-07, 9:25 PM CT. The watch's 1:23 PM replacement never left GitHub's queue, so nothing watched Monday night until now.

@@ -6,13 +6,14 @@ computer pushes a build. GitHub starts scheduled runs hours late, so a run that 
 stays up and carries the watch itself: it naps until game time, then every 20 seconds reads the NFL scores, the
 league's lineups and Sleeper's player stats, hands them to the engine, and commits the Rundown
 (scoreboard/wire.json), the Ice status (scoreboard/status.json) and its own memory (scoreboard/state.json) whenever
-they change. Near GitHub's six-hour limit it starts its own replacement, checks that it came up, and steps aside;
-if the replacement does not come up it keeps the watch and keeps trying.
-Only the oldest run keeps the watch; any other steps aside. With nothing within 16 hours it makes one pass and stops.
+they change. Near GitHub's six-hour limit it starts its own replacement, checks that it is really running, and steps
+aside; if the replacement does not come up it keeps the watch and keeps trying.
+Only the oldest run keeps the watch; any other steps aside. A run that GitHub has taken and then left sitting in its
+queue is not counted as one. With nothing within 16 hours it makes one pass and stops.
 
 Run from the repo root:  python3 scoreboard/live.py [--once] [--no-push]
 """
-import copy, json, os, subprocess, sys, time, urllib.request
+import calendar, copy, json, os, subprocess, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build, color, radar
 from engine import Engine
@@ -32,6 +33,7 @@ RADAR_EVERY_MS = 60 * 1000      # how often the Ice Radar is rebuilt while this 
 BEAT_MS = 10 * 60 * 1000        # with nothing new in it, still refresh the status file this often while games are on
 HARD_RUN = MAX_RUN + 29 * 60    # GitHub ends the job at 5 hours 50 minutes whatever it is doing
 RETRY_S = 120                   # after a handover that did not take, keep the watch and try again this much later
+QUEUE_S = 3 * 60                # a run GitHub has held in its queue this long is not counted on: it may never start
 STATS = '/stats/nfl/%s/%d?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K&position[]=DEF'
 REPO, TOKEN = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_TOKEN')
 WORKFLOW = 'scoreboard-live.yml'
@@ -55,39 +57,74 @@ def api(method, path, body=None):
 
 
 def active_runs():
-    """Every run of this workflow that is running or about to."""
+    """Every run of this workflow that is running, or that GitHub has taken and not started yet."""
     runs = []
     for st in ('in_progress', 'queued'):
         runs += api('GET', '/repos/%s/actions/workflows/%s/runs?status=%s&per_page=50' % (REPO, WORKFLOW, st)).get('workflow_runs') or []
     return runs
 
 
-def older_copy_running():
-    """True if a run that started before this one is still going. The oldest one keeps the watch."""
+def started(r):
+    return r.get('status') == 'in_progress'
+
+
+def waiting(r):
+    """Taken by GitHub a moment ago and not started yet, which is how every run begins. One that has sat in the queue
+    for minutes is another matter (on Monday of Week 13 one sat there all night) and is not counted on."""
+    if r.get('status') != 'queued':
+        return False
+    try:
+        return time.time() - calendar.timegm(time.strptime(r['created_at'], '%Y-%m-%dT%H:%M:%SZ')) < QUEUE_S
+    except Exception:
+        return False                                # no telling how long it has waited
+
+
+def older_copy_running(started_only=False):
+    """True if a run that began before this one has the watch. The oldest one keeps it.
+    At the start, an older run that GitHub has only just taken counts as well: it is about to run. With started_only,
+    for a run that already holds the watch, it does not: the watch is given up only to a run that is really going.
+    An older run stuck in GitHub's queue never counts, or every later run would step aside for it for as long as it
+    sat there, which is what kept the watch down through Monday night of Week 13."""
     if not (REPO and TOKEN and os.environ.get('GITHUB_RUN_ID')):
         return False
     try:
         me = int(os.environ['GITHUB_RUN_ID'])
-        return any(int(r.get('id') or 0) < me for r in active_runs())
+        older = [r for r in active_runs() if int(r.get('id') or 0) < me]
+        if not started_only:
+            for r in older:
+                if not started(r) and not waiting(r):
+                    print("run %s has sat in GitHub's queue since %s; not waiting for it" % (r.get('id'), r.get('created_at')))
+        return any(started(r) or (waiting(r) and not started_only) for r in older)
     except Exception as e:
         print('could not check for another copy:', repr(e))
         return False
 
 
 def hand_over():
-    """Start the next copy and make sure it really started. True once a newer copy is up. GitHub's own schedule
-    cannot be trusted to start one in time, so on False the caller keeps the watch and tries again. Asking twice
-    is harmless: of two copies started this way, the younger steps aside."""
+    """Start the next copy and make sure it really started. True once a newer copy is running. GitHub's own schedule
+    cannot be trusted to start one in time, so on False the caller keeps the watch and tries again.
+    A copy GitHub has taken but not started is not a handover. It can sit in the queue for hours: on Monday of
+    Week 13 the old run left on seeing one there, and nothing watched that night.
+    Coming back after a try that did not take, this looks before it asks. The copy asked for last time may be up by
+    now, and one still fresh in the queue is waited for rather than joined by another. Once that one has sat too long
+    another is asked for, which is harmless: of two copies started this way, the younger steps aside."""
     if not (REPO and TOKEN):
         return True                                 # run by hand: there is nothing to hand over to
     me = int(os.environ.get('GITHUB_RUN_ID') or 0)
-    newer = lambda: any(int(r.get('id') or 0) > me and r.get('event') == 'workflow_dispatch' for r in active_runs())
+    newer = lambda: [r for r in active_runs() if int(r.get('id') or 0) > me and r.get('event') == 'workflow_dispatch']
     try:
-        api('POST', '/repos/%s/actions/workflows/%s/dispatches' % (REPO, WORKFLOW), {'ref': 'main', 'inputs': {'takeover': '1'}})
+        seen = newer()
+        if not any(started(r) or waiting(r) for r in seen):
+            api('POST', '/repos/%s/actions/workflows/%s/dispatches' % (REPO, WORKFLOW), {'ref': 'main', 'inputs': {'takeover': '1'}})
         for _ in range(8):
+            if any(started(r) for r in seen):
+                break
             time.sleep(6)
-            if newer():
-                print('handed over to a new run'); return True
+            seen = newer()
+        if any(started(r) for r in seen):
+            print('handed over to a new run'); return True
+        if seen:
+            print("the new run is still in GitHub's queue")
     except Exception as e:
         print('handover failed:', repr(e))
     return False
@@ -268,7 +305,7 @@ def main():
             handover_at = ran + RETRY_S
         if now - last_guard >= 5 * 60 * 1000 and (not takeover or time.time() - started > 180):
             last_guard = now
-            if older_copy_running():
+            if older_copy_running(started_only=True):
                 print('an older run is watching; stepping aside'); break
         time.sleep(nap)
     if E is not None:

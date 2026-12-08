@@ -316,14 +316,58 @@ def handover(runs, post_fails=False, repo='o/r', token='t'):
         if keep[5] is None: os.environ.pop('GITHUB_RUN_ID', None)
         else: os.environ['GITHUB_RUN_ID'] = keep[5]
 
-run = lambda i, event='workflow_dispatch': {'id': i, 'event': event}
-assert handover([[run(100)], [run(100), run(101)]]) == (True, 1)          # the new run shows up on the second look
+import time
+def run(i, event='workflow_dispatch', status='in_progress', waited=0):
+    """A run as GitHub lists it. waited: seconds since GitHub took it, which is what matters for one still in its queue."""
+    return {'id': i, 'event': event, 'status': status,
+            'created_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - waited))}
+me, new = run(100), run(101)
+queued = run(101, status='queued')                                          # GitHub has taken it and not started it yet
+stuck = run(101, status='queued', waited=live.QUEUE_S + 60)                 # ... and by now it is not going to
+# The first look is before asking, the rest are after.
+assert handover([[me], [me], [me, new]]) == (True, 1)                      # the new run is up on the second look
+assert handover([[me], [me, queued], [me, new]]) == (True, 1)              # in the queue for a moment first, as usual
 assert handover([], post_fails=True) == (False, 1)                         # GitHub refuses: say so, so the watch is kept
-assert handover([[run(100)]] * 8) == (False, 1)                            # asked, but nothing ever started
-assert handover([[run(100), run(99)]] * 8) == (False, 1)                   # an older run is not a replacement
-assert handover([[run(100), run(101, 'schedule')]] * 8) == (False, 1)      # nor is a scheduled run, which steps aside
-assert handover([[run(100), run(101, 'push')]] * 8) == (False, 1)
+assert handover([[me]] * 9) == (False, 1)                                  # asked, but nothing ever started
+# Monday of Week 13, 1:23 PM: GitHub took the new run and never started it. The old run saw it in the queue, called
+# that a handover and left, and nothing watched Monday night. A run in the queue is no replacement until it runs.
+assert handover([[me]] + [[me, queued]] * 8) == (False, 1)
+assert handover([[me, run(99)]] * 9) == (False, 1)                         # an older run is not a replacement
+assert handover([[me, run(101, 'schedule')]] * 9) == (False, 1)            # nor is a scheduled run, which steps aside
+assert handover([[me, run(101, 'push')]] * 9) == (False, 1)
+# Trying again after a handover that did not take:
+assert handover([[me, new]]) == (True, 0)                                  # the one asked for last time came up since: no second ask
+assert handover([[me, queued]] * 9) == (False, 0)                          # still fresh in the queue: wait for it, do not pile up another
+assert handover([[me, queued], [me, queued], [me, new]]) == (True, 0)
+assert handover([[me, stuck], [me, stuck], [me, stuck, run(102)]]) == (True, 1)   # it has sat too long: ask for another
+assert handover([[me, stuck]] * 9) == (False, 1)
 assert handover([], repo=None) == (True, 0)                                # run by hand: nothing to hand over to
+
+# ---- which run keeps the watch ----
+def older(runs, **kw):
+    """Run live.older_copy_running() as run 100 against a made-up list of active runs."""
+    keep = live.active_runs, live.REPO, live.TOKEN, os.environ.get('GITHUB_RUN_ID')
+    live.active_runs, live.REPO, live.TOKEN, os.environ['GITHUB_RUN_ID'] = (lambda: runs), 'o/r', 't', '100'
+    try:
+        return live.older_copy_running(**kw)
+    finally:
+        live.active_runs, live.REPO, live.TOKEN = keep[:3]
+        if keep[3] is None: os.environ.pop('GITHUB_RUN_ID', None)
+        else: os.environ['GITHUB_RUN_ID'] = keep[3]
+
+assert not older([me])                                                     # alone
+assert older([me, run(99)])                                                # an older one is watching: step aside
+assert not older([me, run(101)])                                           # a younger one steps aside for us
+assert older([me, run(99, status='queued')])                               # an older one is about to start: let it have the watch
+# The run stuck since 1:23 PM also locked out every run after it: each saw "an older run" and stepped aside for a run
+# that was never going to do anything. One that GitHub has held this long is not counted.
+assert not older([me, run(99, status='queued', waited=live.QUEUE_S + 60)])
+assert not older([me, run(99, status='queued', waited=8 * 3600)])
+assert not older([me, {'id': 99, 'event': 'workflow_dispatch', 'status': 'queued'}])    # no telling how long it has waited: not counted
+# A run that already holds the watch gives it up only to an older run that has really started, never to one in the queue.
+assert older([me, run(99)], started_only=True)
+assert not older([me, run(99, status='queued')], started_only=True)
+print('handover and keep-the-watch checks passed')
 
 # ---- Rundown color: a rewrite is used only if it says exactly the same thing ----
 import color
