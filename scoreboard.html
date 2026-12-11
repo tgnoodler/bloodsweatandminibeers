@@ -767,7 +767,7 @@ function shrSave(){if(!shrF)return;var a=D.createElement('a');a.href=shrU;a.down
 function shrSend(){if(!shrF)return;if(shrCan())navigator.share({files:[shrF]}).then(function(){shrClose()},function(er){if(!er||er.name!=='AbortError')shrSave()});else shrSave()}
 function shrOpen(e,from){var im,go,tip,wait,tok;
  if(!SHR){SHR=D.createElement('div');SHR.className='shr';SHR.hidden=true;SHR.setAttribute('role','dialog');SHR.setAttribute('aria-modal','true');SHR.setAttribute('aria-label','A picture of this line, to text');
-  SHR.innerHTML='<div class="pic"><img alt=""><span></span></div><div class="row"><button type="button" class="go">Share</button><button type="button" class="x">Close</button></div><p></p>';R.appendChild(SHR);
+  SHR.innerHTML='<div class="pic"><img alt="" loading="lazy" decoding="async"><span></span></div><div class="row"><button type="button" class="go">Share</button><button type="button" class="x">Close</button></div><p></p>';R.appendChild(SHR);
   SHR.addEventListener('click',function(ev){if(ev.target===SHR||ev.target.closest('.x'))shrClose();else if(ev.target.closest('.go'))shrSend()});
   D.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!SHR.hidden)shrClose()})}
  im=SHR.querySelector('img');go=SHR.querySelector('.go');tip=SHR.querySelector('p');wait=SHR.querySelector('.pic span');tok=++shrTok;
