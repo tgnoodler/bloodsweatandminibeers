@@ -49,5 +49,18 @@
 "win": "THU NIGHT",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-12-10 20:45",
+"clock": "8:45 PM",
+"kind": "watch",
+"owner": "PJ",
+"id": "11792",
+"player": "Will Reichard",
+"pos": "K",
+"pts": 0,
+"win": "THU NIGHT",
+"game": "Q3 14:54",
+"empty": false
 }
 ]
