@@ -616,6 +616,7 @@ var FEED={},EL=[],TAG={td:'Touchdown',rz:'Red zone',confirmed:'Iced',warning:'Wa
 H.games.forEach(function(g,i){var el=R.querySelector('.fgt[data-i="'+i+'"]');if(!el){EL.push(null);return}function q(s){return el.querySelector(s)}
  EL.push({el:el,sa:q('.feed.a .sc'),sb:q('.feed.b .sc'),pa:q('.feed.a .pj'),pb:q('.feed.b .pj'),ta:q('.feed.a .tdn'),tb:q('.feed.b .tdn'),ra:q('.feed.a .rzs'),rb:q('.feed.b .rzs'),wa:q('.wp.a'),wb:q('.wp.b'),tug:q('.tug'),st:q('.st'),stk:q('.stk span'),need:q('.need'),nb:q('.now em'),nw:q('.now span')});
  FEED[g.a]=q('.feed.a img.ph').src;FEED[g.b]=q('.feed.b img.ph').src});
+var BYE=[].slice.call(R.querySelectorAll('.bye .pj'));   /* the caption under each owner on a bye, in the order of H.po.byes */
 function setH(n,h){if(n&&n._h!==h){n._h=h;n.innerHTML=h}}
 function setT(n,t){if(n&&n._t!==t){n._t=t;n.textContent=t}}
 function paintSched(S){var box=R.querySelector('.sched');if(!box)return;var wins={},order=[];
@@ -869,13 +870,15 @@ function paint(){var S=status(),mode=S.mode,anyLive=S.live.length>0,TDB=tdBoard(
   setT(E.wa,Math.round(p*100)+'%');setT(E.wb,Math.round((1-p)*100)+'%');
   E.tug.style.setProperty('--p',(p*100).toFixed(1)+'%');
   var d=Math.abs(A.pts-B.pts);setT(E.st,over?('Final · '+(d?(A.pts>B.pts?g.a:g.b)+' by '+fmt(d):'a tie')):'');
-  if(E.stk&&pg&&pg.k==='po'){var won=over&&d&&pg.w?(A.pts>B.pts?g.a:g.b):'';   /* what the winner gets; once it is final, who got it */
-   setH(E.stk,won?esc(pg.w.replace('@',won))+'<u>'+esc(pg.z||'')+'</u>':esc(pg.x||'')+'<u>'+esc(pg.y||'')+'</u>')}
+  if(pg&&pg.k==='po'){var won=over&&d&&pg.w?(A.pts>B.pts?g.a:g.b):'';fx[i].won=won;   /* what the winner gets; once it is final, who got it */
+   if(E.stk)setH(E.stk,won?esc(pg.w.replace('@',won))+'<u>'+esc(pg.z||'')+'</u>':esc(pg.x||'')+'<u>'+esc(pg.y||'')+'</u>')}
   setT(E.need,need(g,A,B,p,over,i+(+H.week||0)));E.need.classList.toggle('flat',!ms||(!A.any&&!B.any));
   var zl=ms?rzOf(A,B,g.a,g.b):[],za=rzFeed(zl,g.a),zb=rzFeed(zl,g.b);setH(E.ra,za);setH(E.rb,zb);el.classList.toggle('rzon',(za+zb).indexOf('rzt')>=0);
   paintRows(el,A,B,g,TDB);
   [[E.ta,g.a],[E.tb,g.b]].forEach(function(x){var b=TDB.by[x[1]],n=b?b.n:0;setH(x[0],ms?BALL+n:'');if(x[0])x[0].className='tdn'+(n&&n===TDB.top?' top':n?'':' z')});
   });
+ /* an owner on a bye waits for one of two; once their game is final, for the one who won it */
+ if(PO&&PO.byes)PO.byes.forEach(function(b,k){var w=b.g!=null&&fx[b.g]?fx[b.g].won:'';setT(BYE[k],w?'Plays '+w:(b.x||''))});
  R.classList.toggle('m-octo',mode==='octo');R.classList.toggle('m-solo',mode==='solo');R.classList.toggle('signoff',mode==='sign');R.classList.toggle('witch',S.witch);
  if(FULL)D.documentElement.classList.toggle('hub-witch',S.witch);
  paintSched(S);paintMed();paintWatch(S);paintWire();paintSign(S);paintHead(S);

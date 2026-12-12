@@ -109,7 +109,8 @@ def playoffs(week, ms, own, wb, lb, rosters):
     Returns (po, order). `order` is the week's pairs as the page draws them: the games still on the way to the title
     first, then the place games of the winners bracket, then the rest, with the better seed on the left where both
     sides have one. `po` is what the page says about them: the round, the six seeds, a line for each game in that
-    order, the owners on a bye and who they wait for, and the owners with no game at all.
+    order, the owners on a bye with who they wait for (and which game on the page decides it), and the owners with
+    no game at all.
 
     (None, None) in a regular week, and whenever the week's games are not the ones the bracket calls for: the page is
     then drawn the plain way, which says less but nothing wrong."""
@@ -159,8 +160,9 @@ def playoffs(week, ms, own, wb, lb, rosters):
     name = lambda t: own[str(t)]
     side = lambda p: sorted(p, key=lambda t: seed[t]) if all(t in seed for t in p) else sorted(p)
 
-    order, g = [], []
+    order, g, slot = [], [], {}
     for p, r in sorted(live, key=lambda x: x[1]['m']):
+        slot[r['m']] = len(order)                       # where this game sits on the page
         nxt = next((n for n in wb if {'w': r['m']} in (n.get('t1_from'), n.get('t2_from'))), None)
         if r.get('p') == 1:
             line = {'k': 'po', 'x': 'For the jacket', 'w': '@ wins the jacket'}
@@ -190,7 +192,10 @@ def playoffs(week, ms, own, wb, lb, rosters):
             if t and not r.get(k + '_from') and t not in playing:
                 feeder = (r.get(k2 + '_from') or {}).get('w')
                 two = side([x for x in (wt.get(feeder) or []) if x])
-                byes.append((seed.get(t, 99), r['m'], {'o': name(t), 'x': ('Plays %s or %s' % (name(two[0]), name(two[1]))) if len(two) == 2 else ''}))
+                bye = {'o': name(t), 'x': ('Plays %s or %s' % (name(two[0]), name(two[1]))) if len(two) == 2 else ''}
+                if feeder in slot:
+                    bye['g'] = slot[feeder]             # once that game is final the page names its winner instead
+                byes.append((seed.get(t, 99), r['m'], bye))
                 to = to or rname(r['r'])
     waiting = {b[2]['o'] for b in byes}
     idle = sorted((t['roster_id'] for t in ms if t['roster_id'] not in playing and name(t['roster_id']) not in waiting), key=lambda t: place.get(t, 99))

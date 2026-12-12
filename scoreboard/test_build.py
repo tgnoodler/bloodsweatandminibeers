@@ -428,7 +428,8 @@ assert order == [[11, 7], [3, 6], [8, 9], [4, 12]], order                       
 assert po['seed'] == {'Ian': 1, 'Tanner': 2, 'Brad': 3, 'John T': 4, 'Hayden': 5, 'Ty': 6}, po['seed']
 assert po['g'] == [{'k': 'po', 'x': 'Winner plays Ian', 'y': ' in the semifinals', 'w': '@ advances', 'z': ' to play Ian'},
                    {'k': 'po', 'x': 'Winner plays Tanner', 'y': ' in the semifinals', 'w': '@ advances', 'z': ' to play Tanner'}, {'k': 'lb'}, {'k': 'lb'}], po['g']
-assert po['byes'] == [{'o': 'Ian', 'x': 'Plays John T or Hayden'}, {'o': 'Tanner', 'x': 'Plays Brad or Ty'}] and po['to'] == 'Semifinals', po
+assert po['byes'] == [{'o': 'Ian', 'x': 'Plays John T or Hayden', 'g': 0}, {'o': 'Tanner', 'x': 'Plays Brad or Ty', 'g': 1}] and po['to'] == 'Semifinals', po
+assert all(set(order[b['g']]) == set(t for t, o in ((int(k), v) for k, v in own.items()) if o in b['x']) for b in po['byes']), 'a bye points at the wrong game'
 assert po['idle'] == ['Craig', 'Sko'], po['idle']                                 # 11th and 12th sit the week out in Sleeper's losers bracket
 assert json.loads(json.dumps(po)) == po                                           # it is kept in the page and compared with the next build's
 print('first round: the two playoff games lead, with seeds and who waits; the byes and the idle owners are named')
@@ -543,6 +544,7 @@ print('the semifinal and title pages: the round in the heading, the place games 
 
 # what the page's own script needs to draw a playoff week, and the rehearsal that holds a page on the scores it was built with
 for need in ('var PO=H.po||null;', "if(PO){setH(box,'');return}", "stk:q('.stk span')", "low=!!(pg&&pg.k!=='po')", "pg.w.replace('@',won)",
+             "var BYE=[].slice.call(R.querySelectorAll('.bye .pj'));", "setT(BYE[k],w?'Plays '+w:(b.x||''))", 'fx[i].won=won;',
              'if(SIM.seed){applyScores(SEED.sc);ms=SEED.ms;', '.hub .pohd{', '.hub .pohd.low{', '.hub .stk{', '.hub .plc{', '.hub .bye{', '.hub .idle{',
              '.hub .nm[data-sd]:before{content:attr(data-sd)', '.plate em.po{'):
     assert need in tpl, 'the Scoreboard template lost %r, which a playoff week needs' % need
