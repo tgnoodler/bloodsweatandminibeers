@@ -292,6 +292,28 @@ for where, text in (('home/build/navbar.py', nav_src), ('scoreboard/template.htm
 assert nav_ver in tpl, 'the Scoreboard template carries an older bar than navbar.py writes (%s): restamp it in the same commit' % nav_ver
 print('the menu button is drawn in Safari too, and the Scoreboard template carries the bar navbar.py writes')
 
+# The Weekly Report page is drawn from a template of its own, which that pass does not reach either. Left on an older
+# bar (until 2026-12-11 it still had the four links of November and sent The Minute to issue 012), the cloud's two
+# writers trade the page: the week job writes the old bar, the watch's pass over the site stamps the new one, and so
+# on every half hour of a game, with readers getting whichever came last.
+import report as weekly
+rep = open(os.path.join(os.path.dirname(os.path.abspath(build.__file__)), 'report_template.html')).read()
+assert nav_ver in rep, 'the Weekly Report template carries an older bar than navbar.py writes (%s): restamp it in the same commit' % nav_ver
+with tempfile.TemporaryDirectory() as tmp:
+    os.chdir(tmp)
+    try:
+        os.makedirs('issues')
+        for n in (12, 13, 14):
+            open('issues/%03d.html' % n, 'w').write('x')
+        cur = int(re.search(r'\bW=(\d+),', rep).group(1))
+        out = weekly.page(rep, cur + 2)
+        assert out.count('class="n-min" href="issues/014.html"') == 2 and not re.search(r'issues/01[23]\.html', out), 'the Weekly Report page does not send The Minute to the newest issue'
+        assert '>Week %d</h1>' % (cur + 2) in out and 'src="recap/wk%d.png" alt="Week %d report"' % (cur + 2, cur + 2) in out, 'the Weekly Report page did not move on to the newest card'
+        assert weekly.page(out, cur + 2) == out, 'drawing the Weekly Report page twice changes it'
+    finally:
+        os.chdir(here)
+print('the Weekly Report page carries the bar navbar.py writes, with The Minute on the newest issue')
+
 # the door to the Bib & Bubble Watch: on the Scoreboard, hidden until watch.html answers
 for need in ('<a class="bbw" href="watch.html" hidden>', '.hub .bbw{', "var a=R.querySelector('.bbw')", "+'watch.html',{method:'HEAD'"):
     assert need in tpl, 'the door to the Bib & Bubble Watch lost %r' % need

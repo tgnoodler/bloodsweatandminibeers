@@ -76,7 +76,9 @@ def draw(html_path, png_path):
 
 
 def page(s, n):
-    """recap.html, moved on to week n."""
+    """The page's template, moved on to week n, with The Minute in the bar across the top sent to the newest issue.
+    The bar itself is the template's: navbar.py's pass over the site does not reach report_template.html, so when the
+    bar changes the template is restamped in the same commit (test_build.py fails until it is)."""
     m = re.search(r'\bW=(\d+),', s)
     if not m:
         return None
@@ -89,6 +91,9 @@ def page(s, n):
         s = s.replace('<a href="#wk%d" data-w="%d" class="on">Week %d</a>' % (cur, cur, cur), links + '<a href="#wk%d" data-w="%d">Week %d</a>' % (cur, cur, cur))
         s = re.sub(r'\bW=%d,' % cur, 'W=%d,' % n, s, count=1)
     s = s.replace('href="sunday.html"', 'href="scoreboard.html"')
+    nums = [x.group(1) for x in (re.fullmatch(r'issues/(\d{3})\.html', f) for f in glob.glob('issues/*.html')) if x]
+    if nums:                                        # as build.repoint() does on the pages it looks after
+        s = re.sub(r'(class="n-min" href="issues/)\d{3}(\.html")', lambda x: x.group(1) + max(nums) + x.group(2), s)
     if '/sw.js' not in s:
         s = s.replace('</body>', "<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}</script></body>", 1)
     return s
