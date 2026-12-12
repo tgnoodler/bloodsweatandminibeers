@@ -179,9 +179,9 @@ def render(s, H, week, data, status):
         a2, b2, _ = seed
         s = s[:a2] + json.dumps({'rs': status, 'sc': seed_sc, 'ms': lean}, separators=(',', ':'), ensure_ascii=False) + s[b2:]
     s = cards(s, H2['games'], H2.get('faces'))
-    for old in range(max(1, week - 3), week):
-        s = s.replace('Scoreboard, Week %d' % old, 'Scoreboard, Week %d' % week)
-        s = s.replace('<b class="ttl">Scoreboard</b><em>Week %d</em>' % old, '<b class="ttl">Scoreboard</b><em>Week %d</em>' % week)
+    # whatever week the page it starts from says: the template has said Week 11 since the home computer stopped building it
+    s = re.sub(r'Scoreboard, Week \d+', 'Scoreboard, Week %d' % week, s)
+    s = re.sub(r'(<b class="ttl">Scoreboard</b><em>)Week \d+(</em>)', r'\g<1>Week %d\g<2>' % week, s)
     return wire_up(s), H2
 
 

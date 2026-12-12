@@ -320,6 +320,17 @@ for need in ('<a class="bbw" href="watch.html" hidden>', '.hub .bbw{', "var a=R.
 assert tpl.index('<div class="med"') < tpl.index('<a class="bbw"') < tpl.index('<section class="iw"'), 'the door belongs between the median strip and the Ice watch'
 print('the Scoreboard carries the door to the Bib & Bubble Watch, shut until that page exists')
 
+# The week on the page. The template still says Week 11, the last page the home computer built, and the build used to
+# put the new week in only where it found one of the three weeks before it. That held through Week 14. A Week 15 page
+# kept "Week 11" in its header and in the browser's title.
+Ht = build.grab(tpl, 'window.HUB')[2]
+twelve = lambda pair: [{'roster_id': r, 'matchup_id': pair(r), 'starters': [], 'players': [], 'players_points': {}} for r in range(1, 13)]
+for wk in (Ht['week'] + 1, Ht['week'] + 4, Ht['week'] + 6):
+    pg = build.render(tpl, Ht, wk, (twelve(lambda r: (r + 1) // 2), [], [], {}, {}), {})[0]
+    said = (re.search(r'<title>([^<]*)</title>', pg).group(1), re.search(r'<b class="ttl">Scoreboard</b><em>([^<]*)</em>', pg).group(1))
+    assert said == ('Scoreboard, Week %d' % wk, 'Week %d' % wk), 'a page built for Week %d says %s' % (wk, said)
+print('the page says the week it was built for, however old the template is')
+
 # the Bib & Bubble Watch itself (watch.html): the site's bar, the Scoreboard's own photo of every owner, and one model in two places
 import re
 top = os.path.dirname(os.path.dirname(os.path.abspath(build.__file__)))
