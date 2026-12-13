@@ -1009,5 +1009,70 @@
 "win": "SUN 3PM",
 "game": "Q1 6:44",
 "empty": false
+},
+{
+"time": "2026-12-13 15:45",
+"clock": "3:45 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "4034",
+"player": "Christian McCaffrey",
+"pos": "RB",
+"pts": -0.1,
+"win": "SUN 3PM",
+"game": "Q1 7:23",
+"empty": false
+},
+{
+"time": "2026-12-13 15:45",
+"clock": "3:45 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:23",
+"empty": false
+},
+{
+"time": "2026-12-13 15:45",
+"clock": "3:45 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "5872",
+"player": "Deebo Samuel Sr.",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:23",
+"empty": false
+},
+{
+"time": "2026-12-13 15:45",
+"clock": "3:45 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "2216",
+"player": "Mike Evans",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:23",
+"empty": false
+},
+{
+"time": "2026-12-13 15:45",
+"clock": "3:45 PM",
+"kind": "outlook",
+"owner": "Pelan",
+"id": "12718",
+"player": "Konata Mumpfield",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:23",
+"empty": false
 }
 ]
