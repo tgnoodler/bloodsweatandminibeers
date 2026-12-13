@@ -74,5 +74,18 @@
 "pts": 0,
 "win": "THU NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-13 12:03",
+"clock": "12:03 PM",
+"kind": "confirmed",
+"owner": "Sko",
+"id": "2505",
+"player": "Darren Waller",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 14:52",
+"empty": false
 }
 ]
