@@ -557,5 +557,17 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 12:32",
+"clock": "12:32 PM",
+"kind": "cleared",
+"owner": "Will",
+"id": "8148",
+"player": "Jameson Williams",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
