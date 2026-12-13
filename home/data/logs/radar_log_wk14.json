@@ -793,5 +793,17 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 13:08",
+"clock": "1:08 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "4046",
+"player": "Patrick Mahomes",
+"pos": "QB",
+"pts": -0.12,
+"win": "SUN NOON",
+"game": ""
 }
 ]
