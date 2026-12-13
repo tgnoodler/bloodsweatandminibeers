@@ -718,5 +718,31 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 12:46",
+"clock": "12:46 PM",
+"kind": "adv",
+"owner": "Sko",
+"id": "13276",
+"player": "Omar Cooper Jr.",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 14:50",
+"empty": false
+},
+{
+"time": "2026-12-13 12:46",
+"clock": "12:46 PM",
+"kind": "adv",
+"owner": "John T",
+"id": "12514",
+"player": "Emeka Egbuka",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
