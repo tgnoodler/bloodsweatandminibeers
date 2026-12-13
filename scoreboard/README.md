@@ -75,7 +75,17 @@ when it answers. Nothing is uploaded or stored, and the build does nothing for i
 file, the button saves the picture instead. A new kind of line needs an entry in `cardSpec()`, or its picture falls
 back to the line's own sentence.
 
-## Bib & Bubble Watch
+## End of Season Odds Tracker (`watch.html`)
+
+**The name** (2026-12-12; his words: "on the menu change the name to end of season odds tracker. Get rid of the bib and bubble
+watch"). The page was the Bib & Bubble Watch from 2026-12-06 until then, and its file, its `bbw` class names and the `n-bbw` link
+class keep that history. A reader now meets one name: in the menu (`home/build/navbar.py`, stamp `bar7`), on the Scoreboard's link
+to the page (`template.html`), and in the page's own title and plate. The name is eight letters longer than the old one, so three
+sizes changed with it, all measured in WebKit: the five links need about 830px of bar, so the menu button takes over at 880px
+(was 800); the list behind the button sizes its type to the screen, `min(19px, 4.6vw)`, because at 19px the name is 357px wide
+and a 390px phone has 354px for it; the plate's name is `min(27px, 8.9vw - 14.5px)`, which leaves room for the Live badge and a
+five-figure clock at every width from 320px; and under 430px the Scoreboard's link shows the name alone, since the line after
+it would be cut off with dots. `test_build.py` holds all of it.
 
 `watch.html`, at the top of the site, is seven tapes (who wears the caddy suit, who gets the last playoff seat, who finishes in each seed from 1 to 5)
 over the playoff bracket as it would be seeded this minute. It is one file, written by hand, and nothing in the build

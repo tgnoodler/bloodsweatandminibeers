@@ -292,6 +292,23 @@ for where, text in (('home/build/navbar.py', nav_src), ('scoreboard/template.htm
 assert nav_ver in tpl, 'the Scoreboard template carries an older bar than navbar.py writes (%s): restamp it in the same commit' % nav_ver
 print('the menu button is drawn in Safari too, and the Scoreboard template carries the bar navbar.py writes')
 
+# The page at watch.html is the End of Season Odds Tracker (Tanner, 2026-12-12: "on the menu change the name to end of season odds
+# tracker. Get rid of the bib and bubble watch"). A reader meets the name in the menu on every page, on the Scoreboard's link to the
+# page, and on the page itself; the old name is in none of them. The new name is eight letters longer, and three sizes were set so it
+# fits a phone: the five links need about 830px of bar, so the button takes over at 880px; the list behind the button sizes its type
+# to the screen (at 19px the name is 357px wide and a 390px phone has 354px for it); and the Scoreboard's link drops the line after
+# the name under 430px instead of cutting it off with dots.
+NAME = 'End of Season Odds Tracker'
+assert "('n-bbw', 'watch.html', '%s', '')" % NAME in nav_src, 'the menu does not call watch.html the %s' % NAME
+for where, text in (('home/build/navbar.py', nav_src), ('scoreboard/template.html', tpl), ('scoreboard/report_template.html', open(os.path.join(os.path.dirname(os.path.abspath(build.__file__)), 'report_template.html')).read())):
+    assert 'Bib &amp; Bubble' not in text, '%s still shows a reader the old name' % where
+    assert '@media(max-width:880px){#sitenav .snl{display:none}#sitenav .snb{display:flex}}' in text, 'in %s the five links are given less than the 830px they need before the menu button takes over' % where
+    assert 'font-size:min(19px,4.6vw)' in text, 'in %s the phone menu is a fixed size, and the longest name runs off a 390px screen' % where
+assert tpl.count('href="watch.html">%s</a>' % NAME) == 2, 'the Scoreboard template\'s bar does not carry the new name twice (the row and the phone list)'
+assert '<a class="bbw" href="watch.html" hidden><b>%s</b>' % NAME in tpl, 'the Scoreboard\'s link to the page does not carry its name'
+assert '@media(max-width:429px){.hub .bbw span{display:none}.hub .bbw i{margin-left:auto}}' in tpl, 'the Scoreboard\'s link cuts its second line off with dots on a phone'
+print('the menu, the Scoreboard and its templates call the page the %s, sized to fit a phone' % NAME)
+
 # The Weekly Report page is drawn from a template of its own, which that pass does not reach either. Left on an older
 # bar (until 2026-12-11 it still had the four links of November and sent The Minute to issue 012), the cloud's two
 # writers trade the page: the week job writes the old bar, the watch's pass over the site stamps the new one, and so
@@ -314,11 +331,11 @@ with tempfile.TemporaryDirectory() as tmp:
         os.chdir(here)
 print('the Weekly Report page carries the bar navbar.py writes, with The Minute on the newest issue')
 
-# the door to the Bib & Bubble Watch: on the Scoreboard, hidden until watch.html answers
+# the door to the End of Season Odds Tracker: on the Scoreboard, hidden until watch.html answers
 for need in ('<a class="bbw" href="watch.html" hidden>', '.hub .bbw{', "var a=R.querySelector('.bbw')", "+'watch.html',{method:'HEAD'"):
-    assert need in tpl, 'the door to the Bib & Bubble Watch lost %r' % need
+    assert need in tpl, 'the door to the End of Season Odds Tracker lost %r' % need
 assert tpl.index('<div class="med"') < tpl.index('<a class="bbw"') < tpl.index('<section class="iw"'), 'the door belongs between the median strip and the Ice watch'
-print('the Scoreboard carries the door to the Bib & Bubble Watch, shut until that page exists')
+print('the Scoreboard carries the door to the End of Season Odds Tracker, shut until that page exists')
 
 # The week on the page. The template still says Week 11, the last page the home computer built, and the build used to
 # put the new week in only where it found one of the three weeks before it. That held through Week 14. A Week 15 page
@@ -331,13 +348,17 @@ for wk in (Ht['week'] + 1, Ht['week'] + 4, Ht['week'] + 6):
     assert said == ('Scoreboard, Week %d' % wk, 'Week %d' % wk), 'a page built for Week %d says %s' % (wk, said)
 print('the page says the week it was built for, however old the template is')
 
-# the Bib & Bubble Watch itself (watch.html): the site's bar, the Scoreboard's own photo of every owner, and one model in two places
+# the End of Season Odds Tracker page itself (watch.html, the Bib & Bubble Watch until 2026-12-12): the site's bar, the Scoreboard's own photo of every owner, and one model in two places
 import re
 top = os.path.dirname(os.path.dirname(os.path.abspath(build.__file__)))
 watch = open(os.path.join(top, 'watch.html')).read()
 assert 'id="sitenav"' in watch and 'class="n-min" href="issues/' in watch, 'the watch page lost the bar across the top'
 assert build.SW_TAG in watch, 'the watch page does not register the service worker, so the build would add it and rewrite the page'
 assert '<meta name="robots" content="noindex">' in watch, 'the watch page should stay out of search results'
+assert '<title>%s</title>' % NAME in watch and '<h1 class="ttl">%s</h1>' % NAME in watch and 'Bib &amp; Bubble' not in watch, 'the page does not carry its own name, or still shows the old one'
+assert nav_ver in watch and watch.count('href="watch.html">%s</a>' % NAME) == 2, 'the page\'s own bar is an older one than navbar.py writes'
+assert '.bbw .ttl{margin:0;font:italic 800 27px/1 "Barlow Condensed",sans-serif;font-size:min(27px,calc(8.9vw - 14.5px));' in watch and '.bbw .ttl{font-size:23px}' not in watch, \
+    'the plate\'s name is a fixed size: beside the Live badge and the clock it is wider than a phone, and the clock is pushed off the screen'
 for tag in re.findall(r'<img\b[^>]*>', watch):
     assert 'loading=' in tag, 'a picture on the watch page has no loading= and would be rewritten by imgout: %s' % tag[:80]
     assert 'decoding="sync"' in tag, 'a picture on the watch page is not decoding="sync", and Safari can paint it as an empty box: %s' % tag[:80]
