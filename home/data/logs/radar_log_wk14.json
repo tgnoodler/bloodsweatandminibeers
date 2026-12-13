@@ -996,5 +996,18 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-13 15:44",
+"clock": "3:44 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "9488",
+"player": "Jaxon Smith-Njigba",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 6:44",
+"empty": false
 }
 ]
