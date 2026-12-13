@@ -536,7 +536,7 @@ assert "'board': board" in ref and "R.board" in open(os.path.join(top, 'scoreboa
 # week as a slow animation"). Live tracking is today's graph, as it was; the replay is only what shows between game days
 for need in ('function gameSets(){', 'function onAir(now){', 'function wkMode(now){', 'function gameDays(now,all){', 'function weekAxis(days,now,L,pw){',
              'function wkDraw(D,c,p){',
-             'R=all.filter(function(r){return r.t<=now&&(wk||sameDay(r.t,now))})',       # live tracking still draws today's readings only
+             'R=all.filter(function(r){return r.t<=now&&(wk||(sameDay(r.t,now)&&r.t>=kd-6e4))})',       # live tracking still draws today's readings only, and only from kickoff on
              '/* now is always under the pens.',                                          # and its own branch is still there
              "window.matchMedia('(prefers-reduced-motion: reduce)')",                    # no motion for a reader who asked for less
              "function wkMoves(){var f=rpf();return f==='play'||(RPOK&&!f&&!FX)}",       # a rehearsal folder stands still
@@ -564,6 +564,14 @@ for need in ('function pastOn(){var r=PAST.r;return !!WK&&WK.season===PAST.seaso
              "pastOn()?' Thursday night\\u2019s odds were worked out afterwards from the game\\u2019s play-by-play.'"):
     assert need in watch, 'the Thursday readings are not wired in: %r' % need
 assert "(stir?' moved these odds, and they ended where they started.':' did not move these odds.')" in watch, 'a day that moved the odds and brought them back reads as a day that did not move them'
+# A reading from before its own day's first kickoff is no part of that day's games. The recorder takes one whenever the Rundown reports
+# something, and on Sunday 2026-12-13 that was 8:43 AM: the page then said "Today's games were the last thing to move the odds" three hours
+# before kickoff, and live tracking would have drawn the afternoon from 8:43. Live tracking starts its paper at kickoff, and the quiet line
+# measures such a reading from the last one of an earlier day and says what did move the odds
+for need in ('function kick0(t){', 'kd=kick0(now),R=all.filter(', 'var k0=kd;',
+             "var kf=lt?kick0(lt):0,pre=!!kf&&lt<kf-6e4,bf=pre?old.filter(function(r){return !sameDay(r.t,lt)}):[];if(bf.length)open=bf[bf.length-1];",
+             "'Lineup and projection changes moved the odds before '", "'Nothing has moved these odds since '"):
+    assert need in watch, 'a reading from before kickoff counts as part of the day\'s games again: %r' % need
 # ---- and what that night did to each race, a sentence a card (Tanner, 2026-12-12: "since we know what moved the Thursday odds in
 # general can we state that in each card"). The sentences are in PAST.why. Their numbers were checked against the model's own runs
 # when they were written (the README says how); what can be held here is their shape and that they name owners the readings know

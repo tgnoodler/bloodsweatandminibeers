@@ -99,6 +99,14 @@ opens on the line that says the week and the next kickoff (`.ctr`, which `watch/
 The name is in the menu and on the tab; the `h1` is still in the page for a screen reader and is drawn nowhere. Nothing a
 reader needs went with the plate: the odds band has its own Live or replay badge, and that line says how many NFL games are on.
 
+**Readings from before kickoff** (2026-12-13). The recorder takes a reading whenever the Rundown reports something, and on a
+game day that can be hours before the first kickoff: on Sunday of Week 14 the first two were at 8:43 and 8:48 AM. The page had
+taken every reading on a game day for part of its games. At 9 AM the week view said "Today's games were the last thing to
+move the odds", and live tracking would have started the afternoon's paper at 8:43. `kick0()` now gives a day's first
+kickoff. Live tracking leaves earlier readings off (`R` in `tape()`), so its paper starts at kickoff. `lull()` measures such a
+reading from the last reading of an earlier day and says "Lineup and projection changes moved the odds before today's
+games. The first kickoff is 12:00.", or "Nothing has moved these odds since Thursday." `tape.py` did not change.
+
 **The top of the page, and a picture to text** (2026-12-12, late; his words: "you can make the decision. I want the league
 members to be sending to their other friends like holy shit look how cool this is. whatever you think makes this page do
 that"). Four things came of it. None is his wording; all four were decided here and shown to him as pictures.
