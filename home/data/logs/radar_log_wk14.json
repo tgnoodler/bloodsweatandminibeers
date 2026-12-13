@@ -217,5 +217,29 @@
 "win": "SUN NOON",
 "game": "Q1 7:10",
 "empty": false
+},
+{
+"time": "2026-12-13 12:18",
+"clock": "12:18 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "4046",
+"player": "Patrick Mahomes",
+"pos": "QB",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-13 12:18",
+"clock": "12:18 PM",
+"kind": "cleared",
+"owner": "Will",
+"id": "12533",
+"player": "Jacory Croskey-Merritt",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
