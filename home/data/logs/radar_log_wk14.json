@@ -519,5 +519,43 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 12:31",
+"clock": "12:31 PM",
+"kind": "outlook",
+"owner": "Ty",
+"id": "5995",
+"player": "Justice Hill",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:24",
+"empty": false
+},
+{
+"time": "2026-12-13 12:31",
+"clock": "12:31 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "12514",
+"player": "Emeka Egbuka",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:24",
+"empty": false
+},
+{
+"time": "2026-12-13 12:31",
+"clock": "12:31 PM",
+"kind": "cleared",
+"owner": "Ty",
+"id": "11834",
+"player": "Devaughn Vele",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
