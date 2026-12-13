@@ -165,6 +165,24 @@ for the 5. Shortest odds first with no look ahead can leave a seed with nobody (
 the row of faces still show the standings as projected right now, which is a different question, so they can show two men the
 other way round from the cards.
 
+**The week, replayed when no game is on** (2026-12-12; his words: "when this page isn't live I want it to show the odds
+throughout the week as a slow animation ... Then Sunday when it goes live goes to the live tracking. Then after SNF when it
+stops it goes back to the progressive animation. Then during MNF it goes back to the live tracking."). Live tracking is the
+graph as it was: today's readings, and it shows while a game is on and through the gaps of a game day (`onAir()`: a game day is
+kickoffs within ten hours of each other, so Sunday's windows are one and a reader in another time zone gets the same answer).
+At any other time once the week has kicked off (`wkMode()`), each graph is the week so far on one axis: the Tuesday it opened,
+each game day shaded and given most of the width, and NOW at the right edge. `wkDraw()` replays it from the left on a loop: the
+lines draw, a playhead carries the day and time, each man's odds and place in the list follow what they were at that moment, and
+it rests 12 seconds on the odds as they stand (the page also opens on them, four seconds before the first pass; odds shown part of
+the way along are grey, not green). One pass takes 10 seconds, 6 more for each game day the recorder has and 2 for
+one it does not. The readings are the tape's own (`tape.py` keeps the whole week); the opening odds are the page's own play-out
+with no score counted. A game day with no reading (Thursday of Week 14: the recorder did not exist yet) shows as one move at its
+end, because the page only shows odds that were recorded. Under the graph the list covers the week, with the day on each line.
+The band's badge reads Live or "Week 14 replay". No motion for a reader who has asked for less of it (the week is drawn
+whole), and a rehearsal folder stands on the last frame unless the address adds `&rp=play`, or `&rp=0.4` to stop it part of
+the way along. `ref.py` works out which graph shows a second time (`board.mode`) and `check.js` holds the page to it.
+`odds-machine/week_gif.sh` on the Mac records the replay as a moving picture in Safari's engine.
+
 **The bracket.** The six seeds are drawn as the bracket they would play: the two first-round games (4 v 5 and
 3 v 6, Week 15), the semifinals, where the 1 seed meets the winner of 4 v 5 and the 2 seed the winner of 3 v 6
 (Week 16), and the title game (Week 17), which is for the jacket. That is the shape of Sleeper's own bracket for

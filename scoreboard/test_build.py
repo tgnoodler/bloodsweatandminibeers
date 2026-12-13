@@ -461,5 +461,18 @@ for i in range(1001):
 assert [ns['line'](x) for x in (75, 25, 76.49, 50, 100, 0)] == ['\u2212300', '+300', '\u2212325', 'EVEN', '\u221219900', '+19900'], 'line() changed its answers'
 assert '75% is \\u2212300 and 25% is +300' in watch, 'the example in the page\'s own note is not what line() gives'
 assert "'board': board" in ref and "R.board" in open(os.path.join(top, 'scoreboard', 'watch', 'check.js')).read(), 'the boards are no longer compared with the Python copy'
+# ---- the week, replayed when no game is on (Tanner, 2026-12-12: "when this page isn't live I want it to show the odds throughout the
+# week as a slow animation"). Live tracking is today's graph, as it was; the replay is only what shows between game days
+for need in ('function gameSets(){', 'function onAir(now){', 'function wkMode(now){', 'function gameDays(now,all){', 'function weekAxis(days,now,L,pw){',
+             'function wkDraw(D,c,p){',
+             'R=all.filter(function(r){return r.t<=now&&(wk||sameDay(r.t,now))})',       # live tracking still draws today's readings only
+             '/* now is always under the pens.',                                          # and its own branch is still there
+             "window.matchMedia('(prefers-reduced-motion: reduce)')",                    # no motion for a reader who asked for less
+             "function wkMoves(){var f=rpf();return f==='play'||(RPOK&&!f&&!FX)}",       # a rehearsal folder stands still
+             "if(!RPQ)RPT=Date.now()+4000"):                                             # the page opens on the odds as they stand
+    assert need in watch, 'the week replay lost %r' % need
+assert watch.count('requestAnimationFrame(wkLoop)') == 2, 'the replay has one loop: started in wkStart(), kept going in wkLoop()'
+assert "board['mode'] =" in ref and "bad.push('mode: page '" in open(os.path.join(top, 'scoreboard', 'watch', 'check.js')).read(), 'the live-or-replay rule is no longer checked against its Python copy'
+print('the week replay is on the page, and the rule for when it shows is in ref.py and check.js')
 print('the watch page carries the bar, the Scoreboard\'s photos, the owner cards, the tapes and the same model as its Python copy')
 print('\nall build checks passed')

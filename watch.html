@@ -110,6 +110,14 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 .bbw .tp-ch .ld{fill:none;stroke:#4a4a4a;stroke-width:1}
 .bbw .tp-ch .nm{font:700 10.5px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#fff}
 .bbw .tp-ch .ocell{fill:#2a2a2a;stroke:#414141;stroke-width:1}
+.bbw .tp-ch .wd{fill:#fff;opacity:.045}
+.bbw .tp-ch .wph{stroke:#fff;stroke-width:1;opacity:.5;visibility:hidden}
+.bbw .tp-ch .wpt{visibility:hidden}
+.bbw .tp-ch svg.rp .wph,.bbw .tp-ch svg.rp .wpt{visibility:visible}
+.bbw .tp-ch svg.rp .ld{visibility:hidden}
+.bbw .tp-ch svg.rp .px{fill:#d9d9d9}
+.bbw .om-h span.wk{flex:none;margin-left:12px;background:#2a2a2a;color:#cfcfcf;white-space:nowrap}
+.bbw .om-h span.wk:before{display:none}
 .bbw .tp-ch .px{font:800 14.5px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#53d337;text-anchor:middle}
 .bbw .tp-ch .sm .nm{font-size:9.5px}
 .bbw .tp-ch .sm .px{font-size:12px}
@@ -745,22 +753,101 @@ function lull(k,men,now,all){var nx=M.nfl.next,old=all.filter(function(r){return
  if(!lt)(SC||[]).forEach(function(g){var m=g.metadata||{},st=g.start_time;if(st&&st<=now&&st>lt&&(m.is_over||g.status==='complete'||m.is_in_progress||g.status==='in_game'||m.has_started))lt=st});
  (SC||[]).forEach(function(g){if(lt&&g.start_time&&sameDay(g.start_time,lt))cnt++});
  if(nx)when=sameDay(nx,now)?' They start moving at kickoff, '+hhmm(nx)+'.':' They move again at kickoff, '+DAYN[new Date(nx).getDay()].slice(0,3)+' '+hhmm(nx)+'.';
- var was=function(m){return open?line(rv(open,k,m.n)):m.op},same=men.every(function(m){var a=was(m);return !a||a===m.px||m.px==='LOCK'}),
+ var was=function(m){return open?line(rv(open,k,m.n)):m.op},lk=function(m){return m.px==='LOCK'&&(!open||rv(open,k,m.n)>=100)},same=men.every(function(m){var a=was(m);return !a||a===m.px||lk(m)}),
   when0=nx&&!sameDay(nx,now)?' The next kickoff is '+DAYN[new Date(nx).getDay()].slice(0,3)+' '+hhmm(nx)+'.':when;
  if(M.nfl.live)say='A game is on. The first odds of the day are a few minutes away.';
  else if(!M.started||!lt)say='Nothing has moved the odds yet this week.'+when;
  else say=(sameDay(lt,now)?'Today':DAYN[new Date(lt).getDay()])+'’s '+(same?(cnt>1?'games':'game')+' did not move these odds.'+when0:(cnt>1?'games were':'game was')+' the last thing to move the odds.'+when);
  return '<div class="tp-mv k0"><time>'+(M.nfl.live?hhmm(now):M.started&&lt?DAYN[new Date(lt).getDay()].slice(0,3):'')+'</time><p>'+esc(say)+'</p><u>'+
-  men.map(function(m){var a=was(m);return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b>'+(a&&a!==m.px&&m.px!=='LOCK'?'<s>'+a+'</s>':'')+'<i>'+m.px+'</i></span>'}).join('')+'</u></div>'}
+  men.map(function(m){var a=was(m);return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b>'+(a&&a!==m.px&&!lk(m)?'<s>'+a+'</s>':'')+'<i>'+m.px+'</i></span>'}).join('')+'</u></div>'}
+/* ---------- the week, replayed when no game is on ---------- */
+/* Tanner, 2026-12-12: "when this page isn't live I want it to show the odds throughout the week as a slow animation ... Then Sunday when it
+   goes live goes to the live tracking. Then after SNF when it stops it goes back to the progressive animation."
+   The page is tracking live while a game is on, and through the gaps of a game day: some of today's games have begun and some have not */
+function begun(g){var m=g.metadata||{};return !!(m.is_over||g.status==='complete'||m.status==='closed'||m.is_in_progress||g.status==='in_game'||m.has_started)}
+/* the week's games in the order they kick off, split into game days: a kickoff more than ten hours after the one before it starts a new
+   one. Thursday is one, Sunday's windows are one, Monday is one, whatever date the reader's own clock puts them on */
+function gameSets(){var g=(SC||[]).filter(function(x){return x.start_time}).sort(function(a,b){return a.start_time-b.start_time}),out=[];
+ g.forEach(function(x,i){if(!i||x.start_time-g[i-1].start_time>36e6)out.push([]);out[out.length-1].push(x)});return out}
+/* live tracking: a game is on, or a game day is part way through (some of its games have begun and another is still to kick off) */
+function onAir(now){return !!M.nfl.live||gameSets().some(function(d){return d.some(begun)&&d.some(function(x){return !begun(x)&&x.start_time>now-216e5})})}
+/* the week replay shows once the week has kicked off and the page is not tracking live. scoreboard/watch/ref.py has this rule a second
+   time (board.mode) and check.js holds the page to it */
+function wkMode(now){return !!M.started&&!onAir(now)&&gameDays(now,[]).length>0}
+/* the game days so far: each from its first kickoff to three and a half hours after its last, or to its last reading if that came later,
+   and never past now. rec: the recorder has readings from it */
+function gameDays(now,all){var sets=gameSets(),out=[];
+ sets.forEach(function(d,i){var st=d.filter(function(x){return begun(x)&&x.start_time<=now});if(!st.length)return;
+  var a=st[0].start_time,z=st[st.length-1].start_time,cap=i+1<sets.length?Math.min(now,sets[i+1][0].start_time):now,b=z+126e5;
+  all.forEach(function(r){if(r.t>b&&r.t<=cap&&r.t-z<288e5)b=r.t});b=Math.min(b,cap);
+  out.push({a:a,b:b,rec:all.some(function(r){return r.t>=a-6e4&&r.t<=b})})});
+ return out}
+/* the week on one axis. It opens on the Tuesday before its first game. Each quiet stretch has a small fixed share of the width (the
+   lead-in, the gaps between game days, the tail to now), and so does a game day nobody recorded. What is left goes to the recorded game
+   days by how long each ran, or with none recorded to the quiet stretches by how long each is. X(t) is where a moment sits; clock(x)
+   is the moment under the playhead, written as a day, with the time while a game day is under it; dur is how long one pass takes */
+function weekAxis(days,now,L,pw){var d0=new Date(days[0].a);d0.setHours(0,0,0,0);d0.setDate(d0.getDate()-(d0.getDay()+5)%7);
+ var ws=d0.getTime(),seg=[[ws,days[0].a,.14,0,0]],fix=0,rec=0,quiet=0,x=L,dur=10000;
+ days.forEach(function(w,i){if(i)seg.push([days[i-1].b,w.a,.05,0,0]);seg.push([w.a,w.b,w.rec?0:.1,1,w.rec?Math.max(198e5,w.b-w.a):0]);dur+=w.rec?6000:2000});
+ seg.push([days[days.length-1].b,now,.08,0,0]);
+ seg.forEach(function(g){fix+=g[2];rec+=g[4];if(!g[3])quiet+=Math.max(0,g[1]-g[0])});
+ seg.forEach(function(g){var more=rec?g[4]/rec:g[3]||!quiet?0:Math.max(0,g[1]-g[0])/quiet;g.x=x;g.w=(g[2]+(1-fix)*more)*pw;x+=g.w});
+ function at(v,f){for(var i=seg.length-1;i>0;i--)if(f(seg[i])<=v)break;return seg[i]}
+ return{ws:ws,seg:seg,dur:dur,
+  X:function(t){var g=at(t,function(g){return g[0]});return g.x+g.w*(g[1]>g[0]?Math.min(1,Math.max(0,(t-g[0])/(g[1]-g[0]))):1)},
+  clock:function(x){var g=at(x,function(g){return g.x}),t=g[0]+(g.w>0?Math.min(1,Math.max(0,(x-g.x)/g.w)):1)*(g[1]-g[0]),d=DAYN[new Date(t).getDay()].slice(0,3).toUpperCase();return g[3]?d+' '+hhmm(t):d}}}
+/* the replay. RP: what tape() drew for each race that is showing its week, by the race's key. One clock runs them all, so every open
+   card is at the same moment and a redraw does not start it over. The page opens on the odds as they stand; four seconds later the first
+   pass starts. A pass takes 10 seconds, 6 more for each game day the recorder has and 2 for one it does not, then it rests 12 on the odds
+   as they stand. Odds shown part of the way along are grey, not green, so nobody takes Tuesday's for tonight's. No motion for a reader who has asked for less of it; a rehearsal folder
+   stands still on the last frame unless the address says rp=play, or rp=0.4 to stop it part of the way along (for pictures) */
+var RP={},RPT=0,RPQ=0,RPL=0,RPOK=!!window.requestAnimationFrame&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function rpf(){return (/[#&]rp=([\d.]+|play)/.exec(location.hash||'')||[])[1]||''}
+function wkOn(){for(var k in RP)return true;return false}
+function wkMoves(){var f=rpf();return f==='play'||(RPOK&&!f&&!FX)}
+function wkP(){var f=rpf();if(f&&f!=='play')return Math.max(0,Math.min(1,+f));if(!wkMoves())return 1;
+ var dur=0,k;for(k in RP)dur=Math.max(dur,RP[k].dur);var t=Date.now()-RPT;if(t<0)return 1;t%=dur+12000;return t<dur?t/dur:1}
+/* labels down the right side, kept apart: the same sums the graph's own labels are laid out by */
+function fan(ys,hi,lo,gap){var o=ys.map(function(y,i){return{i:i,y:y}}).sort(function(a,b){return a.y-b.y||a.i-b.i}),out=[],j;
+ o.forEach(function(l,j){l.ly=Math.max(hi,Math.min(lo,l.y));if(j&&l.ly-o[j-1].ly<gap)l.ly=o[j-1].ly+gap});
+ for(j=o.length-1;j>=0;j--){if(o[j].ly>lo)o[j].ly=lo;if(j<o.length-1&&o[j+1].ly-o[j].ly<gap)o[j].ly=o[j+1].ly-gap}
+ o.forEach(function(l){out[l.i]=l.ly});return out}
+/* one card at one moment of the replay: p runs from 0 (Tuesday) to 1 (now). The lines are uncovered as far as the playhead, each man's dot
+   rides his line there, and his label carries the odds he had then. At 1 everything is back exactly where tape() wrote it */
+function wkDraw(D,c,p){if(p>=1&&D.at===1)return;var E=D.el;
+ if(!E){var svg=c.querySelector('.tp-ch svg');if(!svg||!svg.querySelector('.wcr'))return;
+  var by=function(q){var o=[];[].forEach.call(c.querySelectorAll('.tp-ch '+q),function(e){o[+e.getAttribute('data-m')]=e});return o};
+  E=D.el={svg:svg,clip:svg.querySelector('.wcr'),ph:svg.querySelector('.wph'),pt:svg.querySelector('.wpt'),dot:by('.nb'),nm:by('.nm'),cell:by('.ocell'),px:by('.px'),face:by('.tp-f')}}
+ var end=p>=1,xh=D.L+D.pw*p,sm=D.sm,
+  cur=D.men.map(function(m){var v=m.o0;for(var i=0;i<m.kx.length&&m.kx[i]<=xh+.01;i++)v=m.kv[i];return end?m.v:v}),
+  tgt=end?D.men.map(function(m){return m.ly}):fan(cur.map(D.Y),D.hi,D.lo,D.gap);
+ D.ly=!D.ly||end||D.at==null?tgt:D.ly.map(function(y,i){return Math.abs(tgt[i]-y)<.3?tgt[i]:y+(tgt[i]-y)*.22});
+ if(E.svg.classList)E.svg.classList[end?'remove':'add']('rp');
+ E.clip.setAttribute('width',(end?D.pw+8:Math.max(0,xh-D.L+3)).toFixed(1));
+ D.men.forEach(function(m,i){var ly=D.ly[i],t=end?m.px:line(cur[i]);if(!E.dot[i]||!E.px[i])return;
+  E.dot[i].setAttribute('cx',(end?D.xn:xh).toFixed(1));E.dot[i].setAttribute('cy',D.Y(cur[i]).toFixed(1));
+  E.nm[i].setAttribute('y',(ly-(sm?4.5:6)).toFixed(1));E.cell[i].setAttribute('y',(ly-(sm?1.5:1)).toFixed(1));E.px[i].setAttribute('y',(ly+(sm?9.8:14.2)).toFixed(1));
+  if(E.px[i].textContent!==t)E.px[i].textContent=t;
+  if(E.face[i])E.face[i].style.top=(100*ly/D.VH).toFixed(2)+'%'});
+ if(!end){var left=xh<D.L+D.pw/2,s=D.clock(xh);E.ph.setAttribute('x1',xh.toFixed(1));E.ph.setAttribute('x2',xh.toFixed(1));
+  E.pt.setAttribute('x',(xh+(left?4:-4)).toFixed(1));E.pt.setAttribute('text-anchor',left?'start':'end');if(E.pt.textContent!==s)E.pt.textContent=s}
+ D.at=end?1:p}
+function wkShow(){if(!wkOn())return;var p=wkP(),k,c;for(k in RP){c=BODY.querySelector('details.tp[data-c="card:'+k+'"]');if(c&&c.open)wkDraw(RP[k],c,p)}}
+function wkLoop(){RPQ=0;if(!wkOn())return;var n=Date.now();if(n-RPL>=33){RPL=n;wkShow()}RPQ=window.requestAnimationFrame(wkLoop)}
+/* a replay that starts up (the page opens, or the last game of a game day ends) shows the odds as they stand for four seconds, then
+   starts from Tuesday; one that is running carries on */
+function wkStart(){if(!wkOn())return;if(!RPQ)RPT=Date.now()+4000;wkShow();if(!RPQ&&wkMoves())RPQ=window.requestAnimationFrame(wkLoop)}
 /* one race as a card (the code still calls it a tape): the head, then today's chart and what moved it, then what each man needs.
+   When no game is on and the week has kicked off, the chart is the week so far (wk) and wkDraw() replays it.
    o.open: whether the card starts open. o.sure: the man the race is settled on, if it is. o.lines: the lines to print under the graph
    in place of one a man. o.none: what to say when nobody is left to price. Only the readings that carry this race's counts are drawn */
 function tape(cls,title,sub,k,rows,ft,o){o=o||{};
- var now=tnow(),all=readings().filter(function(r){return r[k]}),R=all.filter(function(r){return r.t<=now&&sameDay(r.t,now)}),P=M.p,VW=374,VH=226,L=38,T=12,B=22,pw=VW-L-104,ph=VH-T-B,xn=L+pw,s='',f='',h,
+ var now=tnow(),all=readings().filter(function(r){return r[k]}),P=M.p,VW=374,VH=226,L=38,T=12,B=22,pw=VW-L-104,ph=VH-T-B,xn=L+pw,s='',f='',h,rp=null,
+  days=wkMode(now)?gameDays(now,all):[],wk=days.length?weekAxis(days,now,L,pw):null,R=all.filter(function(r){return r.t<=now&&(wk||sameDay(r.t,now))}),
   x1=function(v){return v.toFixed(1)},Y=function(p){return T+ph*(1-p/100)},vl=function(x,o){return '<line x1="'+x1(x)+'" x2="'+x1(x)+'" y1="'+T+'" y2="'+(T+ph)+'" class="g v"/>'},
-  men=rows.map(function(r){var lock=k==='bib'&&M.flags[r.n].biblock,v0=P[r.n].o?P[r.n].o[k]:null;return{n:r.n,say:r.say,c:ink(r.n),v:P[r.n][k],px:lock?'LOCK':line(P[r.n][k]),op:M.started&&v0!=null&&!lock?line(v0):''}}),
+  men=rows.map(function(r,i){var lock=k==='bib'&&M.flags[r.n].biblock,v0=P[r.n].o?P[r.n].o[k]:null;return{i:i,n:r.n,say:r.say,c:ink(r.n),v:P[r.n][k],v0:v0,px:lock?'LOCK':line(P[r.n][k]),op:M.started&&v0!=null&&!lock?line(v0):''}}),
   mv=R.length?moved(k,men,R):[],ck=function(n){var c='';men.forEach(function(m){if(m.n===n)c=m.c});return c};
- if(R.length)taped=true;
+ if(R.length&&!wk)taped=true;
  /* the head: the title and the favourite with his odds (o.fav where favs() names a man who is not the shortest odds on this card), or the man
     the race is settled on. The card opens and shuts on it. What the reader
     chose is kept in OPENED through every redraw; until he chooses, the caddy suit and the last seed are open and the other seeds are shut */
@@ -771,7 +858,26 @@ function tape(cls,title,sub,k,rows,ft,o){o=o||{};
  if(!men.length)return wrap('<div class="tp-pp"><p class="tp-no">'+(o.none||'There is nothing left to decide here.')+'</p></div>'+(ft?'<p class="tp-ft">'+ft+'</p>':''));
  for(var p=0;p<=100;p+=10)s+='<line x1="'+L+'" x2="'+xn+'" y1="'+x1(Y(p))+'" y2="'+x1(Y(p))+'" class="g'+(p%50?'':p===50?' ev':' m')+'"/>';
  [90,75,50,25,10].forEach(function(p){s+='<text x="'+(L-5)+'" y="'+x1(Y(p)+3.5)+'" text-anchor="end" class="ax">'+line(p)+'</text>'});
- if(!R.length){
+ if(wk){
+  /* no game on, and the week has kicked off: the week so far, from the Tuesday it opened to now, the game days shaded. A game day with no
+     reading of its own (the recorder was not up) shows as one move at its end, to the next figure the page knows. As written here this is
+     the last frame, the odds as they stand; wkDraw() replays it from the left */
+  var X=wk.X,kn=[];
+  days.forEach(function(w){if(!w.rec)kn.push({t:w.b})});
+  R.forEach(function(r){kn.push({t:r.t,r:r})});kn.sort(function(a,b){return a.t-b.t});
+  wk.seg.forEach(function(g){if(!g[3])return;s+='<rect class="wd" x="'+x1(g.x)+'" y="'+T+'" width="'+x1(g.w)+'" height="'+ph+'"/>';
+   if(g.x+24<xn-30)s+='<text x="'+x1(g.x+2)+'" y="'+(VH-6)+'" class="ax b">'+DAYN[new Date(g[0]).getDay()].slice(0,3).toUpperCase()+'</text>'});
+  s+='<text x="'+L+'" y="'+(VH-6)+'" class="ax">'+DAYN[new Date(wk.ws).getDay()].slice(0,3).toUpperCase()+'</text>';
+  s+='<clipPath id="wc'+k+'"><rect class="wcr" x="'+(L-3)+'" y="0" width="'+(pw+8)+'" height="'+VH+'"/></clipPath><g clip-path="url(#wc'+k+')">';
+  men.forEach(function(m,mi){var first=R.length&&R[0].t<=days[0].a+6e4?rv(R[0],k,m.n):null;m.o0=first!=null?first:m.v0!=null?m.v0:m.v;m.kx=[];m.kv=[];
+   var d='M'+L+' '+x1(Y(m.o0));
+   kn.forEach(function(q,i){var v=m.v,j;if(q.r)v=rv(q.r,k,m.n);else for(j=i+1;j<kn.length;j++)if(kn[j].r){v=rv(kn[j].r,k,m.n);break}
+    m.kx.push(X(q.t));m.kv.push(v);d+='H'+x1(X(q.t))+'V'+x1(Y(v))});
+   d+='H'+xn+'V'+x1(Y(m.v));s+=(m.c==='#ffffff'?'':'<defs><linearGradient id="ag'+k+mi+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+m.c+'" stop-opacity=".2"/><stop offset="1" stop-color="'+m.c+'" stop-opacity="0"/></linearGradient></defs><path class="ar" d="'+d+'V'+(T+ph)+'H'+L+'Z" fill="url(#ag'+k+mi+')"/>')+'<path class="ln" d="'+d+'" stroke="'+m.c+'"/>'});
+  mv.forEach(function(o,j){var c=ck(o.m.n);if(c)s+='<circle cx="'+x1(X(o.t))+'" cy="'+x1(Y(o.m.y))+'" r="'+(j?2.1:3.6)+'" class="mk'+(j?'':' top')+'" stroke="'+c+'"/>'});
+  s+='</g><line class="wph" x1="'+xn+'" x2="'+xn+'" y1="'+T+'" y2="'+(T+ph)+'"/><text class="ax b wpt" x="'+xn+'" y="'+(T-3)+'"></text>';
+  rp={men:men,L:L,pw:pw,xn:xn,VH:VH,Y:Y,dur:wk.dur,clock:wk.clock}}
+ else if(!R.length){
   /* nothing read today: the lines lie flat, and the pens rest on the price as it is */
   for(var i=1;i<6;i++)s+=vl(L+pw*i/6,.22);
   men.forEach(function(m){s+='<path class="ln" d="M'+L+' '+x1(Y(m.v))+'H'+xn+'" stroke="'+m.c+'"/>'});
@@ -784,25 +890,31 @@ function tape(cls,title,sub,k,rows,ft,o){o=o||{};
   men.forEach(function(m,mi){var d='M'+L+' '+x1(Y(rv(R[0],k,m.n)));R.forEach(function(r){d+='H'+x1(X(r.t))+'V'+x1(Y(rv(r,k,m.n)))});
    d+='H'+xn+'V'+x1(Y(m.v));s+=(m.c==='#ffffff'?'':'<defs><linearGradient id="ag'+k+mi+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+m.c+'" stop-opacity=".2"/><stop offset="1" stop-color="'+m.c+'" stop-opacity="0"/></linearGradient></defs><path class="ar" d="'+d+'V'+(T+ph)+'H'+L+'Z" fill="url(#ag'+k+mi+')"/>')+'<path class="ln" d="'+d+'" stroke="'+m.c+'"/>'});
   mv.forEach(function(o,j){var c=ck(o.m.n);if(c)s+='<circle cx="'+x1(X(o.t))+'" cy="'+x1(Y(o.m.y))+'" r="'+(j?2.1:3.6)+'" class="mk'+(j?'':' top')+'" stroke="'+c+'"/>'})}
- s+='<text x="'+xn+'" y="'+(VH-6)+'" text-anchor="end" class="ax b tp-now">NOW '+hhmm(now)+'</text>';
+ s+='<text x="'+xn+'" y="'+(VH-6)+'" text-anchor="end" class="ax b'+(wk?'">NOW':' tp-now">NOW '+hhmm(now))+'</text>';
  /* the ends: a dot on each line's end, and the man's face, his name and his odds in a cell beside it, nudged apart where two lines run close */
  var lab=men.map(function(m){return{m:m,y:Y(m.v)}}).sort(function(a,b){return a.y-b.y}),sm=lab.length>5,hi=T+16,lo=VH-B-14,GAP=Math.min(sm?27:38,(lo-hi)/Math.max(1,lab.length-1)),j;
  lab.forEach(function(l,j){l.ly=Math.max(hi,Math.min(lo,l.y));if(j&&l.ly-lab[j-1].ly<GAP)l.ly=lab[j-1].ly+GAP});
  for(j=lab.length-1;j>=0;j--){if(lab[j].ly>lo)lab[j].ly=lo;if(j<lab.length-1&&lab[j+1].ly-lab[j].ly<GAP)lab[j].ly=lab[j+1].ly-GAP}
- lab.forEach(function(l){var m=l.m,fx=xn+(sm?20:24),tx=fx+(sm?13:18);
-  s+='<path d="M'+(xn+5)+' '+x1(l.y)+'L'+(xn+10)+' '+x1(l.ly)+'L'+fx+' '+x1(l.ly)+'" class="ld"/><circle class="nb" cx="'+xn+'" cy="'+x1(l.y)+'" r="3.8" fill="'+m.c+'"/>'+
-   '<text x="'+tx+'" y="'+x1(l.ly-(sm?4.5:6))+'" class="nm">'+esc(m.n)+'</text><rect class="ocell" x="'+tx+'" y="'+x1(l.ly-(sm?1.5:1))+'" width="'+(sm?50:58)+'" height="'+(sm?15:20)+'" rx="3.5"/>'+
-   '<text x="'+(tx+(sm?25:29))+'" y="'+x1(l.ly+(sm?9.8:14.2))+'" class="px" data-k="ln:'+k+':'+esc(m.n)+'" data-n="'+esc(m.n)+'" data-op="'+m.op+'">'+m.px+'</text>';
-  f+='<a class="tp-f'+(sm?' sm':'')+'" href="'+link(m.n)+'" data-o="'+esc(m.n)+'" aria-label="'+esc(m.n)+'" style="left:'+x1(100*fx/VW)+'%;top:'+x1(100*l.ly/VH)+'%;border-color:'+m.c+'">'+img(m.n)+'</a>'});
+ lab.forEach(function(l){var m=l.m,fx=xn+(sm?20:24),tx=fx+(sm?13:18),dm=' data-m="'+m.i+'"';m.ly=l.ly;
+  s+='<path d="M'+(xn+5)+' '+x1(l.y)+'L'+(xn+10)+' '+x1(l.ly)+'L'+fx+' '+x1(l.ly)+'" class="ld"/><circle class="nb"'+dm+' cx="'+xn+'" cy="'+x1(l.y)+'" r="3.8" fill="'+m.c+'"/>'+
+   '<text x="'+tx+'" y="'+x1(l.ly-(sm?4.5:6))+'" class="nm"'+dm+'>'+esc(m.n)+'</text><rect class="ocell"'+dm+' x="'+tx+'" y="'+x1(l.ly-(sm?1.5:1))+'" width="'+(sm?50:58)+'" height="'+(sm?15:20)+'" rx="3.5"/>'+
+   '<text x="'+(tx+(sm?25:29))+'" y="'+x1(l.ly+(sm?9.8:14.2))+'" class="px"'+dm+' data-k="ln:'+k+':'+esc(m.n)+'" data-n="'+esc(m.n)+'" data-op="'+m.op+'">'+m.px+'</text>';
+  f+='<a class="tp-f'+(sm?' sm':'')+'"'+dm+' href="'+link(m.n)+'" data-o="'+esc(m.n)+'" aria-label="'+esc(m.n)+'" style="left:'+x1(100*fx/VW)+'%;top:'+x1(100*l.ly/VH)+'%;border-color:'+m.c+'">'+img(m.n)+'</a>'});
+ /* a card showing its week hands wkDraw() what it needs to replay it */
+ if(rp){rp.sm=sm;rp.hi=hi;rp.lo=lo;rp.gap=GAP;RP[k]=rp}
  /* what moved the odds */
- h='<div class="tp-lh"><b>What moved the odds</b>'+(R.length?'<em>newest first</em>':'')+'</div>';
- if(!R.length)h+=lull(k,men,now,all);
- else{var row=function(o,j){return '<div class="tp-mv'+(j?'':' top')+'"'+(j?'':' data-k="mv:'+k+'"')+' style="--c:'+ck(o.m.n)+'"><time>'+hhmm(o.at)+'</time><p>'+esc(o.text)+'</p><u><b>'+esc(o.m.n)+'</b><s>'+o.m.a+'</s><i>'+o.m.b+'</i></u></div>'};
+ h='<div class="tp-lh"><b>What moved the odds</b>'+((wk?mv.length:R.length)?'<em>'+(wk?'this week':'newest first')+'</em>':'')+'</div>';
+ /* the week: the quiet line first (what moved the odds last, and the next kickoff), then the week's moves with the day on each, then where it opened */
+ if(!R.length||wk)h+=lull(k,men,now,all);
+ if(R.length){var when=function(t){return wk?DAYN[new Date(t).getDay()].slice(0,3)+'<br>'+hhmm(t):hhmm(t)},
+   row=function(o,j){return '<div class="tp-mv'+(j?'':' top')+'"'+(j?'':' data-k="mv:'+k+'"')+' style="--c:'+ck(o.m.n)+'"><time>'+when(o.at)+'</time><p>'+esc(o.text)+'</p><u><b>'+esc(o.m.n)+'</b><s>'+o.m.a+'</s><i>'+o.m.b+'</i></u></div>'};
   h+=mv.slice(0,5).map(row).join('');
   /* the older ones wait behind a line that opens. OPENED is the owner cards' own memory of what the reader opened, so it stays open through a redraw */
-  if(mv.length>5)h+='<details class="tp-old" data-c="more:'+k+'"'+(OPENED['more:'+k]?' open':'')+'><summary>'+(mv.length-5)+' more from earlier today</summary>'+mv.slice(5).map(function(o,j){return row(o,j+5)}).join('')+'</details>';
+  if(mv.length>5)h+='<details class="tp-old" data-c="more:'+k+'"'+(OPENED['more:'+k]?' open':'')+'><summary>'+(mv.length-5)+' more from earlier '+(wk?'this week':'today')+'</summary>'+mv.slice(5).map(function(o,j){return row(o,j+5)}).join('')+'</details>';
   var k0=0;(SC||[]).forEach(function(g){if(g.start_time&&sameDay(g.start_time,now)&&(!k0||g.start_time<k0))k0=g.start_time});
-  h+='<div class="tp-mv k0"><time>'+hhmm(R[0].t)+'</time><p>'+(k0&&R[0].t>=k0-6e4&&R[0].t-k0<6e5?'Where the odds stood at kickoff.':'Where the odds stood at the day’s first check.')+'</p><u>'+
+  h+=wk?'<div class="tp-mv k0"><time>'+DAYN[new Date(wk.ws).getDay()].slice(0,3)+'</time><p>Where the odds stood when the week began.</p><u>'+
+    men.map(function(m){return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b><i>'+line(m.o0)+'</i></span>'}).join('')+'</u></div>':
+   '<div class="tp-mv k0"><time>'+hhmm(R[0].t)+'</time><p>'+(k0&&R[0].t>=k0-6e4&&R[0].t-k0<6e5?'Where the odds stood at kickoff.':'Where the odds stood at the day’s first check.')+'</p><u>'+
    men.map(function(m){return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b><i>'+line(rv(R[0],k,m.n))+'</i></span>'}).join('')+'</u></div>'}
  return wrap('<div class="tp-pp"><div class="tp-ch"><svg viewBox="0 0 '+VW+' '+VH+'"'+(sm?' class="sm"':'')+' role="img" aria-label="'+
   esc(title+' today: '+men.map(function(m){return m.n+' '+m.px}).join(', '))+'">'+s+'</svg>'+f+'</div><div class="tp-lg">'+h+'</div></div>'+
@@ -845,21 +957,21 @@ function league(){
     else, the bracket. On a wide screen the machine runs the full width with its cards in two columns, and under it the bracket sits beside
     everyone else. Once the season is settled it is the bracket beside the man in the suit */
  h+=M.settled?'<div class="cols"><section>'+brk+'</section><section>'+side+'</section></div>':
-  '<div class="cols odds"><div class="om"><div class="om-h"><b>End of Season Odds Tracker</b>'+(M.nfl.live?'<span>Live</span>':'')+'</div><div class="om-t"><button type="button" data-all="1">Expand all</button><button type="button" data-all="0">Collapse all</button></div>'+
+  '<div class="cols odds"><div class="om"><div class="om-h"><b>End of Season Odds Tracker</b>'+(M.nfl.live?'<span>Live</span>':wkMode(tnow())?'<span class="wk">Week '+M.week+' replay</span>':'')+'</div><div class="om-t"><button type="button" data-all="1">Expand all</button><button type="button" data-all="0">Collapse all</button></div>'+
    '<div class="om-g"><div class="om-c">'+su+sda+'</div><div class="om-c">'+sdb+'</div></div></div><div class="rt">'+side+'</div><section>'+brk+'</section></div>';
  h+='<p class="note">'+(M.settled?'<b>The regular season is over.</b> These are the final seeds. ':'<b>How this is figured.</b> '+(live?'The seeds and records are the standings if every game ended at its current projection. ':'The seeds are the standings as they are. ')+
   'The percentages come from playing out the rest of the regular season 20,000 times'+(live?' from the live scores':M.alldone?' from Week '+M.week+'\u2019s final scores':'')+'. ')+'The top six get in, the top two get a bye, and 12th wears the bib. Ties go to total points.'+(M.settled?'':' The odds are the same chances written the way a sportsbook would, with no juice: 75% is \u2212300 and 25% is +300.')+
-  (M.settled?'':' Each graph shows today only. The odds are checked whenever the Rundown posts a play and every five minutes while a game is on, and the right edge is where they stand right now. A card reads Settled once nothing left to play can change who finishes there. Until then it names the favorite. No man is the favorite for two seeds: a man with the shortest odds for two seeds is named for the one where his odds are shorter, and the other seed names the next man.')+
+  (M.settled?'':' While games are on, each graph shows today. Between game days it replays the week so far, starting Tuesday. The odds are checked whenever the Rundown posts a play and every five minutes while a game is on, and the right edge is where they stand right now. A card reads Settled once nothing left to play can change who finishes there. Until then it names the favorite. No man is the favorite for two seeds: a man with the shortest odds for two seeds is named for the one where his odds are shorter, and the other seed names the next man.')+
   (M.pending&&M.started&&!M.settled?' The arrows show the change since Week '+M.week+' kicked off.':'')+'</p>';
  return h}
 /* the two buttons over the cards: one that would do nothing is dimmed */
 function allBtns(){var d=BODY.querySelectorAll('details.tp'),n=0;[].forEach.call(d,function(x){if(x.open)n++});
  [].forEach.call(BODY.querySelectorAll('[data-all]'),function(b){b.disabled=b.getAttribute('data-all')==='1'?n===d.length:!n})}
-function paint(){SEL=pick();taped=false;BODY.innerHTML=SEL?person(SEL):league();allBtns();
+function paint(){SEL=pick();taped=false;RP={};BODY.innerHTML=SEL?person(SEL):league();allBtns();
  /* a number that moved since the last look flashes once */
  var cur={};[].forEach.call(BODY.querySelectorAll('[data-k]'),function(e){var k=e.getAttribute('data-k');cur[k]=e.textContent;if(!first&&last[k]!=null&&last[k]!==cur[k])e.classList.add('chg')});last=cur;
  if(MOVED.length){MOVED.forEach(function(n){[].forEach.call(BODY.querySelectorAll('[data-o]'),function(e){if(e.getAttribute('data-o').split('|').indexOf(n)>=0)e.classList.add('mv')})});MOVED=[]}
- rail();head();clock();painted=Date.now();pday=new Date(tnow()).toDateString();first=false}
+ rail();head();clock();painted=Date.now();pday=new Date(tnow()).toDateString();first=false;wkStart()}
 function head(){if(!M)return;var live=M.nfl.live,nx=M.nfl.next,l,r='';
  l=M.settled?'Regular season final':M.pending?(M.alldone?'Week '+M.week+' final':M.started?'Week '+M.week+', as projected'+(window.innerWidth<372?'':' right now'):'Week '+M.week+' has not kicked off'):'Through Week '+M.kweeks;
  if(live)r=many(live,'NFL game')+' on'+(nx&&new Date(nx).toDateString()===new Date().toDateString()?', next '+hhmm(nx):'');else if(nx){var d=new Date(nx),t=new Date();r='Next kickoff '+(d.toDateString()===t.toDateString()?'':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' ')+hhmm(nx)}
@@ -917,7 +1029,7 @@ try{var mem=FX?null:JSON.parse(sessionStorage.getItem('bbw:ch')||'null');if(mem&
 /* a name in the address (watch.html#ty) opens that owner's card. Back returns to the bracket where the reader left it */
 window.addEventListener('hashchange',function(){if(!M)return;var was=SEL,to=pick();if(to===was)return;if(!was)backY=window.pageYOffset;last={};first=true;paint();
  var top=D.getElementById('bbw').getBoundingClientRect().top+window.pageYOffset,y=to?Math.min(window.pageYOffset,top):backY;window.scrollTo(0,y);if(window.requestAnimationFrame)requestAnimationFrame(function(){window.scrollTo(0,y)})});
-BODY.addEventListener('toggle',function(e){var k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-c');if(k){OPENED[k]=e.target.open;allBtns()}},true);
+BODY.addEventListener('toggle',function(e){var k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-c');if(k){OPENED[k]=e.target.open;allBtns();wkShow()}},true);
 /* Expand all and Collapse all: every card at once, and the choice is remembered card by card like any other */
 BODY.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-all]'):null;if(!b)return;var on=b.getAttribute('data-all')==='1';
  [].forEach.call(BODY.querySelectorAll('details.tp'),function(d){OPENED[d.getAttribute('data-c')]=on;d.open=on});allBtns()});

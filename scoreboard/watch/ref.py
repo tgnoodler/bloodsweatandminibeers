@@ -10,7 +10,7 @@ only the play-out from the scores as they stand, with none of what the owner car
 third of the time. It writes quick.json: each owner's count of playoff seats, of last places, and of finishes in each
 playoff seed (the seeds the page prices one by one). The counts are the very ones the full run gives
 (test_tape.py holds the two together)."""
-import json, math, os, re, sys
+import json, math, os, re, sys, time
 REG, SEATS, BYES = 14, 6, 2
 SLOTS = SEATS  # the seeds priced one by one, each on a card of its own: every playoff seed, the last of them the last playoff seat
 SD, WEEK_SD, TAU, RUNS = 27.0, 25.0, 10.0, 20000
@@ -381,6 +381,24 @@ if not settled:
     board['bump'] = bump
     head['bib'] = ['Settled', board['suit'][0][0], None] if board['suit'][0][1] == 'LOCK' else ['Favorite'] + board['suit'][0][:2]
     board['head'] = head
+    # which graph the page shows. 'live': a game is on. 'week': the week replayed, once it has kicked off and no game day is part
+    # way through. 'day': today's graph (a gap between Sunday's windows, or a week that has not started). The page's onAir(),
+    # gameSets() and wkMode() are the first copy of this rule. A game day is kickoffs within ten hours of each other; a game
+    # that never started stops counting as still to come six hours after its kickoff. The clock is the folder's own if its
+    # tape has one (the page uses the same)
+    def begun(g):
+        md = g.get('metadata') or {}
+        return bool(md.get('is_over') or g.get('status') == 'complete' or md.get('status') == 'closed' or md.get('is_in_progress') or g.get('status') == 'in_game' or md.get('has_started'))
+    try: clock = json.load(open(os.path.join(d, 'tape.json'))).get('now') or time.time() * 1000
+    except (OSError, ValueError): clock = time.time() * 1000
+    kicks = sorted((g for g in scores if g.get('start_time')), key=lambda g: g['start_time']); sets = []
+    for i, g in enumerate(kicks):
+        if not i or g['start_time'] - kicks[i - 1]['start_time'] > 36e6: sets.append([])
+        sets[-1].append(g)
+    on_now = any(o['st'] == 1 for o in sc.values())
+    on_air = on_now or any(any(begun(g) for g in s) and any(not begun(g) and g['start_time'] > clock - 216e5 for g in s) for s in sets)
+    so_far = any(begun(g) and g['start_time'] <= clock for g in kicks)
+    board['mode'] = 'live' if on_now else 'week' if started and not on_air and so_far else 'day'
 
 out = {'week': W, 'kweeks': kweeks, 'pending': pending, 'started': started, 'alldone': alldone, 'useProj': use_proj, 'settled': settled,
        'names': names, 'order': order, 'med': med0, 'rec': rec, 'lo': lo, 'hi': hi, 'flags': flags, 'sure': sure, 'flips': flips,

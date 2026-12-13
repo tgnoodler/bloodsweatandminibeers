@@ -50,6 +50,13 @@ if(!document.querySelector('.who')){
   /* no man heads two cards, and a card whose favourite is not the man with its shortest odds says why in its first line */
   var hs=Object.keys(B.head||{}).map(function(k){return (headOf(k)||[])[1]}),dup=hs.filter(function(n,i){return n&&hs.indexOf(n)!==i});if(dup.length)bad.push('two cards name '+dup.join(', '));
   if(!B.bump)bad.push('ref.json has no bump');
+  /* live tracking, the week replayed, or today's graph: the band's badge says which, and ref.py works it out a second time. A week
+     graph has its clip (.wcr); a rehearsal folder stands on the replay's last frame, so no graph is left part of the way along (svg.rp) */
+  var badge=document.querySelector('.om-h span'),mode=!badge?'day':/(^| )wk( |$)/.test(badge.className)?'week':'live',
+   graphs=document.querySelectorAll('.tp-ch svg').length,clips=document.querySelectorAll('.tp-ch .wcr').length;
+  if(!B.mode)bad.push('ref.json has no mode');else if(mode!==B.mode)bad.push('mode: page '+mode+' v '+B.mode);
+  if(B.mode==='week'?clips!==graphs:clips)bad.push('week graphs: '+clips+' of '+graphs+' in '+B.mode);
+  if(!/[#&]rp=/.test(location.hash)&&document.querySelector('.tp-ch svg.rp'))bad.push('a graph is stopped part of the way through its week');
   (B.seeds||[]).forEach(function(x,j){var k='s'+(j+1),c=card(k),li=c&&c.querySelector('.tp-s li'),first=li?li.textContent:'',bu=(B.bump||{})[k],
    want=bu?al(bu.map(function(b){return b[0]+' is the favorite for the '+b[1]+' seed'}))+', so the favorite for the '+(j+1)+' seed is the next man, '+B.head[k][1]+'.':null;
    if(want?first!==want:/is the next man, /.test(c?c.textContent:''))bad.push('bump '+k+': page '+JSON.stringify(first)+' v '+JSON.stringify(want))});
