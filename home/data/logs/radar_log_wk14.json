@@ -972,5 +972,17 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-13 15:24",
+"clock": "3:24 PM",
+"kind": "cleared",
+"owner": "Pelan",
+"id": "11604",
+"player": "Brock Bowers",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
