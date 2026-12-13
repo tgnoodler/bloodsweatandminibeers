@@ -908,5 +908,18 @@
 "empty": false,
 "low": 0,
 "low_at": "Q4 9:34"
+},
+{
+"time": "2026-12-13 14:51",
+"clock": "2:51 PM",
+"kind": "confirmed",
+"owner": "Sko",
+"id": "7525",
+"player": "DeVonta Smith",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "FINAL",
+"empty": false
 }
 ]
