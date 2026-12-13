@@ -802,6 +802,17 @@ function moved(k,men,R){var out=[],by={},on={};if(!WR||WR.week!==M.week||!WR.ev)
   own.sort(function(x,y){return MOVES[x.kind]-MOVES[y.kind]||y.t-x.t});
   out.push({t:r.t,at:own[0].t,text:own[0].text,m:best})}
  return out}
+/* live tracking leaves the readings from before kickoff off its paper, so what moved the odds before the games is said in one row under
+   the kickoff row: each man whose price changed, from the last reading of an earlier day to the kickoff reading. Tanner, 2026-12-13,
+   20 minutes into the noon games: "The only card not saying anything about the 'why' is the bib". Sko had gone from -340 to -570 before
+   kickoff (a starter listed out stayed in his lineup) and no row said so */
+function preRow(k,men,r0,all){var bf=all.filter(function(r){return r.t<r0.t&&!sameDay(r.t,r0.t)}),o=bf.length?bf[bf.length-1]:null,cnt=0,ch;
+ if(!o)return '';
+ ch=men.filter(function(m){var x=rv(o,k,m.n),y=rv(r0,k,m.n);return Math.abs(y-x)>=1&&line(x)!==line(y)});
+ if(!ch.length)return '';
+ (SC||[]).forEach(function(g){if(g.start_time&&sameDay(g.start_time,r0.t))cnt++});
+ return '<div class="tp-mv k0 pre"><time></time><p>Lineup and projection changes moved the odds before today’s '+(cnt>1?'games':'game')+'.</p><u>'+
+  ch.map(function(m){return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b><s>'+line(rv(o,k,m.n))+'</s><i>'+line(rv(r0,k,m.n))+'</i></span>'}).join('')+'</u></div>'}
 /* a day with nothing on the tape: what moved the line last, and when the tape runs next */
 /* the first kickoff on the day of t, 0 when that day has no game. The recorder also takes a reading whenever the Rundown reports
    something, and on a game day that can be hours before kickoff (Sunday of Week 14, 2026: 8:43 AM). Such a reading is no part of the day's
@@ -982,7 +993,8 @@ function tape(cls,title,sub,k,rows,ft,o){o=o||{};
   h+=wk?pastRow(k,men,now,all)+'<div class="tp-mv k0"><time>'+DAYN[new Date(wk.ws).getDay()].slice(0,3)+'</time><p>Where the odds stood when the week began.</p><u>'+
     men.map(function(m){return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b><i>'+line(m.o0)+'</i></span>'}).join('')+'</u></div>':
    '<div class="tp-mv k0"><time>'+hhmm(R[0].t)+'</time><p>'+(k0&&R[0].t>=k0-6e4&&R[0].t-k0<6e5?'Where the odds stood at kickoff.':'Where the odds stood at the day’s first check.')+'</p><u>'+
-   men.map(function(m){return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b><i>'+line(rv(R[0],k,m.n))+'</i></span>'}).join('')+'</u></div>'}
+   men.map(function(m){return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b><i>'+line(rv(R[0],k,m.n))+'</i></span>'}).join('')+'</u></div>'+
+   (k0&&R[0].t>=k0-6e4&&R[0].t-k0<6e5?preRow(k,men,R[0],all):'')}
  SH[k]={t:title,sub:sub,who:who,sure:o.sure||'',px:hm.px,s:s,VW:VW,sm:sm,fx:xn+(sm?20:24),alt:title+': '+men.map(function(m){return m.n+' '+m.px}).join(', '),men:men.map(function(m){return{n:m.n,c:m.c,ly:m.ly}})};
  return wrap('<div class="tp-pp"><div class="tp-ch"><svg viewBox="0 0 '+VW+' '+VH+'"'+(sm?' class="sm"':'')+' role="img" aria-label="'+
   esc(title+' today: '+men.map(function(m){return m.n+' '+m.px}).join(', '))+'">'+s+'</svg>'+f+'</div>'+shb+'<div class="tp-lg">'+h+'</div></div>'+

@@ -107,6 +107,14 @@ kickoff. Live tracking leaves earlier readings off (`R` in `tape()`), so its pap
 reading from the last reading of an earlier day and says "Lineup and projection changes moved the odds before today's
 games. The first kickoff is 12:00.", or "Nothing has moved these odds since Thursday." `tape.py` did not change.
 
+**What moved the odds before kickoff, said during the games** (2026-12-13, 12:45 PM). Twenty minutes into the noon games the
+bib card had one row, the kickoff row, while the six seed cards had four to eight. Two causes. The bib had made its big move
+before kickoff (Sko -340 to -570: a starter listed out stayed in his lineup), and live tracking leaves those readings off. And
+`moved()` gives a row only to a Rundown item about a man in the race or his opponent that moves a price a full point; in a
+two-man race at long odds most items move it less. `preRow()` adds one row under the kickoff row during live tracking: "Lineup
+and projection changes moved the odds before today's games.", with each man whose price changed, from the last reading of an
+earlier day to the kickoff reading. `moved()` and `tape.py` did not change.
+
 **The top of the page, and a picture to text** (2026-12-12, late; his words: "you can make the decision. I want the league
 members to be sending to their other friends like holy shit look how cool this is. whatever you think makes this page do
 that"). Four things came of it. None is his wording; all four were decided here and shown to him as pictures.

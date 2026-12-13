@@ -572,6 +572,13 @@ for need in ('function kick0(t){', 'kd=kick0(now),R=all.filter(', 'var k0=kd;',
              "var kf=lt?kick0(lt):0,pre=!!kf&&lt<kf-6e4,bf=pre?old.filter(function(r){return !sameDay(r.t,lt)}):[];if(bf.length)open=bf[bf.length-1];",
              "'Lineup and projection changes moved the odds before '", "'Nothing has moved these odds since '"):
     assert need in watch, 'a reading from before kickoff counts as part of the day\'s games again: %r' % need
+# Live tracking leaves the readings from before kickoff off its paper, so the list under a graph had no row for what moved the odds
+# before the games. On Sunday 2026-12-13 the bib went from -340 to -570 before kickoff and its card said nothing (Tanner, 12:25 PM: "The
+# only card not saying anything about the 'why' is the bib"). A row under the kickoff row now says it, measured as the quiet line measures it
+for need in ('function preRow(k,men,r0,all){var bf=all.filter(function(r){return r.t<r0.t&&!sameDay(r.t,r0.t)})',
+             "(k0&&R[0].t>=k0-6e4&&R[0].t-k0<6e5?preRow(k,men,R[0],all):'')",
+             "<p>Lineup and projection changes moved the odds before today\u2019s '+(cnt>1?'games':'game')+'.</p>"):
+    assert need in watch, 'live tracking no longer says what moved the odds before kickoff: %r' % need
 # ---- and what that night did to each race, a sentence a card (Tanner, 2026-12-12: "since we know what moved the Thursday odds in
 # general can we state that in each card"). The sentences are in PAST.why. Their numbers were checked against the model's own runs
 # when they were written (the README says how); what can be held here is their shape and that they name owners the readings know
