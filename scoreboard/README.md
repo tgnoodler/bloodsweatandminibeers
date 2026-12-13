@@ -15,6 +15,7 @@ those two files on every run, so they cannot be fixed in place from here.
 | `scoreboard/wire.json` | The Rundown: touchdowns, zeros, Ices, lead changes | `live.py` |
 | `scoreboard/status.json` | Ice count and warnings for the page's top bar | `live.py` |
 | `scoreboard/state.json` | The engine's memory between runs | `live.py` |
+| `scoreboard/tape.json` | The prices of the caddy suit, the last playoff seat and the 1 seed to the 5 seed through a game day, for the tapes on the Bib & Bubble Watch page (regular season only) | `live.py`, through `tape.py` |
 | `scoreboard/latest.json` | Whether the weekly report picture is ready | `build.py` |
 | `/report.html` | The Weekly Report page, on the newest card | `report.py` |
 | `recap/wkN.html`, `.png` | The week's report card, if the home build has not drawn it five hours after the last kickoff | `report.py` |
@@ -45,7 +46,7 @@ those two files on every run, so they cannot be fixed in place from here.
 
 `engine.py` holds the rules and makes no network calls. `test_engine.py` replays a made-up game day through it:
 `python3 scoreboard/test_engine.py`. `test_build.py` checks what `build.py` puts back on a rebuilt home page:
-`python3 scoreboard/test_build.py`.
+`python3 scoreboard/test_build.py`. `test_tape.py` checks the price recorder, `tape.py`: `python3 scoreboard/test_tape.py`.
 
 ## The rules the engine applies
 
@@ -76,8 +77,8 @@ back to the line's own sentence.
 
 ## Bib & Bubble Watch
 
-`watch.html`, at the top of the site, is the playoff bracket as it would be seeded this minute, the owners who can
-still take a seat, and the owner who is wearing the bib. It is one file, written by hand, and nothing in the build
+`watch.html`, at the top of the site, is seven tapes (who wears the caddy suit, who gets the last playoff seat, who finishes in each seed from 1 to 5)
+over the playoff bracket as it would be seeded this minute. It is one file, written by hand, and nothing in the build
 makes it: it carries the site's bar, the service-worker tag and `loading=` on its pictures already, so `navbar.py`,
 `repoint()` and `imgout.py` pass over it. The one thing the build does change is the bar itself, which `navbar.py`
 restamps here as on every page when its `VER` is bumped (bar5 on 2026-12-06, when the page joined the bar across
@@ -85,6 +86,68 @@ the top, second after the Scoreboard). Readers reach it from that bar and from t
 written `decoding="sync"`: the page writes new picture tags on every redraw, and Safari's engine can paint a loaded
 photo as an empty box until it has decoded the file when the tag says `async` or says nothing. Chrome never shows
 that, so a picture taken in Chrome is no proof for an iPhone.
+
+**The tapes** (since 2026-12-12; for one day before that the two races were sportsbook boards). Until the regular
+season is settled the page opens on two odds graphs, one a race. The code calls each one a tape, because the first
+drawing was a chart recorder with paper and pens. That look was dropped the same day. The two graphs
+now sit in one band of their own, *End of Season Odds Tracker* (his name for it, 2026-12-12: "let's change the name
+to End of Season Odds Tracker"; it was first headed *The Odds Machine*), drawn like a betting app: black, dark cards, bold white type and
+every price green in a cell of its own. No sportsbook's name, logo or mark is used, because the site is public. The
+graph itself did not change. On the page the number is always called odds, never a price or a line; the code and
+these notes still say price and line. *The caddy suit* prices the man who is last and
+every other man who can still finish there and is not under 1%, the likeliest first. *The 6 seed* is the last playoff seat. Until the evening of
+2026-12-12 that was a race of its own, priced on getting in at all; now it is priced like every other seed (see
+*A card for every seed* below). A price
+is the page's own percentage written as a sportsbook line with no juice (`line()`: 75% is -300, 25% is +300, rounded
+to 5 under 500, then 10, 50 and 100, and never past 19900). A man locked into last reads LOCK.
+
+A tape is today and nothing older. It runs from the day's first reading, or from two hours back if that is
+longer, to now, which is always under the pens at the right edge. Each man has a line in his own ink, drawn in steps
+because a price holds until a reading changes it, and at its end a dot, his face, his name and his price in a cell. Under the chart,
+*What moved the odds* lists the Rundown items that moved the race, newest first, each with the old price struck through
+beside the new one. The five newest show; the rest wait behind a line that opens (a `<details>` whose open state is
+kept in `OPENED`, the owner cards' own memory, so it stays open through a redraw). The list ends on where the odds
+stood at kickoff. On a day with no reading the lines lie flat and the list says what moved the race
+last and when the odds move next. Under the rows is the sentence for what each man needs. A man's ink is set by
+where he stood when the week began, so it does not change hands with the lead.
+
+The page can only price the moment it is looking at, so the cloud watch writes the prices down as the day goes.
+`tape.py`, called by `live.py` once a pass inside a `try` of its own so that it can never cost the Rundown a pass,
+takes a reading whenever the Rundown reports something (one for the pass before and one for that pass, so the move
+between the two is that item's) and every five minutes while a game is on. A reading is `watch/ref.py --quick`, the
+model's Python copy giving the same counts as the page, run off to the side on the feeds as they stood. It is kept
+in `scoreboard/tape.json` as each owner's count of last places and of finishes in each playoff seed, with the `t` of every Rundown item first
+seen on that pass. The page reads `tape.json` and `wire.json` twice a minute while a game is on, joins them by those
+stamps, and ends every line on its own live figure. An item is credited with a move only if it is a score (a
+touchdown, a lead change, a swing and the like, never an Ice warning), only if it is about a man still in that race or
+the man he is playing, only if a price moved by a point or more, and only if the reading before it is fresh: two
+minutes old at most, counting from `u`, the last moment a reading is known to have held. A row carries one Rundown
+line, the likeliest cause of that man's move. 
+
+**A card for every seed** (since 2026-12-12). Under the caddy suit is a card for each playoff seed, the 1 seed to
+the 6 seed (`SLOTS` in both copies of the model, the same as `SEATS`). A seed card prices every man on his chance of
+finishing in exactly that seed (`sd` in the counts, `s1` to `s6` on the page and in a reading), shows the men at 0.5%
+or better, six at most, and prints one line under its graph: the nearest score swing that changes who sits there
+(`flips.sd`), or that no one owner's score does. One man can be the favorite on two cards. The 6 seed is the last
+playoff seat. For a few hours it had a card of its own, *The last playoff seat*, priced on getting in at all;
+Tanner's word on seeing it was "the last playoff seat should be the 6 seed right?", so it is a seed card like the
+others. A man who is playing well can therefore see his odds on this card get longer, because he is climbing out of
+6th. Under its graph `seatNote()` says the 6 seed is the last playoff seat, names who has clinched a seat and gives
+every other man's chance of getting in, which is where the page still answers who makes the playoffs. Every card is
+a `<details>` whose head names the **Favorite** (the likeliest man on it, with his odds) or reads **Settled** with
+the man it is settled on. Settled is arithmetic and never the model's opinion: `sure[i]` is the man who finishes in
+place `i` whatever is left to play (every other man is certain to finish above him or certain to finish below him);
+the suit is settled on `sure[11]` and a seed on its own place. The suit and the 6 seed start open and the other
+seeds start shut; what the reader opens or shuts is kept in `OPENED` under `card:<key>`, and the two buttons over
+the cards, *Expand all* and *Collapse all*, set every card at once. The cards sit in two halves (the suit and seeds
+1 to 3, then seeds 4 to 6): one under the other on a phone, side by side on a wide screen. `ref.py` writes the same
+boards and heads (`board.seeds`, `board.head`, and `board.clinched` and `board.hunt` for the sentences under the
+6 seed) and `check.js` compares them, with the order of the cards. `tape.json` is version 3: a reading is last
+places and the six seeds, which add up to an owner's playoff seats, and a tape in an older shape is not carried on.
+
+Once the season is settled the
+tapes give way to the final seeds and a card naming the man in the suit. The tapes add nothing to the model: they
+are drawn from the same percentages as the rest of the page.
 
 **The bracket.** The six seeds are drawn as the bracket they would play: the two first-round games (4 v 5 and
 3 v 6, Week 15), the semifinals, where the 1 seed meets the winner of 4 v 5 and the 2 seed the winner of 3 v 6
@@ -113,7 +176,7 @@ looks again every 20 to 60 seconds, and stops while the tab is hidden.
   little toward the league's. The random numbers come from a fixed seed, so every reader with the same scores sees
   the same percentages. The arrows compare them with the same run made from the week's opening projections.
 - **Clinched, out, locked in.** Said only when it is arithmetic: no run of results could change it.
-- **The sentences.** "Closest call" and the lines under each owner come from moving one owner's projection at a time,
+- **The sentences.** The lines under each tape and on a man's card come from moving one owner's projection at a time,
   a tenth of a point a step, until the six or the bib changes hands. Each such flip also records which of his own
   two results changed on that very step (`at`), so a sentence about a line one owner holds for another can say what
   the points do: "If Ethan finds 51.1 to beat Craig, the bib moves to Craig."
@@ -147,8 +210,12 @@ makes the other moments of a week from it (before kickoff, final, records behind
 writes `ref.json` for each. Serve the repo from its top folder, open
 `watch.html#fx=scoreboard/watch/fixtures/a` (the page then reads that folder instead of the live feeds), load
 `watch/check.js` and run `bbwCheck()`: it lists every number where the page and the Python copy differ, and the list
-should be empty. `test_build.py` checks the rest: the bar, the photos (the Scoreboard's own, one per owner), and that
-both copies carry the same constants. A change to the model goes in both copies.
+should be empty. It compares the two races and the five seed cards as well: the men on each tape, their order, their lines and their opening
+lines, which `ref.py` works out for itself (`board` in `ref.json`). `test_build.py` checks the rest: the bar, the photos (the Scoreboard's own, one per owner), and that
+both copies carry the same constants. A change to the model goes in both copies. `test_tape.py` checks the recorder:
+that `--quick` gives the same counts as the full run, which passes get a reading, and that a model run that hangs or
+fails cannot stop the watch. A folder that also holds a `tape.json` (with `"now"`, the moment to draw it at) and a
+`wire.json` rehearses a game day on the tapes.
 
 **Not done yet.** From Week 15 the page shows the final seeds from Sleeper's records. If Sleeper adds playoff games
 to those records, the seeds would move; check it when the playoffs start.

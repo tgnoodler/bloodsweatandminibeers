@@ -370,5 +370,64 @@ for need in ('<div class="tree"><svg viewBox="0 0 100 352"', "tbd('wa','Winner',
     assert need in watch, 'the watch page lost its bracket: %r' % need
 assert '/league/\'+WK.league+\'/rosters' in watch and '/league/\'+WK.league+\'/matchups/' in watch, 'the watch page should read rosters and matchups'
 assert not re.search(r"/v1/league/'\+WK\.league(?!\+'/(rosters|matchups/))", watch), 'the watch page must never ask Sleeper for the league file itself'
-print('the watch page carries the bar, the Scoreboard\'s photos, the owner cards and the same model as its Python copy')
+# the tapes: the caddy suit and the playoff seeds, each man priced as a sportsbook line at the fair price. The
+# arithmetic is written twice (line() in the page, line() in ref.py), so the two are held to the same answer for every
+# chance from 0.0% to 100.0% here; watch/check.js then compares the two races as the page draws them with ref.py's
+import math
+assert '<div class="om-h"><b>End of Season Odds Tracker</b>' in watch and 'Odds Machine' not in watch, \
+    'the odds band is headed End of Season Odds Tracker, his name for it'
+for need in ('function suit(shown){', 'function seatNote(shown){', "return tape('suit','The caddy suit','odds to wear it','bib',out,'',{open:true,sure:M.sure[N-1]})}",
+             'function tape(cls,title,sub,k,rows,ft,o){', 'function moved(k,men,R){', 'function lull(k,men,now,all){', "BODY.querySelectorAll('[data-k]')"):
+    assert need in watch, 'the watch page lost its tapes: %r' % need
+# a card for every playoff seed (the last of them is the last playoff seat, and says so under its graph), a head on every card that says Favorite or Settled and names the man, and two buttons
+# that open or shut them all. The page and its Python copy price the same number of seeds, and the recorder writes them under the
+# keys the page reads (s1 is the 1 seed)
+for need in ('function seedCard(j,shown){', "t=['The '+SEATS+' seed is the last playoff seat.']", "'Chance of getting in: '", "{open:last,sure:sure,", 'function seedSay(j,rows){', 'function saySeed(f,j){', "return tape('sd','The '+(j+1)+' seed','odds to finish '+ord(j+1),k,",
+             "'<em>'+(o.sure?'Settled':'Favorite')+'</em>'", '<details class="tp \'+cls+\'" data-c="\'+key+\'"', "if(!M.settled){su=suit(shown);for(var sj=0;sj<SLOTS;sj++){if(sj<Math.ceil(SLOTS/2))sda+=seedCard(sj,shown);else sdb+=seedCard(sj,shown)}}",
+             '<button type="button" data-all="1">Expand all</button><button type="button" data-all="0">Collapse all</button>', "BODY.querySelectorAll('details.tp')",
+             "all=readings().filter(function(r){return r[k]})", "p[n]['s'+(j+1)]=100*now.sd[j*N+i]/RUNS"):
+    assert need in watch, 'the watch page lost its seed cards, their heads or the two buttons: %r' % need
+assert 'var SLOTS=SEATS;' in watch and re.search(r'^SLOTS = SEATS  #', ref, flags=re.M), 'the page and its Python copy no longer price the same seeds'
+assert "'seat'" not in watch and "board['seat']" not in ref and "'hunt': [[n, said(pct(now, 'po', n))] for n in hunt]" in ref, 'the last playoff seat is the 6 seed: it has no card or board of its own'
+# what the tapes read: the readings the cloud watch writes down (tape.py) and the Rundown, both files of this site,
+# and nothing else. The page still asks for six things in all, through one fetch
+assert "tape:function(){return (FX||'scoreboard')+'/tape.json'},wire:function(){return (FX||'scoreboard')+'/wire.json'}" in watch, 'the tapes no longer read scoreboard/tape.json and scoreboard/wire.json'
+assert sorted(set(re.findall(r'\bU\.(\w+)\(', watch))) == ['ms', 'rosters', 'scores', 'tape', 'week', 'wire'], 'the watch page asks for something this test does not know'
+own = max(re.findall(r'<script>(.*?)</script>', watch, flags=re.S), key=len)      # the page's own script; the bar across the top has one of its own
+assert len(re.findall(r'\bfetch\(', own)) == 1 and 'XMLHttpRequest' not in watch, 'the watch page has a second way of asking for things'
+# the page and the recorder agree on the shape of a reading: counts by owner out of "n" runs, and the stamps of the Rundown items
+tape_py = open(os.path.join(top, 'scoreboard', 'tape.py')).read()
+assert "write_json(self.path, {'v': V, 'week': self.week, 'n': self.n, 'r': self.r})" in tape_py and "rd = {'t': j['t'], 'bib': " in tape_py and "rd['ev'] = j['ev']" in tape_py, 'tape.py writes a reading this test does not know'
+assert "rd['s%d' % (i + 1)] = {k: int(v) for k, v in c.items() if v}" in tape_py and "'sd': q['sd']}" in ref, 'the recorder no longer writes the seeds as s1, s2 and so on'
+assert "'po'" not in tape_py and 'V = 3 ' in tape_py, 'a reading is last places and the six seeds, in the shape numbered 3'
+for need in ("function rv(r,k,n){return 100*((r[k]||{})[n]||0)/TP.n}", "TP&&TP.week===M.week&&TP.n>0&&TP.r&&TP.r.length", "WR.ev.forEach(function(e){if(e&&e.t)by[e.t]=e})", "r.ev.map(function(t){return by[t]})",
+             "tape('suit','The caddy suit','odds to wear it','bib'", "tape('sd','The '+(j+1)+' seed','odds to finish '+ord(j+1),k,"):
+    assert need in watch, 'the watch page no longer reads a reading the way tape.py writes it: %r' % need
+live_py = open(os.path.join(top, 'scoreboard', 'live.py')).read()
+assert "tape.Tape(HERE + 'tape.json', W['week'], get) if tape and W['week'] <= tape.REG else None" in live_py, 'the watch no longer keeps the tape, or keeps it into the playoffs'
+# which Rundown items the page will lay a price move on: scores only, each a kind the engine really writes, and never
+# an Ice item, which changes no score
+moves = [x.split(':')[0] for x in re.search(r"var MOVES=\{([^}]*)\};", watch).group(1).split(',')]
+written = set(re.findall(r"\badd\('(\w+)'", open(os.path.join(top, 'scoreboard', 'engine.py')).read()))
+assert {'td', 'lead', 'swing'} <= set(moves) <= written, 'the tapes credit a kind of Rundown item the engine does not write: %r' % sorted(set(moves) - written)
+assert not set(moves) & {'watch', 'warning', 'confirmed', 'averted', 'injury'}, 'an Ice item moves no price'
+assert "if(!r.ev||r.t-(b.u||b.t)>12e4)continue" in watch and "last['u'] = j['t']" in tape_py, 'the tapes no longer tell a fresh reading from a stale one'
+m = re.search(r"function line\(p\)\{var f=Math\.min\(([\d.]+),Math\.max\(([\d.]+),p\)\)/100,fav=f>=\.5,v=fav\?100\*f/\(1-f\):100\*\(1-f\)/f,"
+              r"st=v<(\d+)\?(\d+):v<(\d+)\?(\d+):v<(\d+)\?(\d+):(\d+);v=Math\.round\(v/st\)\*st;return v<=100\?'EVEN':\(fav\?'\u2212':'\+'\)\+v\}", watch)
+assert m, 'the watch page\'s line() is not the one this test knows: change it here and in scoreboard/watch/ref.py together'
+top_, bot_, a1, s1, a2, s2, a3, s3, s4 = [float(x) for x in m.groups()]
+def jsline(p):
+    f = min(top_, max(bot_, p)) / 100; fav = f >= .5
+    v = 100 * f / (1 - f) if fav else 100 * (1 - f) / f
+    st = s1 if v < a1 else s2 if v < a2 else s3 if v < a3 else s4
+    v = int(math.floor(v / st + .5) * st)
+    return 'EVEN' if v <= 100 else ('\u2212' if fav else '+') + str(v)
+ns = {'math': math}
+exec(re.search(r'^def line\(p\):\n(?:    .*\n)+', ref, flags=re.M).group(0), ns)
+for i in range(1001):
+    assert jsline(i / 10.0) == ns['line'](i / 10.0), 'the page and ref.py price %.1f%% differently: %s against %s' % (i / 10.0, jsline(i / 10.0), ns['line'](i / 10.0))
+assert [ns['line'](x) for x in (75, 25, 76.49, 50, 100, 0)] == ['\u2212300', '+300', '\u2212325', 'EVEN', '\u221219900', '+19900'], 'line() changed its answers'
+assert '75% is \\u2212300 and 25% is +300' in watch, 'the example in the page\'s own note is not what line() gives'
+assert "'board': board" in ref and "R.board" in open(os.path.join(top, 'scoreboard', 'watch', 'check.js')).read(), 'the boards are no longer compared with the Python copy'
+print('the watch page carries the bar, the Scoreboard\'s photos, the owner cards, the tapes and the same model as its Python copy')
 print('\nall build checks passed')

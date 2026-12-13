@@ -6,7 +6,8 @@ computer pushes a build. GitHub starts scheduled runs hours late, so a run that 
 stays up and carries the watch itself: it naps until game time, then every 20 seconds reads the NFL scores, the
 league's lineups and Sleeper's player stats, hands them to the engine, and commits the Rundown
 (scoreboard/wire.json), the Ice status (scoreboard/status.json) and its own memory (scoreboard/state.json) whenever
-they change. Near GitHub's six-hour limit it starts its own replacement, checks that it is really running, and steps
+they change. As it goes it also writes down the Bib & Bubble Watch page's two prices (scoreboard/tape.json, see
+tape.py). Near GitHub's six-hour limit it starts its own replacement, checks that it is really running, and steps
 aside; if the replacement does not come up it keeps the watch and keeps trying.
 Only the oldest run keeps the watch; any other steps aside. A run that GitHub has taken and then left sitting in its
 queue is not counted as one. With nothing within 16 hours it makes one pass and stops.
@@ -18,6 +19,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build, color, radar
 from engine import Engine
 from sleeper import game_states, get, now_ms, read_json, write_json
+try:
+    import tape
+except Exception as e:                  # the tape is an extra for the Bib & Bubble Watch page: the watch runs without it
+    tape = None
+    print('tape unavailable:', repr(e))
 
 HERE = 'scoreboard/'
 FILES = [HERE + 'wire.json', HERE + 'status.json', HERE + 'state.json']
@@ -189,6 +195,18 @@ def publish(paths, msg, push=True):
     return False
 
 
+def open_tape(W, old=None):
+    """The tape of the Bib & Bubble Watch page's two races for this week (tape.py), or None: there are no races to
+    price after the regular season, and a tape that cannot be opened is done without."""
+    try:
+        if old is not None:
+            old.close(0)
+        return tape.Tape(HERE + 'tape.json', W['week'], get) if tape and W['week'] <= tape.REG else None
+    except Exception as e:
+        print('tape skipped:', repr(e))
+        return None
+
+
 def strip(d, *keys):
     return {k: v for k, v in (d or {}).items() if k not in keys}
 
@@ -216,7 +234,7 @@ def main():
     if not takeover and older_copy_running():
         print('an older run is already watching; nothing to do'); return
     injury = lambda pid: get('/v1/players/nfl/' + pid, tries=1)
-    E, W, season, ahead = None, {}, None, []
+    E, W, season, ahead, T = None, {}, None, [], None
     last_live = last_build = last_guard = last_push = last_radar = 0     # so whatever the first pass finds is published straight away
     passes, handover_at, why = 0, MAX_RUN, 'starting'
     while True:
@@ -231,6 +249,7 @@ def main():
                     W, season = W2, W2['season']
                     E = Engine(W['week'], W, read_json(HERE + 'state.json'), read_json(HERE + 'wire.json'))
                     print('watching week', E.week)
+                    T = open_tape(W, T)
                 elif E is not None and W2.get('week') == E.week:
                     W = W2
                     E.W = W
@@ -278,6 +297,11 @@ def main():
                     write_json(HERE + 'status.json', E.status)
                 if strip(E.s, 'last') != strip(read_json(HERE + 'state.json'), 'last'):
                     write_json(HERE + 'state.json', E.s)
+                if T is not None:
+                    try:                            # the prices as they stand, for the watch page's tape
+                        T.note(now, W, ms, sc, new, live)
+                    except Exception as e:          # an extra: it never costs the Rundown a pass
+                        print('tape skipped:', repr(e))
                 passes += 1
                 if beat(now, live, E):                      # nothing new to report: prove we are still watching
                     print(time.strftime('%H:%M:%S'), 'still watching:', sum(1 for g in games if g['st'] == 1), 'live,', len(E.ev), 'entries')
@@ -308,6 +332,11 @@ def main():
             if older_copy_running(started_only=True):
                 print('an older run is watching; stepping aside'); break
         time.sleep(nap)
+    if T is not None:
+        try:
+            T.close()                               # a reading that is nearly back is waited for; the rest is let go
+        except Exception as e:
+            print('tape skipped:', repr(e))
     if E is not None:
         write_json(HERE + 'state.json', E.s)        # leave the clock where the next copy can pick it up
         if not stay:                                # the games are over: one last look at the pages and the report card
