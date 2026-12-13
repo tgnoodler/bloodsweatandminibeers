@@ -669,5 +669,29 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 12:41",
+"clock": "12:41 PM",
+"kind": "cleared",
+"owner": "Ian",
+"id": "12519",
+"player": "Luther Burden III",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-13 12:41",
+"clock": "12:41 PM",
+"kind": "cleared",
+"owner": "PJ",
+"id": "8146",
+"player": "Garrett Wilson",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
