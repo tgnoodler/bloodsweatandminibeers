@@ -606,5 +606,56 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 12:35",
+"clock": "12:35 PM",
+"kind": "adv",
+"owner": "PJ",
+"id": "2449",
+"player": "Stefon Diggs",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-13 12:35",
+"clock": "12:35 PM",
+"kind": "adv",
+"owner": "Sko",
+"id": "7525",
+"player": "DeVonta Smith",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-13 12:35",
+"clock": "12:35 PM",
+"kind": "adv",
+"owner": "Pelan",
+"id": "11628",
+"player": "Marvin Harrison Jr.",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-13 12:35",
+"clock": "12:35 PM",
+"kind": "cleared",
+"owner": "Ian",
+"id": "7526",
+"player": "Jaylen Waddle",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
