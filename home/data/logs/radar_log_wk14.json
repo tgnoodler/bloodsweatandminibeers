@@ -582,5 +582,29 @@
 "win": "SUN NOON",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-12-13 12:33",
+"clock": "12:33 PM",
+"kind": "cleared",
+"owner": "Ty",
+"id": "5995",
+"player": "Justice Hill",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-13 12:33",
+"clock": "12:33 PM",
+"kind": "cleared",
+"owner": "Ethan",
+"id": "11539",
+"player": "Jake Bates",
+"pos": "K",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
