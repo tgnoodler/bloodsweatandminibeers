@@ -769,5 +769,29 @@
 "win": "SUN NOON",
 "game": "Q2 7:31",
 "empty": false
+},
+{
+"time": "2026-12-13 13:04",
+"clock": "1:04 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "8112",
+"player": "Drake London",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-13 13:04",
+"clock": "1:04 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "12514",
+"player": "Emeka Egbuka",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
