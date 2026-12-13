@@ -1161,5 +1161,17 @@
 "win": "SUN 3PM",
 "game": "Q2 8:15",
 "empty": false
+},
+{
+"time": "2026-12-13 16:26",
+"clock": "4:26 PM",
+"kind": "cleared",
+"owner": "Pelan",
+"id": "12718",
+"player": "Konata Mumpfield",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
