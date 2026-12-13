@@ -309,6 +309,28 @@ if not settled:
 assert not wrong, wrong
 
 # ---- the odds boards: who is on each, in what order, and on what line (the page's line(), suit() and seat()) ----
+def favorites(sure, order, chance, slots):
+    """The favourite of each seed, the 1 seed first, where no man is the favourite for two. chance(j, n) is owner n's chance in
+    percent of finishing in seed j + 1. Every open seed is paired with every man who can finish there (1 play in 200 or more) and
+    the pairs are taken with the best chance first; a tie goes to the higher seed, then to the man higher in the standings. A pair
+    is taken if its seed and its man are both free and every other open seed could still be given a man of its own (fits), so no
+    seed is left with nobody. A settled seed is its man's. If the seeds cannot all be given a man (they always can) the look
+    ahead is dropped and a seed may come back None. The page's favs()."""
+    fav = [sure[j] for j in range(slots)]
+    took = set(n for n in fav if n)
+    left = [j for j in range(slots) if not fav[j]]
+    pairs = sorted(((chance(j, n), j, i, n) for j in left for i, n in enumerate(order) if n not in took and chance(j, n) >= .5),
+                   key=lambda p: (-p[0], p[1], p[2]))
+    def fits(seeds, used):
+        if not seeds: return True
+        return any(fits(seeds[1:], used | {p[3]}) for p in pairs if p[1] == seeds[0] and p[3] not in used)
+    strict = fits(left, took)
+    for v, j, i, n in pairs:
+        if fav[j] or n in took: continue
+        if not strict or fits([k for k in left if k != j and not fav[k]], took | {n}):
+            fav[j] = n; took.add(n)
+    return fav
+
 def line(p):
     """A chance in percent as a sportsbook line at the fair price, no juice: 75% is -300 and 25% is +300."""
     f = min(99.5, max(.5, p)) / 100
@@ -341,10 +363,22 @@ if not settled:
         men = sorted((n for n in order if sdp(now, j, n) >= .5), key=lambda n: (-sdp(now, j, n), at(n)))[:6]
         return [[n, line(sdp(now, j, n)), line(sdp(pre, j, n)) if started and pre else None] for n in men]
     board['seeds'] = [seed(j) for j in range(SLOTS)]
-    # the head of every card: the favourite and his line, or the man the card is settled on (sure[]: arithmetic, never the model's opinion)
-    head = {}
+    # the head of every card: the favourite and his line, or the man the card is settled on (sure[]: arithmetic, never the model's opinion).
+    # No man is the favourite for two seeds (favorites(), the page's favs()). bump: for a seed whose favourite is not the man with
+    # its shortest odds, the men above him on that card and the seed each of them is the favourite for; the page says so in the
+    # card's first line
+    fav = favorites(sure, order, lambda j, n: sdp(now, j, n), SLOTS)
+    head, bump = {}, {}
     for j in range(SLOTS):
-        head['s%d' % (j + 1)] = ['Settled', sure[j], None] if sure[j] else ['Favorite'] + board['seeds'][j][0][:2]
+        k = 's%d' % (j + 1)
+        if sure[j]:
+            head[k] = ['Settled', sure[j], None]; continue
+        rows = board['seeds'][j]; on = [r[0] for r in rows]
+        f = fav[j] if fav[j] in on else on[0]
+        head[k] = ['Favorite'] + rows[on.index(f)][:2]
+        up = [[n, fav.index(n) + 1] for n in on[:on.index(f)] if n in fav]
+        if up: bump[k] = up
+    board['bump'] = bump
     head['bib'] = ['Settled', board['suit'][0][0], None] if board['suit'][0][1] == 'LOCK' else ['Favorite'] + board['suit'][0][:2]
     board['head'] = head
 

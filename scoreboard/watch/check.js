@@ -47,6 +47,12 @@ if(!document.querySelector('.who')){
    headOf=function(k){var c=card(k),s=c&&c.querySelector('summary .tp-st em'),w=c&&c.querySelector('summary .tp-who b'),p=c&&c.querySelector('summary .tp-who i');return s&&w?[s.textContent,w.textContent,p?p.textContent:null]:null};
   (B.seeds||[]).forEach(function(want,j){var k='s'+(j+1),a=JSON.stringify(pens(k)),b=JSON.stringify(want.slice().sort());if(a!==b)bad.push('board '+k+': page '+a+' v '+b)});
   Object.keys(B.head||{}).forEach(function(k){var a=JSON.stringify(headOf(k)),b=JSON.stringify(B.head[k]);if(a!==b)bad.push('head '+k+': page '+a+' v '+b)});
+  /* no man heads two cards, and a card whose favourite is not the man with its shortest odds says why in its first line */
+  var hs=Object.keys(B.head||{}).map(function(k){return (headOf(k)||[])[1]}),dup=hs.filter(function(n,i){return n&&hs.indexOf(n)!==i});if(dup.length)bad.push('two cards name '+dup.join(', '));
+  if(!B.bump)bad.push('ref.json has no bump');
+  (B.seeds||[]).forEach(function(x,j){var k='s'+(j+1),c=card(k),li=c&&c.querySelector('.tp-s li'),first=li?li.textContent:'',bu=(B.bump||{})[k],
+   want=bu?al(bu.map(function(b){return b[0]+' is the favorite for the '+b[1]+' seed'}))+', so the favorite for the '+(j+1)+' seed is the next man, '+B.head[k][1]+'.':null;
+   if(want?first!==want:/is the next man, /.test(c?c.textContent:''))bad.push('bump '+k+': page '+JSON.stringify(first)+' v '+JSON.stringify(want))});
   var cards=[].map.call(document.querySelectorAll('details.tp'),function(d){return d.getAttribute('data-c')}).join(' '),want=['card:bib'].concat((B.seeds||[]).map(function(x,j){return 'card:s'+(j+1)})).join(' ');
   if(!B.seeds||!B.head||cards!==want)bad.push('cards: '+cards);
   var omt=(document.querySelector('.om')||{}).textContent||'',odd=/.{0,40}(undefined|NaN|null|Infinity).{0,40}/.exec(omt);if(odd)bad.push('odds tracker text: '+odd[0])}

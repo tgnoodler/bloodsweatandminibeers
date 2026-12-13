@@ -149,6 +149,22 @@ Once the season is settled the
 tapes give way to the final seeds and a card naming the man in the suit. The tapes add nothing to the model: they
 are drawn from the same percentages as the rest of the page.
 
+**No man is the favorite for two seeds** (2026-12-12, twenty minutes after the tracker went live; his words: "John T is the
+favorite for both the 4 and the 5 seed? it seems like these seedings aren't dynamic with each other?"). The odds were already
+tied together: every play of the season puts each man in one seed, so a man's chances across the seeds come out of one pot.
+What read as a fault was the head of each card, which named the man with the shortest odds on that card: John T was a hair
+ahead of Hayden for the 4 seed (41.2% to 39.2%) and for the 5 seed (37.6% to 34.7%), so two cards named him. The heads now
+come from one rule, `favs()` in the page and `favorites()` in `ref.py`. Every open seed is paired with every man who can finish
+there, and the pairs are taken with the shortest odds first; a tie goes to the higher seed, then to the man higher in the
+standings. A pair is taken if its seed and its man are both free and every other open seed could still be given a man of its
+own, so no seed is left with nobody. A settled seed is its man's. The odds on the cards are unchanged. A card whose favorite
+is not the man with its shortest odds says why in its first line ("John T is the favorite for the 4 seed, so the favorite for
+the 5 seed is the next man, Hayden."), and `check.js` holds the page to `ref.json`'s `head` and `bump` for it. Two simpler rules
+were not used. Calling the seeds from the 1 seed down names a man for the 4 seed when he is a hair ahead there and well ahead
+for the 5. Shortest odds first with no look ahead can leave a seed with nobody (`test_build.py` has the case). The bracket and
+the row of faces still show the standings as projected right now, which is a different question, so they can show two men the
+other way round from the cards.
+
 **The bracket.** The six seeds are drawn as the bracket they would play: the two first-round games (4 v 5 and
 3 v 6, Week 15), the semifinals, where the 1 seed meets the winner of 4 v 5 and the 2 seed the winner of 3 v 6
 (Week 16), and the title game (Week 17), which is for the jacket. That is the shape of Sleeper's own bracket for

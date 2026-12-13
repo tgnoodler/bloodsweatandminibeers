@@ -382,12 +382,44 @@ for need in ('function suit(shown){', 'function seatNote(shown){', "return tape(
 # a card for every playoff seed (the last of them is the last playoff seat, and says so under its graph), a head on every card that says Favorite or Settled and names the man, and two buttons
 # that open or shut them all. The page and its Python copy price the same number of seeds, and the recorder writes them under the
 # keys the page reads (s1 is the 1 seed)
-for need in ('function seedCard(j,shown){', "t=['The '+SEATS+' seed is the last playoff seat.']", "'Chance of getting in: '", "{open:last,sure:sure,", 'function seedSay(j,rows){', 'function saySeed(f,j){', "return tape('sd','The '+(j+1)+' seed','odds to finish '+ord(j+1),k,",
-             "'<em>'+(o.sure?'Settled':'Favorite')+'</em>'", '<details class="tp \'+cls+\'" data-c="\'+key+\'"', "if(!M.settled){su=suit(shown);for(var sj=0;sj<SLOTS;sj++){if(sj<Math.ceil(SLOTS/2))sda+=seedCard(sj,shown);else sdb+=seedCard(sj,shown)}}",
+for need in ('function seedCard(j,shown,fv){', 'function favs(){', "who=o.sure||o.fav||(men[0]?men[0].n:''),", "' seed is the next man, '+fav+'.'", "t=['The '+SEATS+' seed is the last playoff seat.']", "'Chance of getting in: '", "{open:last,sure:sure,", 'function seedSay(j,rows){', 'function saySeed(f,j){', "return tape('sd','The '+(j+1)+' seed','odds to finish '+ord(j+1),k,",
+             "'<em>'+(o.sure?'Settled':'Favorite')+'</em>'", '<details class="tp \'+cls+\'" data-c="\'+key+\'"', "if(!M.settled){su=suit(shown);var FV=favs();for(var sj=0;sj<SLOTS;sj++){if(sj<Math.ceil(SLOTS/2))sda+=seedCard(sj,shown,FV);else sdb+=seedCard(sj,shown,FV)}}",
              '<button type="button" data-all="1">Expand all</button><button type="button" data-all="0">Collapse all</button>', "BODY.querySelectorAll('details.tp')",
              "all=readings().filter(function(r){return r[k]})", "p[n]['s'+(j+1)]=100*now.sd[j*N+i]/RUNS"):
     assert need in watch, 'the watch page lost its seed cards, their heads or the two buttons: %r' % need
 assert 'var SLOTS=SEATS;' in watch and re.search(r'^SLOTS = SEATS  #', ref, flags=re.M), 'the page and its Python copy no longer price the same seeds'
+# No man is the favorite for two seeds. The rule is written twice (favs() in the page, favorites() in ref.py; watch/check.js holds the
+# two to the same heads on every rehearsal). Here the Python copy is held to the rule itself
+fv_ns = {}
+exec(re.search(r'^def favorites\(sure, order, chance, slots\):\n(?:    .*\n)+', ref, flags=re.M).group(0), fv_ns)
+def favs_of(table, order, sure=None):
+    slots = len(next(iter(table.values())))
+    return fv_ns['favorites'](sure or [None] * slots, order, lambda j, n: table.get(n, [0] * slots)[j], slots)
+# the night he asked: John T a hair ahead of Hayden for the 4 seed and for the 5. John T is the 4's, and the 5's is the next man
+night = {'Ian': [90.8, 9.2, 0, 0, 0, 0], 'Tanner': [9.2, 90.8, 0, 0, 0, 0], 'Brad': [0, 0, 82.2, 13.9, 3.9, 0], 'Hayden': [0, 0, 8.4, 39.2, 34.7, 16.2],
+         'John T': [0, 0, 9.4, 41.2, 37.6, 11.2], 'Pelan': [0, 0, 0, 4.6, 19.9, 42.7], 'Ty': [0, 0, 0, 1.0, 3.9, 20.6], 'PJ': [0, 0, 0, 0, 0, 9.3]}
+got = favs_of(night, ['Ian', 'Tanner', 'Brad', 'Hayden', 'John T', 'Pelan', 'Ty', 'PJ'])
+assert got == ['Ian', 'Tanner', 'Brad', 'John T', 'Hayden', 'Pelan'], got
+# a man a hair ahead for one seed and well ahead for the next is named for the one where his odds are shorter
+assert favs_of({'A': [36.0, 44.0], 'B': [35.9, 30.0], 'C': [28.1, 26.0]}, ['A', 'B', 'C']) == ['B', 'A']
+# a settled seed is its man's, and he is nobody else's favorite
+assert favs_of({'A': [100, 0, 0], 'B': [0, 55, 45], 'C': [0, 45, 55]}, ['A', 'B', 'C'], ['A', None, None]) == ['A', 'B', 'C']
+# a dead tie goes to the higher seed, then to the man higher in the standings, and nobody under 1 play in 200 is called
+assert favs_of({'A': [50, 50], 'B': [50, 50]}, ['A', 'B']) == ['A', 'B']
+assert favs_of({'A': [99.8, 0.2], 'B': [0.2, 99.8]}, ['A', 'B']) == ['A', 'B']
+# no seed is left with nobody. C finishes 1st or nowhere: A is 1st or 2nd, B is 2nd or 3rd. Shortest odds first with no look ahead
+# gives the 1 seed to A and the 3 seed to B, and the 2 seed, whose only men are A and B, to no one. The look ahead gives the 3 to D
+assert favs_of({'A': [50, 48, 0], 'B': [0, 48, 50], 'C': [50, 0, 0], 'D': [0, 0, 50]}, ['A', 'B', 'C', 'D']) == ['A', 'B', 'D']
+# and if the seeds cannot all be given a man, a seed says so (None) instead of naming a man twice
+assert favs_of({'A': [60, 40], 'B': [0.4, 0.3]}, ['A', 'B']) == ['A', None]
+for table, order in ((night, ['Ian', 'Tanner', 'Brad', 'Hayden', 'John T', 'Pelan', 'Ty', 'PJ']), ({'A': [36.0, 44.0], 'B': [35.9, 30.0], 'C': [28.1, 26.0]}, ['A', 'B', 'C']),
+                     ({'A': [50, 48, 0], 'B': [0, 48, 50], 'C': [50, 0, 0], 'D': [0, 0, 50]}, ['A', 'B', 'C', 'D'])):
+    f = favs_of(table, order)
+    assert None not in f and len(f) == len(set(f)), 'a man is the favorite for two seeds, or a seed has nobody: %r' % f
+assert "fav = favorites(sure, order, lambda j, n: sdp(now, j, n), SLOTS)" in ref and "board['bump'] = bump" in ref, 'ref.py no longer names the favorites by the rule'
+assert "bad.push('two cards name '" in open(os.path.join(top, 'scoreboard', 'watch', 'check.js')).read(), 'check.js no longer looks for a man on two cards'
+assert 'No man is the favorite for two seeds: ' in watch, 'the note under the page no longer says how a favorite is named'
+print('no man is the favorite for two seeds')
 assert "'seat'" not in watch and "board['seat']" not in ref and "'hunt': [[n, said(pct(now, 'po', n))] for n in hunt]" in ref, 'the last playoff seat is the 6 seed: it has no card or board of its own'
 # what the tapes read: the readings the cloud watch writes down (tape.py) and the Rundown, both files of this site,
 # and nothing else. The page still asks for six things in all, through one fetch

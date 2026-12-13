@@ -673,13 +673,34 @@ function seedSay(j,rows){var h=M.order[j],K='the '+(j+1)+' seed',live=M.useProj&
  else{g=M.rec[h].w-M.rec[r].w;t=g>0?h+' is '+many(g,'game')+' up on '+r+toPlay(h)+'.':g<0?h+' is '+many(-g,'game')+' back of '+r+toPlay(h)+'.':
   h+' and '+r+' are level at '+recS(h)+'. '+h+' is '+(M.rec[h].pf>=M.rec[r].pf?'ahead':'behind')+' by '+f1(M.rec[h].pf-M.rec[r].pf)+' points.'}
  return{n:h,say:esc(t)+esc(nextGame(h))}}
+/* the favourite of each seed. No man is the favourite for two seeds, or two cards name the same man (Tanner, 2026-12-12: "John T is the
+   favorite for both the 4 and the 5 seed?"). Every open seed is paired with every man who can finish there (1 play in 200 or more), and
+   the pairs are taken with the shortest odds first; a tie goes to the higher seed, then to the man higher in the standings. A pair is
+   taken if its seed and its man are both free and every other open seed could still be given a man of its own (fits()), so no seed is
+   left with nobody. A settled seed is its man's. The odds themselves are untouched: they were always one man's chances out of one pot.
+   If the seeds cannot all be given a man (they always can) the look ahead is dropped, a seed may come back null, and its card falls
+   back on its own shortest odds. scoreboard/watch/ref.py has the same rule as favorites() */
+function favs(){var O=M.order,P=M.p,took={},fv=[],open=[],pairs=[],j;
+ for(j=0;j<SLOTS;j++){fv.push(M.sure[j]||null);if(M.sure[j])took[M.sure[j]]=1;else open.push(j)}
+ open.forEach(function(j){O.forEach(function(n,i){var v=P[n]['s'+(j+1)];if(!took[n]&&v>=.5)pairs.push({j:j,n:n,i:i,v:v})})});
+ pairs.sort(function(a,b){return b.v-a.v||a.j-b.j||a.i-b.i});
+ function fits(left,used){if(!left.length)return true;var j=left[0],rest=left.slice(1);
+  return pairs.some(function(p){if(p.j!==j||used[p.n])return false;used[p.n]=1;var ok=fits(rest,used);delete used[p.n];return ok})}
+ var strict=fits(open,took);
+ pairs.forEach(function(p){if(fv[p.j]||took[p.n])return;took[p.n]=1;
+  if(!strict||fits(open.filter(function(j){return j!==p.j&&!fv[j]}),took))fv[p.j]=p.n;else delete took[p.n]});
+ return fv}
 /* the card for a seed. The last seed is the last playoff seat: its card starts open, and seatNote() goes under its graph */
-function seedCard(j,shown){var O=M.order,P=M.p,k='s'+(j+1),sure=M.sure[j],last=j===SEATS-1,
+function seedCard(j,shown,fv){var O=M.order,P=M.p,k='s'+(j+1),sure=M.sure[j],last=j===SEATS-1,
   all=sure?[]:O.filter(function(n){return P[n][k]>=.5}).sort(function(a,b){return P[b][k]-P[a][k]||O.indexOf(a)-O.indexOf(b)}),rows=all.slice(0,6),more=all.slice(6),
-  ft=more.length?['Also possible: '+andList(more.map(function(n){return n+' ('+pct(P[n][k])+')'}))+'.']:[];
+  ft=more.length?['Also possible: '+andList(more.map(function(n){return n+' ('+pct(P[n][k])+')'}))+'.']:[],
+  fav=!sure&&fv&&rows.indexOf(fv[j])>=0?fv[j]:rows[0],up=rows.slice(0,Math.max(0,rows.indexOf(fav))).filter(function(n){return fv.indexOf(n)>=0}),lines=[];
  if(last)ft.push(seatNote(shown));
+ /* the men whose odds here are shorter than the favourite's: each is the favourite for another seed, and the card says so before anything else */
+ if(up.length)lines.push({n:up[0],say:esc(andList(up.map(function(n){return n+' is the favorite for the '+(fv.indexOf(n)+1)+' seed'}))+', so the favorite for the '+(j+1)+' seed is the next man, '+fav+'.')});
+ if(!sure)lines.push(seedSay(j,rows));
  return tape('sd','The '+(j+1)+' seed','odds to finish '+ord(j+1),k,rows.map(function(n){return{n:n}}),ft.length?esc(ft.join(' ')):'',
-  {open:last,sure:sure,none:sure?esc(sure+' has clinched the '+(j+1)+' seed.'):'',lines:sure?[]:[seedSay(j,rows)]})}
+  {open:last,sure:sure,fav:fav,none:sure?esc(sure+' has clinched the '+(j+1)+' seed.'):'',lines:lines})}
 
 
 /* ---------- the tape: today's line for each race, and the Rundown items that moved it ---------- */
@@ -740,11 +761,12 @@ function tape(cls,title,sub,k,rows,ft,o){o=o||{};
   men=rows.map(function(r){var lock=k==='bib'&&M.flags[r.n].biblock,v0=P[r.n].o?P[r.n].o[k]:null;return{n:r.n,say:r.say,c:ink(r.n),v:P[r.n][k],px:lock?'LOCK':line(P[r.n][k]),op:M.started&&v0!=null&&!lock?line(v0):''}}),
   mv=R.length?moved(k,men,R):[],ck=function(n){var c='';men.forEach(function(m){if(m.n===n)c=m.c});return c};
  if(R.length)taped=true;
- /* the head: the title and the favourite with his odds, or the man the race is settled on. The card opens and shuts on it. What the reader
+ /* the head: the title and the favourite with his odds (o.fav where favs() names a man who is not the shortest odds on this card), or the man
+    the race is settled on. The card opens and shuts on it. What the reader
     chose is kept in OPENED through every redraw; until he chooses, the caddy suit and the last seed are open and the other seeds are shut */
- var key='card:'+k,isOpen=OPENED[key]!=null?OPENED[key]:!!o.open,who=o.sure||(men[0]?men[0].n:''),
+ var key='card:'+k,isOpen=OPENED[key]!=null?OPENED[key]:!!o.open,who=o.sure||o.fav||(men[0]?men[0].n:''),hm=men.filter(function(m){return m.n===who})[0]||men[0],
   head='<summary><span class="tp-pl"><b>'+title+'</b><span class="tp-st'+(o.sure?' set':'')+'">'+(who?'<em>'+(o.sure?'Settled':'Favorite')+'</em>':'')+'</span><span class="tp-sb">'+sub+'</span>'+
-   (who?'<span class="tp-who">'+img(who)+'<b>'+esc(who)+'</b>'+(o.sure?'':'<i data-k="hd:'+k+'">'+men[0].px+'</i>')+'</span>':'')+'</span></summary>',
+   (who?'<span class="tp-who">'+img(who)+'<b>'+esc(who)+'</b>'+(o.sure?'':'<i data-k="hd:'+k+'">'+hm.px+'</i>')+'</span>':'')+'</span></summary>',
   wrap=function(body){return '<details class="tp '+cls+'" data-c="'+key+'"'+(isOpen?' open':'')+'>'+head+body+'</details>'};
  if(!men.length)return wrap('<div class="tp-pp"><p class="tp-no">'+(o.none||'There is nothing left to decide here.')+'</p></div>'+(ft?'<p class="tp-ft">'+ft+'</p>':''));
  for(var p=0;p<=100;p+=10)s+='<line x1="'+L+'" x2="'+xn+'" y1="'+x1(Y(p))+'" y2="'+x1(Y(p))+'" class="g'+(p%50?'':p===50?' ev':' m')+'"/>';
@@ -802,7 +824,7 @@ function league(){
  function tbd(c,t,of){return '<div class="tbd t-'+c+'">'+t+(of?'<span>'+of+'</span>':'')+'</div>'}
  /* the caddy suit and the playoff seeds, each a tape, for as long as there is regular season left to play. They go first: a man with a pen is not one of "everyone else".
     The seeds go in two halves, which a wide screen sets side by side */
- if(!M.settled){su=suit(shown);for(var sj=0;sj<SLOTS;sj++){if(sj<Math.ceil(SLOTS/2))sda+=seedCard(sj,shown);else sdb+=seedCard(sj,shown)}}
+ if(!M.settled){su=suit(shown);var FV=favs();for(var sj=0;sj<SLOTS;sj++){if(sj<Math.ceil(SLOTS/2))sda+=seedCard(sj,shown,FV);else sdb+=seedCard(sj,shown,FV)}}
  h='<h2 class="rh"><b>'+(M.settled?'The bracket is set':'The bracket')+'</b><span>'+(M.settled?'final':live?'if it ended right now':'as it stands')+'</span></h2>';
  h+='<div class="rds"><div><b>First round</b><span>Week '+(REG+1)+'</span></div><div><b>Semifinals</b><span>Week '+(REG+2)+'</span></div><div><b>Title game</b><span>Week '+(REG+3)+'</span></div></div>';
  /* the 1 seed plays the winner of 4 v 5 and the 2 seed the winner of 3 v 6: the shape of Sleeper's own bracket for this league */
@@ -827,7 +849,7 @@ function league(){
    '<div class="om-g"><div class="om-c">'+su+sda+'</div><div class="om-c">'+sdb+'</div></div></div><div class="rt">'+side+'</div><section>'+brk+'</section></div>';
  h+='<p class="note">'+(M.settled?'<b>The regular season is over.</b> These are the final seeds. ':'<b>How this is figured.</b> '+(live?'The seeds and records are the standings if every game ended at its current projection. ':'The seeds are the standings as they are. ')+
   'The percentages come from playing out the rest of the regular season 20,000 times'+(live?' from the live scores':M.alldone?' from Week '+M.week+'\u2019s final scores':'')+'. ')+'The top six get in, the top two get a bye, and 12th wears the bib. Ties go to total points.'+(M.settled?'':' The odds are the same chances written the way a sportsbook would, with no juice: 75% is \u2212300 and 25% is +300.')+
-  (M.settled?'':' Each graph shows today only. The odds are checked whenever the Rundown posts a play and every five minutes while a game is on, and the right edge is where they stand right now. A card reads Settled once nothing left to play can change who finishes there. Until then it names the favorite.')+
+  (M.settled?'':' Each graph shows today only. The odds are checked whenever the Rundown posts a play and every five minutes while a game is on, and the right edge is where they stand right now. A card reads Settled once nothing left to play can change who finishes there. Until then it names the favorite. No man is the favorite for two seeds: a man with the shortest odds for two seeds is named for the one where his odds are shorter, and the other seed names the next man.')+
   (M.pending&&M.started&&!M.settled?' The arrows show the change since Week '+M.week+' kicked off.':'')+'</p>';
  return h}
 /* the two buttons over the cards: one that would do nothing is dimmed */
