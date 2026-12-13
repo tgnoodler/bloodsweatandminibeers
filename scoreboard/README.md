@@ -199,6 +199,18 @@ With readings through a game, a card can list a move from it while the odds fini
 now has three answers, not two: the game did not move these odds, the game moved them and they ended where they started (`stir`:
 some reading that day stood a point or more from the day's first, at different odds), or the game was the last thing to move them.
 
+**What that Thursday did to each race** (2026-12-12; his words: "since we know what moved the Thursday odds in general can we
+state that in each card / seed ... as part of the historical review"). `PAST.why` holds one sentence a card. They were worked
+out on the Mac, not by the page: the model run on the feeds at the final whistle with each of the seven starters put back at his
+projection in turn (and, the other way round, with only him at what he scored), which says whose night moved whose odds; the two
+ways agree to a few tenths of a point. The sentences were then written by hand and name only results both ways put first. The
+projections in them are the week file's own from 6:36 PM that Thursday. Rhamondre Stevenson's 7.5 for John T against 15.3 was the
+biggest mover on four cards. While that night is the last thing on the tape the sentence is the card's quiet line, in place of
+"Thursday's game was the last thing to move the odds", followed by the next kickoff. Once a later game day is on the tape
+(`pastRow()`), it is a line of its own above "Where the odds stood when the week began", with that night's own odds beside it:
+kickoff struck through, the final whistle next to it. Live tracking shows today only, so it shows neither. `test_build.py`
+holds the wiring and the sentences' shape. It goes when `PAST` goes.
+
 **The bracket.** The six seeds are drawn as the bracket they would play: the two first-round games (4 v 5 and
 3 v 6, Week 15), the semifinals, where the 1 seed meets the winner of 4 v 5 and the 2 seed the winner of 3 v 6
 (Week 16), and the title game (Week 17), which is for the jacket. That is the shape of Sleeper's own bracket for

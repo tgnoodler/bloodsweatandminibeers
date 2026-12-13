@@ -493,6 +493,23 @@ for need in ('function pastOn(){var r=PAST.r;return !!WK&&WK.season===PAST.seaso
              "pastOn()?' Thursday night\\u2019s odds were worked out afterwards from the game\\u2019s play-by-play.'"):
     assert need in watch, 'the Thursday readings are not wired in: %r' % need
 assert "(stir?' moved these odds, and they ended where they started.':' did not move these odds.')" in watch, 'a day that moved the odds and brought them back reads as a day that did not move them'
+# ---- and what that night did to each race, a sentence a card (Tanner, 2026-12-12: "since we know what moved the Thursday odds in
+# general can we state that in each card"). The sentences are in PAST.why. Their numbers were checked against the model's own runs
+# when they were written (the README says how); what can be held here is their shape and that they name owners the readings know
+RACERS = set(o for r in PAST['r'] for k in ('bib', 's1', 's2', 's3', 's4', 's5', 's6') for o in r[k])
+WHY = PAST.get('why') or {}
+assert sorted(WHY) == ['bib', 's1', 's2', 's3', 's4', 's5', 's6'], 'a card has no sentence for that Thursday, or there is one for no card'
+for k, t in WHY.items():
+    assert 60 < len(t) < 240 and t.endswith('.') and not re.search(r'[\u2014\u2013<>&]|undefined|NaN', t), 'the Thursday sentence for %s is not a plain sentence: %r' % (k, t)
+    for m in re.finditer(r'scored ([\d.]+)(?: points)? for ([A-Z][A-Za-z ]*?), ([\d.]+) (under|over)', t):
+        assert m.group(2) in RACERS, 'the Thursday sentence for %s names an owner the readings do not: %s' % (k, m.group(2))
+for need in ('function pastIn(){var r=readings();return pastOn()&&!!PAST.why&&r.length>0&&r[0].t===PAST.r[0].t}',
+             "else if(pastIn()&&pastDay(lt)&&PAST.why[k])say=PAST.why[k]+(nx?' The next kickoff is '",      # the quiet line, while that night is the last thing on the tape
+             "h+=wk?pastRow(k,men,now,all)+'<div class=\"tp-mv k0\"><time>'",                              # a line of its own once a later game day is on it
+             "if(!pastIn()||!PAST.why[k]||!lt||pastDay(lt)||(z.u||z.t)>now)return '';",                     # never both at once
+             "pv=function(r,n){return 100*((r[k]||{})[n]||0)/PAST.n}"):                                      # that night's own odds, out of its own runs
+    assert need in watch, 'the Thursday sentences are not wired in: %r' % need
+print('each card says what that Thursday did to its race: %d sentences' % len(WHY))
 print('Thursday of Week 14 is on the page: %d readings worked out afterwards, in front of the recorder\'s own' % len(PAST['r']))
 print('the watch page carries the bar, the Scoreboard\'s photos, the owner cards, the tapes and the same model as its Python copy')
 print('\nall build checks passed')
