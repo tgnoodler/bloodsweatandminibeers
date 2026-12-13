@@ -805,5 +805,17 @@
 "pts": -0.12,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 13:13",
+"clock": "1:13 PM",
+"kind": "cleared",
+"owner": "Pelan",
+"id": "11628",
+"player": "Marvin Harrison Jr.",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
