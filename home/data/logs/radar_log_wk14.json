@@ -1185,5 +1185,17 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-13 16:35",
+"clock": "4:35 PM",
+"kind": "cleared",
+"owner": "Hayden",
+"id": "2216",
+"player": "Mike Evans",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
