@@ -471,5 +471,17 @@
 "win": "SUN NOON",
 "game": "Q1 6:54",
 "empty": false
+},
+{
+"time": "2026-12-13 12:28",
+"clock": "12:28 PM",
+"kind": "cleared",
+"owner": "Brad",
+"id": "8144",
+"player": "Chris Olave",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
