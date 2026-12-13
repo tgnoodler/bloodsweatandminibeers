@@ -357,8 +357,14 @@ assert build.SW_TAG in watch, 'the watch page does not register the service work
 assert '<meta name="robots" content="noindex">' in watch, 'the watch page should stay out of search results'
 assert '<title>%s</title>' % NAME in watch and '<h1 class="ttl">%s</h1>' % NAME in watch and 'Bib &amp; Bubble' not in watch, 'the page does not carry its own name, or still shows the old one'
 assert nav_ver in watch and watch.count('href="watch.html">%s</a>' % NAME) == 2, 'the page\'s own bar is an older one than navbar.py writes'
-assert '.bbw .ttl{margin:0;font:italic 800 27px/1 "Barlow Condensed",sans-serif;font-size:min(27px,calc(8.9vw - 14.5px));' in watch and '.bbw .ttl{font-size:23px}' not in watch, \
-    'the plate\'s name is a fixed size: beside the Live badge and the clock it is wider than a phone, and the clock is pushed off the screen'
+# The red plate that carried the name came off the top of the page (Tanner, 2026-12-13: "Remove the red banner on the EOSOT page"), and the
+# Live badge and the clock that sat on it went with it. The page opens on the line that says the week and the next kickoff, which
+# watch/check.js reads; the odds band has a Live badge of its own. The name is in the menu and on the tab, and a screen reader still meets it
+for gone in ('class="plate"', '.bbw .plate', 'onair', 'bbwair', 'bbwclk', 'class="mast"', '.bbw .mast', '.bbw .clk'):
+    assert gone not in watch, 'the red plate, its Live badge or its clock is back on the watch page: %r' % gone
+assert '.bbw .ttl{position:absolute;width:1px;height:1px;' in watch and 'clip:rect(0 0 0 0)' in watch, 'the page\'s heading is drawn again: it is there for a screen reader only'
+assert '<h1 class="ttl">%s</h1>\n<div class="ctr"><span id="bbwl"></span><span id="bbwr"></span></div>' % NAME in watch, 'the page no longer opens on the line that says the week and the next kickoff'
+assert "D.getElementById('bbwr').textContent=r}\nfunction clock(){[].forEach.call(" in watch, 'head() or clock() still looks for the plate\'s Live badge or clock, and stops the page when it is not there'
 for tag in re.findall(r'<img\b[^>]*>', watch):
     assert 'loading=' in tag, 'a picture on the watch page has no loading= and would be rewritten by imgout: %s' % tag[:80]
     assert 'decoding="sync"' in tag, 'a picture on the watch page is not decoding="sync", and Safari can paint it as an empty box: %s' % tag[:80]
@@ -396,12 +402,12 @@ assert not re.search(r"/v1/league/'\+WK\.league(?!\+'/(rosters|matchups/))", wat
 # chance from 0.0% to 100.0% here; watch/check.js then compares the two races as the page draws them with ref.py's
 import math
 # The top of the page (Tanner, 2026-12-12: "you can make the decision. I want the league members to be sending to their other friends
-# like holy shit look how cool this is. whatever you think makes this page do that"). The name shows once, on the plate: the band's own
+# like holy shit look how cool this is. whatever you think makes this page do that"). The band's own
 # heading is gone and the odds open on two sentences, each beside the man's face, that say what is at stake. They read what tape() wrote
 # for each card's head (HD), so a sentence and a head cannot name different men. The owner strip is one element: under the odds (.rs)
 # while there are odds to show, back on top for an owner's card or a settled season
 assert 'om-h' not in watch and '<b>%s</b>' % NAME not in watch and 'Odds Machine' not in watch, \
-    'the name shows once, on the plate: the odds band no longer has a heading of its own'
+    'the odds band no longer has a heading of its own'
 for need in ('function lede(){', "HD[k]={who:who,sure:o.sure||'',px:hm?hm.px:''};", "'to finish last and wear the bib.'", "'for the '+SEATS+' seed, the last playoff seat.'",
              "' is locked into last place and will wear the bib.'", "' has clinched the '+SEATS+' seed, the last playoff seat.'", "<div class=\"om\">'+lede()+'<div class=\"om-t\">'",
              'function railHome(x){', "<div class=\"rs\">'+tap+'</div>", "BODY.innerHTML=SEL?person(SEL):league();railHome(rx);", "h=M.settled?tap+'<div class=\"cols\">"):

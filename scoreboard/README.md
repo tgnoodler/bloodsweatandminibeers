@@ -80,7 +80,7 @@ back to the line's own sentence.
 **The name** (2026-12-12; his words: "on the menu change the name to end of season odds tracker. Get rid of the bib and bubble
 watch"). The page was the Bib & Bubble Watch from 2026-12-06 until then, and its file, its `bbw` class names and the `n-bbw` link
 class keep that history. A reader now meets one name: in the menu (`home/build/navbar.py`, stamp `bar7`), on the Scoreboard's link
-to the page (`template.html`), and in the page's own title and plate. The name is eight letters longer than the old one, so three
+to the page (`template.html`), and in the page's own title (and, until 2026-12-13, on its red plate). The name is eight letters longer than the old one, so three
 sizes changed with it, all measured in WebKit: the five links need about 830px of bar, so the menu button takes over at 880px
 (was 800); the list behind the button sizes its type to the screen, `min(19px, 4.6vw)`, because at 19px the name is 357px wide
 and a 390px phone has 354px for it; the plate's name is `min(27px, 8.9vw - 14.5px)`, which leaves room for the Live badge and a
@@ -92,6 +92,12 @@ his first words for the tracker. The owner cards and the note under the page had
 names for one thing. It is now the bib everywhere a reader looks: the card, the two sentences at the top, the share
 picture's foot ("Last place wears the bib."), Thursday's sentence and the link preview (`odds-preview.jpg` was drawn again).
 In the code the card's key is still `bib` and its class still `suit`.
+
+**The plate came off** (2026-12-13; his words: "Remove the red banner on the EOSOT page"). The red plate at the top carried the
+page's name, a Live badge and a clock. All three are gone, and so is the size rule the rename gave the plate. The page now
+opens on the line that says the week and the next kickoff (`.ctr`, which `watch/check.js` reads), then the two sentences.
+The name is in the menu and on the tab; the `h1` is still in the page for a screen reader and is drawn nowhere. Nothing a
+reader needs went with the plate: the odds band has its own Live or replay badge, and that line says how many NFL games are on.
 
 **The top of the page, and a picture to text** (2026-12-12, late; his words: "you can make the decision. I want the league
 members to be sending to their other friends like holy shit look how cool this is. whatever you think makes this page do
