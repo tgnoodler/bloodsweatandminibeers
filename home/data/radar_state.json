@@ -1,1 +1,1 @@
-{"week": 14, "seen": {"7525": {"owner": "Sko", "low": 0, "low_at": "Q4 14:47"}, "9500": {"owner": "Ethan", "low": 0, "low_at": "Q4 15:00", "until": "Q4 9:34"}}, "fingerprint": "f4b1326a5ce399e144786a61083c3f5b", "tiers": {"2505": "confirmed", "7525": "warning", "9500": "averted"}}
+{"week": 14, "seen": {"7525": {"owner": "Sko", "low": 0, "low_at": "Q4 14:47"}, "9500": {"owner": "Ethan", "low": 0, "low_at": "Q4 15:00", "until": "Q4 9:34"}}, "fingerprint": "ccec7443dff5b95c88c7851b0bd60405", "tiers": {"2505": "confirmed", "7525": "warning", "9500": "averted"}}
