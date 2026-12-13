@@ -15,7 +15,7 @@ those two files on every run, so they cannot be fixed in place from here.
 | `scoreboard/wire.json` | The Rundown: touchdowns, zeros, Ices, lead changes | `live.py` |
 | `scoreboard/status.json` | Ice count and warnings for the page's top bar | `live.py` |
 | `scoreboard/state.json` | The engine's memory between runs | `live.py` |
-| `scoreboard/tape.json` | The prices of the caddy suit, the last playoff seat and the 1 seed to the 5 seed through a game day, for the tapes on the Bib & Bubble Watch page (regular season only) | `live.py`, through `tape.py` |
+| `scoreboard/tape.json` | The prices of the bib, the last playoff seat and the 1 seed to the 5 seed through a game day, for the tapes on the Bib & Bubble Watch page (regular season only) | `live.py`, through `tape.py` |
 | `scoreboard/latest.json` | Whether the weekly report picture is ready | `build.py` |
 | `/report.html` | The Weekly Report page, on the newest card | `report.py` |
 | `recap/wkN.html`, `.png` | The week's report card, if the home build has not drawn it five hours after the last kickoff | `report.py` |
@@ -87,6 +87,12 @@ and a 390px phone has 354px for it; the plate's name is `min(27px, 8.9vw - 14.5p
 five-figure clock at every width from 320px; and under 430px the Scoreboard's link shows the name alone, since the line after
 it would be cut off with dots. `test_build.py` holds all of it.
 
+**The bib** (2026-12-13; his words: "Convert caddy suit to Bib"). The last-place card was "The caddy suit" for one day, from
+his first words for the tracker. The owner cards and the note under the page had always said "the bib", so a reader met two
+names for one thing. It is now the bib everywhere a reader looks: the card, the two sentences at the top, the share
+picture's foot ("Last place wears the bib."), Thursday's sentence and the link preview (`odds-preview.jpg` was drawn again).
+In the code the card's key is still `bib` and its class still `suit`.
+
 **The top of the page, and a picture to text** (2026-12-12, late; his words: "you can make the decision. I want the league
 members to be sending to their other friends like holy shit look how cool this is. whatever you think makes this page do
 that"). Four things came of it. None is his wording; all four were decided here and shown to him as pictures.
@@ -95,10 +101,10 @@ that"). Four things came of it. None is his wording; all four were decided here 
   `railHome()` moves it into `.rs` under the odds whenever there are odds to show, and back above `#bbwbody` for an
   owner's card or a settled season. `paint()` keeps its sideways scroll across the move.
 - *The name shows once.* The band's own heading (`.om-h`) is gone. In its place `lede()` writes two sentences, each
-  beside the man's face in his own ink: the favorite to finish last and wear the caddy suit, and the favorite for the
+  beside the man's face in his own ink: the favorite to finish last and wear the bib, and the favorite for the
   6 seed, the last playoff seat. A reader who has never heard of the league learns there what is at stake. The
   sentences read `HD`, which `tape()` fills as it draws each card's head, so a sentence and a head cannot name different
-  men. A settled race reads "is locked into last place and will wear the caddy suit" or "has clinched the 6 seed, the
+  men. A settled race reads "is locked into last place and will wear the bib" or "has clinched the 6 seed, the
   last playoff seat". The Live or replay badge moved to the row with the two buttons (`.om-t span`, where
   `watch/check.js` now reads it).
 - *A picture of any card.* Under each graph is a share line (`.tp-sh`). `shrOpen()` shows a sheet with a 1080 by 1350
@@ -118,7 +124,7 @@ Checked in Safari's engine by a probe that presses every share line and saves wh
 drew on live feeds, on a live rehearsal (`rh`), on a Sunday-night rehearsal with the suit locked (`sunnight`), and on
 a test copy with two seeds forced to clinched. Not checked: a real phone, and the iPhone's own share sheet.
 
-`watch.html`, at the top of the site, is seven tapes (who wears the caddy suit, who gets the last playoff seat, who finishes in each seed from 1 to 5)
+`watch.html`, at the top of the site, is seven tapes (who wears the bib, who gets the last playoff seat, who finishes in each seed from 1 to 5)
 over the playoff bracket as it would be seeded this minute. It is one file, written by hand, and nothing in the build
 makes it: it carries the site's bar, the service-worker tag and `loading=` on its pictures already, so `navbar.py`,
 `repoint()` and `imgout.py` pass over it. The one thing the build does change is the bar itself, which `navbar.py`
@@ -135,7 +141,7 @@ now sit in one band of their own, *End of Season Odds Tracker* (his name for it,
 to End of Season Odds Tracker"; it was first headed *The Odds Machine*), drawn like a betting app: black, dark cards, bold white type and
 every price green in a cell of its own. No sportsbook's name, logo or mark is used, because the site is public. The
 graph itself did not change. On the page the number is always called odds, never a price or a line; the code and
-these notes still say price and line. *The caddy suit* prices the man who is last and
+these notes still say price and line. *The bib* prices the man who is last and
 every other man who can still finish there and is not under 1%, the likeliest first. *The 6 seed* is the last playoff seat. Until the evening of
 2026-12-12 that was a race of its own, priced on getting in at all; now it is priced like every other seed (see
 *A card for every seed* below). A price
@@ -165,7 +171,7 @@ the man he is playing, only if a price moved by a point or more, and only if the
 minutes old at most, counting from `u`, the last moment a reading is known to have held. A row carries one Rundown
 line, the likeliest cause of that man's move. 
 
-**A card for every seed** (since 2026-12-12). Under the caddy suit is a card for each playoff seed, the 1 seed to
+**A card for every seed** (since 2026-12-12). Under the bib is a card for each playoff seed, the 1 seed to
 the 6 seed (`SLOTS` in both copies of the model, the same as `SEATS`). A seed card prices every man on his chance of
 finishing in exactly that seed (`sd` in the counts, `s1` to `s6` on the page and in a reading), shows the men at 0.5%
 or better, six at most, and prints one line under its graph: the nearest score swing that changes who sits there

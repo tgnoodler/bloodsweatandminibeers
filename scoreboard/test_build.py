@@ -391,7 +391,7 @@ for need in ('<div class="tree"><svg viewBox="0 0 100 352"', "tbd('wa','Winner',
     assert need in watch, 'the watch page lost its bracket: %r' % need
 assert '/league/\'+WK.league+\'/rosters' in watch and '/league/\'+WK.league+\'/matchups/' in watch, 'the watch page should read rosters and matchups'
 assert not re.search(r"/v1/league/'\+WK\.league(?!\+'/(rosters|matchups/))", watch), 'the watch page must never ask Sleeper for the league file itself'
-# the tapes: the caddy suit and the playoff seeds, each man priced as a sportsbook line at the fair price. The
+# the tapes: the bib and the playoff seeds, each man priced as a sportsbook line at the fair price. The
 # arithmetic is written twice (line() in the page, line() in ref.py), so the two are held to the same answer for every
 # chance from 0.0% to 100.0% here; watch/check.js then compares the two races as the page draws them with ref.py's
 import math
@@ -402,12 +402,16 @@ import math
 # while there are odds to show, back on top for an owner's card or a settled season
 assert 'om-h' not in watch and '<b>%s</b>' % NAME not in watch and 'Odds Machine' not in watch, \
     'the name shows once, on the plate: the odds band no longer has a heading of its own'
-for need in ('function lede(){', "HD[k]={who:who,sure:o.sure||'',px:hm?hm.px:''};", "'to finish last and wear the caddy suit.'", "'for the '+SEATS+' seed, the last playoff seat.'",
-             "' is locked into last place and will wear the caddy suit.'", "' has clinched the '+SEATS+' seed, the last playoff seat.'", "<div class=\"om\">'+lede()+'<div class=\"om-t\">'",
+for need in ('function lede(){', "HD[k]={who:who,sure:o.sure||'',px:hm?hm.px:''};", "'to finish last and wear the bib.'", "'for the '+SEATS+' seed, the last playoff seat.'",
+             "' is locked into last place and will wear the bib.'", "' has clinched the '+SEATS+' seed, the last playoff seat.'", "<div class=\"om\">'+lede()+'<div class=\"om-t\">'",
              'function railHome(x){', "<div class=\"rs\">'+tap+'</div>", "BODY.innerHTML=SEL?person(SEL):league();railHome(rx);", "h=M.settled?tap+'<div class=\"cols\">"):
     assert need in watch, 'the watch page lost the top of the odds or the owner strip\'s place under them: %r' % need
 assert watch.index("<div class=\"om\">'+lede()") < watch.index("<div class=\"rs\">'+tap+'</div>"), 'the odds go first: the owner strip sits under them'
 assert "querySelector('.om-t span')" in open(os.path.join(top, 'scoreboard', 'watch', 'check.js')).read(), 'watch/check.js reads the Live or replay badge where the page now keeps it'
+# The last-place card is the bib (Tanner, 2026-12-13: "Convert caddy suit to Bib"). The owner cards and the note already said "the bib",
+# so the card, the two sentences at the top, the share picture and the link preview say it too: one name for one thing on the page
+assert 'caddy' not in watch.lower() and ".replace(/the bib/g,'the suit')" not in watch, 'the page says caddy suit or the suit somewhere: it is the bib everywhere'
+assert '<meta property="og:description" content="Live odds on who wears the bib and who takes each playoff seed.">' in watch, 'the link preview does not say the bib'
 # A picture of any card, to text: a share line under each graph, a sheet, and a 1080 by 1350 picture drawn in the reader's browser from
 # what the card already holds (SH, and the card's own SVG string read back by DOMParser, so the picture cannot drift from the graph).
 # The file goes to the phone's share sheet and nowhere else: the page has no way to post anything
@@ -437,7 +441,7 @@ def jpeg_size(p):
     raise AssertionError('no size in %s' % p)
 assert jpeg_size(os.path.join(top, 'odds-preview.jpg')) == (1200, 630), 'the link preview picture is 1200 by 630, at the top of the site'
 assert 'odds-preview.jpg' not in ''.join(open(os.path.join(top, 'scoreboard', f)).read() for f in ('live.py', 'build.py')), 'nothing in the build makes or moves the link preview picture'
-for need in ('function suit(shown){', 'function seatNote(shown){', "return tape('suit','The caddy suit','odds to wear it','bib',out,'',{open:true,sure:M.sure[N-1]})}",
+for need in ('function suit(shown){', 'function seatNote(shown){', "return tape('suit','The bib','odds to wear it','bib',out,'',{open:true,sure:M.sure[N-1]})}",
              'function tape(cls,title,sub,k,rows,ft,o){', 'function moved(k,men,R){', 'function lull(k,men,now,all){', "BODY.querySelectorAll('[data-k]')"):
     assert need in watch, 'the watch page lost its tapes: %r' % need
 # a card for every playoff seed (the last of them is the last playoff seat, and says so under its graph), a head on every card that says Favorite or Settled and names the man, and two buttons
@@ -494,7 +498,7 @@ assert "write_json(self.path, {'v': V, 'week': self.week, 'n': self.n, 'r': self
 assert "rd['s%d' % (i + 1)] = {k: int(v) for k, v in c.items() if v}" in tape_py and "'sd': q['sd']}" in ref, 'the recorder no longer writes the seeds as s1, s2 and so on'
 assert "'po'" not in tape_py and 'V = 3 ' in tape_py, 'a reading is last places and the six seeds, in the shape numbered 3'
 for need in ("function rv(r,k,n){return 100*((r[k]||{})[n]||0)/TP.n}", "TP&&TP.week===M.week&&TP.n>0&&TP.r&&TP.r.length", "WR.ev.forEach(function(e){if(e&&e.t)by[e.t]=e})", "r.ev.map(function(t){return by[t]})",
-             "tape('suit','The caddy suit','odds to wear it','bib'", "tape('sd','The '+(j+1)+' seed','odds to finish '+ord(j+1),k,"):
+             "tape('suit','The bib','odds to wear it','bib'", "tape('sd','The '+(j+1)+' seed','odds to finish '+ord(j+1),k,"):
     assert need in watch, 'the watch page no longer reads a reading the way tape.py writes it: %r' % need
 live_py = open(os.path.join(top, 'scoreboard', 'live.py')).read()
 assert "tape.Tape(HERE + 'tape.json', W['week'], get) if tape and W['week'] <= tape.REG else None" in live_py, 'the watch no longer keeps the tape, or keeps it into the playoffs'
