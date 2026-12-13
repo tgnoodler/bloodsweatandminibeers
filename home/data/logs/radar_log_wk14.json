@@ -657,5 +657,17 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 12:39",
+"clock": "12:39 PM",
+"kind": "cleared",
+"owner": "Ethan",
+"id": "12492",
+"player": "Pat Bryant",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
