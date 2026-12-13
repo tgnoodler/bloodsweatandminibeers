@@ -241,5 +241,41 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 12:19",
+"clock": "12:19 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "1466",
+"player": "Travis Kelce",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-13 12:19",
+"clock": "12:19 PM",
+"kind": "cleared",
+"owner": "Hayden",
+"id": "10229",
+"player": "Rashee Rice",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-13 12:19",
+"clock": "12:19 PM",
+"kind": "cleared",
+"owner": "John T",
+"id": "8210",
+"player": "Chig Okonkwo",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
