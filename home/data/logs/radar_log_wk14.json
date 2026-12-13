@@ -984,5 +984,17 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-13 15:29",
+"clock": "3:29 PM",
+"kind": "cleared",
+"owner": "Craig",
+"id": "6083",
+"player": "Matt Gay",
+"pos": "K",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
