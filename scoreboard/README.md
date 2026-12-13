@@ -176,12 +176,28 @@ lines draw, a playhead carries the day and time, each man's odds and place in th
 it rests 12 seconds on the odds as they stand (the page also opens on them, four seconds before the first pass; odds shown part of
 the way along are grey, not green). One pass takes 10 seconds, 6 more for each game day the recorder has and 2 for
 one it does not. The readings are the tape's own (`tape.py` keeps the whole week); the opening odds are the page's own play-out
-with no score counted. A game day with no reading (Thursday of Week 14: the recorder did not exist yet) shows as one move at its
-end, because the page only shows odds that were recorded. Under the graph the list covers the week, with the day on each line.
+with no score counted. A game day with no reading shows as one move at its
+end, because the page only draws odds it has readings for. Under the graph the list covers the week, with the day on each line.
 The band's badge reads Live or "Week 14 replay". No motion for a reader who has asked for less of it (the week is drawn
 whole), and a rehearsal folder stands on the last frame unless the address adds `&rp=play`, or `&rp=0.4` to stop it part of
 the way along. `ref.py` works out which graph shows a second time (`board.mode`) and `check.js` holds the page to it.
 `odds-machine/week_gif.sh` on the Mac records the replay as a moving picture in Safari's engine.
+
+**Thursday of Week 14, 2026, worked out afterwards** (2026-12-12; his words: "any odds that were changing live through that TNF
+game to where they landed at the end of TNF"). The recorder went live two days after that game, so the page carries that
+night's readings itself, in `PAST`, in `tape.json`'s shape. They were made on the Mac, not by the watch: every starter in MIN at
+NE scored play by play from the NFL's public play-by-play (the nflverse file) by the league's scoring rules, which came out on
+Sleeper's box score to the hundredth for all seven; then `watch/ref.py --quick` run on the feeds as they stood at each moment
+`tape.py` would have taken a reading (the pass before and the pass of each of the Rundown's seven items that night, which are
+still in `wire.json`, and every five minutes), with the feed taken to run 96 seconds behind the field, the middle of what the
+Rundown's own times show. The lineups, and the projections of everyone who had not played, are Saturday night's, so the night
+ends on the odds the page showed that Saturday. `past()` puts them in front of the recorder's readings when the week file says
+Week 14 of 2026, was built after that night, and the two count the same number of runs; before `tape.json` exists they are the
+whole tape, set the moment the week file arrives. The note under
+the cards says the night was worked out afterwards. `test_build.py` checks their shape. Take `PAST` out once the season is over.
+With readings through a game, a card can list a move from it while the odds finish where they began, so the line for a day off
+now has three answers, not two: the game did not move these odds, the game moved them and they ended where they started (`stir`:
+some reading that day stood a point or more from the day's first, at different odds), or the game was the last thing to move them.
 
 **The bracket.** The six seeds are drawn as the bracket they would play: the two first-round games (4 v 5 and
 3 v 6, Week 15), the semifinals, where the 1 seed meets the winner of 4 v 5 and the 2 seed the winner of 3 v 6

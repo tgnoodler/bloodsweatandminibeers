@@ -474,5 +474,25 @@ for need in ('function gameSets(){', 'function onAir(now){', 'function wkMode(no
 assert watch.count('requestAnimationFrame(wkLoop)') == 2, 'the replay has one loop: started in wkStart(), kept going in wkLoop()'
 assert "board['mode'] =" in ref and "bad.push('mode: page '" in open(os.path.join(top, 'scoreboard', 'watch', 'check.js')).read(), 'the live-or-replay rule is no longer checked against its Python copy'
 print('the week replay is on the page, and the rule for when it shows is in ref.py and check.js')
+# ---- Thursday of Week 14, 2026: played before the recorder went live, worked out afterwards from the play-by-play and carried in the
+# page in tape.json's shape. The page puts it in front of the recorder's readings for that week of that season and no other
+m = re.search(r'\nvar PAST=(\{.*?\});\n', watch)
+assert m, 'the watch page lost the readings for the Thursday the recorder missed'
+PAST = json.loads(m.group(1))
+assert (PAST['v'], PAST['season'], PAST['week'], PAST['n']) == (3, '2026', 14, 20000), 'the Thursday readings are not in the tape\'s shape'
+KICK = 1796951700000                                                                 # Thursday 2026-12-10, 7:15 PM Central
+assert PAST['r'][0]['t'] == KICK, 'the first Thursday reading is the kickoff: the week graph takes its opening odds from it'
+assert all(a['t'] < b['t'] for a, b in zip(PAST['r'], PAST['r'][1:])) and PAST['r'][-1]['t'] < KICK + 4 * 3600 * 1000, 'the Thursday readings are out of order or run past the night'
+for r in PAST['r']:
+    for k in ('bib', 's1', 's2', 's3', 's4', 's5', 's6'):
+        assert sum(r[k].values()) == PAST['n'], 'a Thursday reading does not add up to the model\'s runs: %s at %d' % (k, r['t'])
+assert sum(1 for r in PAST['r'] if r.get('ev')) >= 5, 'the Thursday readings lost the Rundown items they hang on'
+for need in ('function pastOn(){var r=PAST.r;return !!WK&&WK.season===PAST.season&&WK.week===PAST.week&&WK.built>r[r.length-1].t}', 'function past(j){var p=PAST;if(!pastOn())return j;',
+             'if(j&&j.r)TP=past(j)', 'WK=j;if(!TP)TP=past(null);dirty=true',               # with the recorder\'s file, and before it exists
+             'if(j.week===p.week&&j.n===p.n)',                                             # counts out of another number of runs do not share a tape
+             "pastOn()?' Thursday night\\u2019s odds were worked out afterwards from the game\\u2019s play-by-play.'"):
+    assert need in watch, 'the Thursday readings are not wired in: %r' % need
+assert "(stir?' moved these odds, and they ended where they started.':' did not move these odds.')" in watch, 'a day that moved the odds and brought them back reads as a day that did not move them'
+print('Thursday of Week 14 is on the page: %d readings worked out afterwards, in front of the recorder\'s own' % len(PAST['r']))
 print('the watch page carries the bar, the Scoreboard\'s photos, the owner cards, the tapes and the same model as its Python copy')
 print('\nall build checks passed')
