@@ -744,5 +744,17 @@
 "win": "SUN NOON",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-12-13 12:47",
+"clock": "12:47 PM",
+"kind": "cleared",
+"owner": "PJ",
+"id": "2449",
+"player": "Stefon Diggs",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
