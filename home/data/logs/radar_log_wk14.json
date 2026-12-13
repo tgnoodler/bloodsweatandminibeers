@@ -842,5 +842,18 @@
 "win": "SUN NOON",
 "game": "Q3 14:55",
 "empty": false
+},
+{
+"time": "2026-12-13 13:44",
+"clock": "1:44 PM",
+"kind": "watch",
+"owner": "Sko",
+"id": "7525",
+"player": "DeVonta Smith",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q3 15:00",
+"empty": false
 }
 ]
