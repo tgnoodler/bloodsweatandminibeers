@@ -693,5 +693,18 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 12:42",
+"clock": "12:42 PM",
+"kind": "adv",
+"owner": "Ethan",
+"id": "9500",
+"player": "Josh Downs",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
