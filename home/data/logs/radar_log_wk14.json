@@ -1173,5 +1173,17 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-13 16:30",
+"clock": "4:30 PM",
+"kind": "cleared",
+"owner": "Sko",
+"id": "LV",
+"player": "LV DEF",
+"pos": "DEF",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
