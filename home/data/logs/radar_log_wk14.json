@@ -817,5 +817,17 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-13 13:30",
+"clock": "1:30 PM",
+"kind": "cleared",
+"owner": "Sko",
+"id": "13276",
+"player": "Omar Cooper Jr.",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
