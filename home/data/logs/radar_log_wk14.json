@@ -960,5 +960,17 @@
 "win": "SUN 3PM",
 "game": "Q1 7:24",
 "empty": false
+},
+{
+"time": "2026-12-13 15:23",
+"clock": "3:23 PM",
+"kind": "cleared",
+"owner": "PJ",
+"id": "12527",
+"player": "Ashton Jeanty",
+"pos": "RB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
