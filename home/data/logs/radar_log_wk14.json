@@ -1148,5 +1148,18 @@
 "win": "SUN 3PM",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-12-13 16:09",
+"clock": "4:09 PM",
+"kind": "adv",
+"owner": "Sko",
+"id": "LV",
+"player": "LV DEF",
+"pos": "DEF",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q2 8:15",
+"empty": false
 }
 ]
