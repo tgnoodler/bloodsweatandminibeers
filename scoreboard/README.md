@@ -87,6 +87,37 @@ and a 390px phone has 354px for it; the plate's name is `min(27px, 8.9vw - 14.5p
 five-figure clock at every width from 320px; and under 430px the Scoreboard's link shows the name alone, since the line after
 it would be cut off with dots. `test_build.py` holds all of it.
 
+**The top of the page, and a picture to text** (2026-12-12, late; his words: "you can make the decision. I want the league
+members to be sending to their other friends like holy shit look how cool this is. whatever you think makes this page do
+that"). Four things came of it. None is his wording; all four were decided here and shown to him as pictures.
+
+- *The odds go first.* The owner strip (`#bbwrail`) used to sit between the plate and the odds. It is one element, and
+  `railHome()` moves it into `.rs` under the odds whenever there are odds to show, and back above `#bbwbody` for an
+  owner's card or a settled season. `paint()` keeps its sideways scroll across the move.
+- *The name shows once.* The band's own heading (`.om-h`) is gone. In its place `lede()` writes two sentences, each
+  beside the man's face in his own ink: the favorite to finish last and wear the caddy suit, and the favorite for the
+  6 seed, the last playoff seat. A reader who has never heard of the league learns there what is at stake. The
+  sentences read `HD`, which `tape()` fills as it draws each card's head, so a sentence and a head cannot name different
+  men. A settled race reads "is locked into last place and will wear the caddy suit" or "has clinched the 6 seed, the
+  last playoff seat". The Live or replay badge moved to the row with the two buttons (`.om-t span`, where
+  `watch/check.js` now reads it).
+- *A picture of any card.* Under each graph is a share line (`.tp-sh`). `shrOpen()` shows a sheet with a 1080 by 1350
+  JPEG that `drawOdds()` draws on a canvas in the reader's browser: the page's name and the time, the card's head at
+  poster size, the card's own graph, and one line that says what the race is for. `qGraph()` does not draw the graph
+  a second way. It reads the SVG string the card already holds with `DOMParser` and paints each mark in the page's
+  order and colours, so the picture cannot drift from the graph. Share hands the file to the phone's share sheet
+  (`navigator.share({files})`); where a browser cannot, the button saves the picture. Nothing is uploaded or stored.
+  The steps are the Scoreboard's (see *Share cards* above), written again here because this page is one file. A seed
+  that is clinched has no graph, so its picture is the man's face, his name and the card's sentence.
+- *A link preview.* The page carries Open Graph tags and `odds-preview.jpg` (1200 by 630). The picture is at the top
+  of the site and never under `img/`, which the watch lays back from its own snapshot when a push collides. It has no
+  odds in it, so it does not go stale during the week. It does say "Live odds", so it comes down with `PAST` when the
+  season is over.
+
+Checked in Safari's engine by a probe that presses every share line and saves what the sheet shows: seven pictures
+drew on live feeds, on a live rehearsal (`rh`), on a Sunday-night rehearsal with the suit locked (`sunnight`), and on
+a test copy with two seeds forced to clinched. Not checked: a real phone, and the iPhone's own share sheet.
+
 `watch.html`, at the top of the site, is seven tapes (who wears the caddy suit, who gets the last playoff seat, who finishes in each seed from 1 to 5)
 over the playoff bracket as it would be seeded this minute. It is one file, written by hand, and nothing in the build
 makes it: it carries the site's bar, the service-worker tag and `loading=` on its pictures already, so `navbar.py`,

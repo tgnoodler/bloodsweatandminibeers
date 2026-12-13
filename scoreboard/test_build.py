@@ -395,8 +395,48 @@ assert not re.search(r"/v1/league/'\+WK\.league(?!\+'/(rosters|matchups/))", wat
 # arithmetic is written twice (line() in the page, line() in ref.py), so the two are held to the same answer for every
 # chance from 0.0% to 100.0% here; watch/check.js then compares the two races as the page draws them with ref.py's
 import math
-assert '<div class="om-h"><b>End of Season Odds Tracker</b>' in watch and 'Odds Machine' not in watch, \
-    'the odds band is headed End of Season Odds Tracker, his name for it'
+# The top of the page (Tanner, 2026-12-12: "you can make the decision. I want the league members to be sending to their other friends
+# like holy shit look how cool this is. whatever you think makes this page do that"). The name shows once, on the plate: the band's own
+# heading is gone and the odds open on two sentences, each beside the man's face, that say what is at stake. They read what tape() wrote
+# for each card's head (HD), so a sentence and a head cannot name different men. The owner strip is one element: under the odds (.rs)
+# while there are odds to show, back on top for an owner's card or a settled season
+assert 'om-h' not in watch and '<b>%s</b>' % NAME not in watch and 'Odds Machine' not in watch, \
+    'the name shows once, on the plate: the odds band no longer has a heading of its own'
+for need in ('function lede(){', "HD[k]={who:who,sure:o.sure||'',px:hm?hm.px:''};", "'to finish last and wear the caddy suit.'", "'for the '+SEATS+' seed, the last playoff seat.'",
+             "' is locked into last place and will wear the caddy suit.'", "' has clinched the '+SEATS+' seed, the last playoff seat.'", "<div class=\"om\">'+lede()+'<div class=\"om-t\">'",
+             'function railHome(x){', "<div class=\"rs\">'+tap+'</div>", "BODY.innerHTML=SEL?person(SEL):league();railHome(rx);", "h=M.settled?tap+'<div class=\"cols\">"):
+    assert need in watch, 'the watch page lost the top of the odds or the owner strip\'s place under them: %r' % need
+assert watch.index("<div class=\"om\">'+lede()") < watch.index("<div class=\"rs\">'+tap+'</div>"), 'the odds go first: the owner strip sits under them'
+assert "querySelector('.om-t span')" in open(os.path.join(top, 'scoreboard', 'watch', 'check.js')).read(), 'watch/check.js reads the Live or replay badge where the page now keeps it'
+# A picture of any card, to text: a share line under each graph, a sheet, and a 1080 by 1350 picture drawn in the reader's browser from
+# what the card already holds (SH, and the card's own SVG string read back by DOMParser, so the picture cannot drift from the graph).
+# The file goes to the phone's share sheet and nowhere else: the page has no way to post anything
+for need in ("shb=who?'<button type=\"button\" class=\"tp-sh\" data-sh=\"'+k+'\">'", "f+'</div>'+shb+'<div class=\"tp-lg\">'", 'var QW=1080,QH=1350,', 'function qGraph(c,sp,ims,x0,y0,k){',
+             "new DOMParser().parseFromString(", 'function drawOdds(k){', 'function shrOpen(k,from){', "cv.toBlob(done,'image/jpeg',.92)", 'navigator.share({files:[shrF]})',
+             "go.textContent='Save the picture'", "if(b)shrOpen(b.getAttribute('data-sh'),b)", "'bloodsweatandminibeers.com/watch.html'", '.bbw .tp-sh{', '.bbw .shr{'):
+    assert need in watch, 'the watch page lost its share pictures: %r' % need
+for never in ('sendBeacon', 'FormData', 'XMLHttpRequest', "method:'POST'", 'method:"POST"'):
+    assert never not in watch, 'the watch page uploads nothing, and now holds %r' % never
+assert watch.count('fetch(') == 2, 'the watch page reads its feeds in two places and nowhere else; a share picture is never sent anywhere'
+# The link preview: what a phone shows when someone texts the address. The picture sits at the top of the site, never under img/, which
+# the watch lays back from its own snapshot when a push collides (OWN in live.py). It is 1200 by 630 and carries no odds
+for need in ('<meta property="og:title" content="%s">' % NAME, '<meta property="og:image" content="https://bloodsweatandminibeers.com/odds-preview.jpg">',
+             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">',
+             '<meta property="og:url" content="https://bloodsweatandminibeers.com/watch.html">'):
+    assert need in watch, 'the watch page lost its link preview: %r' % need
+def jpeg_size(p):
+    b = open(p, 'rb').read()
+    assert b[:2] == b'\xff\xd8', 'not a JPEG: %s' % p
+    i = 2
+    while i < len(b) - 9:
+        assert b[i] == 0xFF, 'lost the JPEG markers in %s' % p
+        m = b[i + 1]
+        if m in (0xC0, 0xC1, 0xC2):
+            return (b[i + 7] << 8 | b[i + 8], b[i + 5] << 8 | b[i + 6])
+        i += 2 + (b[i + 2] << 8 | b[i + 3])
+    raise AssertionError('no size in %s' % p)
+assert jpeg_size(os.path.join(top, 'odds-preview.jpg')) == (1200, 630), 'the link preview picture is 1200 by 630, at the top of the site'
+assert 'odds-preview.jpg' not in ''.join(open(os.path.join(top, 'scoreboard', f)).read() for f in ('live.py', 'build.py')), 'nothing in the build makes or moves the link preview picture'
 for need in ('function suit(shown){', 'function seatNote(shown){', "return tape('suit','The caddy suit','odds to wear it','bib',out,'',{open:true,sure:M.sure[N-1]})}",
              'function tape(cls,title,sub,k,rows,ft,o){', 'function moved(k,men,R){', 'function lull(k,men,now,all){', "BODY.querySelectorAll('[data-k]')"):
     assert need in watch, 'the watch page lost its tapes: %r' % need

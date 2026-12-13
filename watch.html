@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>End of Season Odds Tracker</title><meta name="robots" content="noindex">
 <meta name="description" content="Live odds on who wears the caddy suit and who takes each playoff seed, and the bracket as it would be seeded this minute.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Blood, Sweat &amp; Mini Beers"><meta property="og:title" content="End of Season Odds Tracker"><meta property="og:description" content="Live odds on who wears the caddy suit and who takes each playoff seed.">
+<meta property="og:url" content="https://bloodsweatandminibeers.com/watch.html"><meta property="og:image" content="https://bloodsweatandminibeers.com/odds-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow:wght@400;600&display=swap">
 <style>:root{color-scheme:dark}
 body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 50% -80px,#3a3531 0,#1c1917 46%,#0c0a09 100%) no-repeat;color:#f5efe3;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
@@ -66,11 +68,20 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
    furniture of the kind. "Now" is the right edge, where each man's face and odds sit, and a graph holds today and nothing older.
    A card is the caddy suit or one of the six playoff seeds. Each opens and shuts on its head, which names
    the favourite and his odds, or the man the race is settled on, so a shut card still says where its race stands */
-.bbw .om{position:relative;margin:18px 0 0;padding:0 10px 26px;background:#000;color:#fff}
-.bbw .om-h{display:flex;align-items:flex-end;justify-content:space-between;margin:0 -10px 14px;padding:18px 16px 0;background:#0f0f0f;border-bottom:1px solid #2a2a2a}
-.bbw .om-h b{padding:0 0 12px;border-bottom:3px solid #53d337;font:800 14px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff}
-.bbw .om-h span{display:flex;align-items:center;gap:5px;margin:0 0 12px;padding:4px 7px 4px 6px;border-radius:3px;background:#e0243a;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
-.bbw .om-h span:before{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+.bbw .om{position:relative;margin:10px 0 0;padding:0 10px 26px;background:#000;color:#fff}
+/* the top of the odds: the two races the page was made for, each one sentence beside the man's face in the ring of his own ink.
+   The page's name is on the plate above, so the band does not say it again */
+.bbw .om-l{display:grid;gap:15px;margin:0 -10px 14px;padding:18px 16px 17px;background:#0f0f0f;border-bottom:1px solid #2a2a2a}
+.bbw .om-l a{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:14px;align-items:center}
+.bbw .om-l img{display:block;width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#2a2a2a;box-shadow:0 0 0 2px #0f0f0f,0 0 0 4px var(--ink)}
+.bbw .om-l p{margin:0;font:700 17px/1.28 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;color:#dcdcdc}
+.bbw .om-l b{font-weight:800;color:#fff}
+.bbw .om-l i{font-style:normal;font-weight:800;color:#53d337;white-space:nowrap}
+.bbw .om-l i.chg{animation:bbwld 2.4s ease-out}
+@keyframes bbwld{0%,35%{color:#fff}100%{color:#53d337}}
+/* whether this is live or the week replayed: a badge at the left of the row with the two buttons */
+.bbw .om-t span{display:flex;align-items:center;gap:5px;margin:0 auto 0 0;padding:4px 7px 4px 6px;border-radius:3px;background:#e0243a;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.bbw .om-t span:before{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
 /* the two buttons over the cards: open them all, shut them all. One that would do nothing is dimmed */
 .bbw .om-t{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 12px}
 .bbw .om-t button{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;margin:0;padding:11px 13px 10px;border:0;border-radius:4px;background:#1b1b1b;box-shadow:inset 0 0 0 1px #414141;font:700 12.5px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#53d337;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -116,8 +127,8 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 .bbw .tp-ch svg.rp .wph,.bbw .tp-ch svg.rp .wpt{visibility:visible}
 .bbw .tp-ch svg.rp .ld{visibility:hidden}
 .bbw .tp-ch svg.rp .px{fill:#d9d9d9}
-.bbw .om-h span.wk{flex:none;margin-left:12px;background:#2a2a2a;color:#cfcfcf;white-space:nowrap}
-.bbw .om-h span.wk:before{display:none}
+.bbw .om-t span.wk{flex:none;background:#2a2a2a;color:#cfcfcf;white-space:nowrap}
+.bbw .om-t span.wk:before{display:none}
 .bbw .tp-ch .px{font:800 14.5px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#53d337;text-anchor:middle}
 .bbw .tp-ch .sm .nm{font-size:9.5px}
 .bbw .tp-ch .sm .px{font-size:12px}
@@ -179,6 +190,28 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 .bbw .bibbox strong{display:block;margin-top:2px;font:italic 800 26px/1 "Barlow Condensed",sans-serif;color:#f2c14e}
 .bbw .bibbox strong .dl{vertical-align:5px}
 .bbw .bibbox span{display:block;margin-top:7px;font:600 12.5px/1.3 "Barlow",system-ui,sans-serif;color:#d6d0c4}
+/* a card's share line, under its graph: it makes a picture of the card to text */
+.bbw .tp-sh{-webkit-appearance:none;appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);margin:10px 14px 14px;padding:12px 12px 11px;border:0;border-radius:4px;background:#1b1b1b;box-shadow:inset 0 0 0 1px #414141;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#53d337;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bbw .tp-sh svg{flex:none;display:block;width:15px;height:15px;margin-top:-2px}
+.bbw .tp-no+.tp-sh{margin-top:0}
+.bbw .tp-sh:focus-visible{outline:2px solid #53d337;outline-offset:2px}
+/* the sheet the picture opens in: the picture, Share and Close */
+.bbw .shr{position:fixed;left:0;top:0;right:0;bottom:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background:#000000f5;overflow:hidden;overscroll-behavior:contain}
+.bbw .shr[hidden]{display:none}
+.bbw .shr .pic{position:relative;flex:none;width:min(56vh,calc(100vw - 32px));aspect-ratio:4/5;background:#151515;box-shadow:0 0 0 1px #414141,0 18px 44px #000}
+.bbw .shr .pic img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.bbw .shr .pic img:not([src]){visibility:hidden}
+.bbw .shr .pic span{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:0 24px;text-align:center;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#9d9d9d}
+.bbw .shr .pic span[hidden]{display:none}
+.bbw .shr .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:100%}
+.bbw .shr button{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;justify-content:center;border:0;margin:0;height:48px;padding:0 28px;border-radius:4px;font:800 16px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bbw .shr .go{background:#53d337;color:#000}
+.bbw .shr .go[disabled]{opacity:.4;cursor:default}
+.bbw .shr .x{background:#1b1b1b;box-shadow:inset 0 0 0 1px #414141;color:#fff}
+.bbw .shr button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bbw .shr p{margin:0;min-height:16px;font:500 12.5px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#8d8d8d;text-align:center}
+/* the owner strip's place under the odds (railHome() puts the strip in it) */
+.bbw .rs{margin:16px 0 0}
 /* everyone else */
 .bbw .rest{margin:10px 8px 0;padding:9px 10px 8px;background:#1a1716;box-shadow:0 0 0 1px #2a2623}
 .bbw .rest h3{margin:0 0 5px;font:italic 800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a8a29e}
@@ -280,8 +313,8 @@ body{margin:0;min-height:100vh;background:#141110 radial-gradient(130% 900px at 
 .bbw .mv{animation:bbwmv 4s ease-out}
 .bbw a:focus-visible{outline:3px solid #f5efe3;outline-offset:2px}
 @media(max-width:364px){.bbw .sl img{width:36px}}
-@media(max-width:359px){.bbw .plate{padding:0 22px 0 8px;gap:6px}.bbw .rh{font-size:26px}.bbw .sl img{width:30px}.bbw .sl b{font-size:15px}.bbw .sl strong{font-size:16px}.bbw .t-y1 span,.bbw .t-y2 span{display:none}.bbw .rds b{font-size:12px;letter-spacing:.02em}.bbw .jkt b{font-size:19px}.bbw .bibbox img{width:120px}.bbw .om{padding:0 6px 22px}.bbw .om-h{margin:0 -6px 12px;padding:16px 12px 0}.bbw .om-h b{font-size:13px;letter-spacing:.03em}.bbw .om-t{margin-bottom:10px}.bbw .tp-pl{column-gap:8px;padding:13px 9px 11px 12px}.bbw .tp-pl>b{font-size:17px}.bbw .tp-sb{font-size:11.5px}.bbw .tp-st em{font-size:10px}.bbw .tp-who{gap:6px}.bbw .tp-who b{font-size:13px}.bbw .tp-who i{min-width:52px;padding:7px 5px 6px;font-size:13px}.bbw .tp-lh{padding:14px 12px 12px}.bbw .tp-mv{grid-template-columns:30px 1fr auto;column-gap:8px;padding:12px 10px 11px 12px}.bbw .tp-mv.k0{grid-template-columns:30px 1fr}.bbw .tp-mv time{font-size:11.5px}.bbw .tp-mv p{font-size:13px;line-height:18px}.bbw .tp-mv u{column-gap:6px}.bbw .tp-mv u s{font-size:11.5px}.bbw .tp-mv u i{min-width:54px;padding:8px 6px 7px;font-size:14px}.bbw .tp-s{padding:13px 12px 3px}.bbw .tp-ft{padding:0 12px 14px}.bbw .who img{width:100px}.bbw .who b{font-size:38px}.bbw .tri b{font-size:26px}.bbw .tri b.w{font-size:19px}.bbw .sit summary b{font-size:19px}.bbw .sit summary strong{font-size:24px}.bbw .lad .how{width:34%}}
-@media(min-width:900px){.bbw{max-width:1040px}.bbw .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.bbw .cols.odds{row-gap:6px}.bbw .cols.odds .om{grid-column:1/-1;padding:0 14px 22px;border-radius:12px;overflow:hidden}.bbw .cols.odds .om-h{margin:0 -14px 14px}.bbw .cols.odds .om-g{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}.bbw .cols.odds .om-c+.om-c{margin-top:0}.bbw .cols.odds .rt{grid-column:2;grid-row:2}.bbw .cols.odds>section{grid-column:1;grid-row:2}}
+@media(max-width:359px){.bbw .plate{padding:0 22px 0 8px;gap:6px}.bbw .rh{font-size:26px}.bbw .sl img{width:30px}.bbw .sl b{font-size:15px}.bbw .sl strong{font-size:16px}.bbw .t-y1 span,.bbw .t-y2 span{display:none}.bbw .rds b{font-size:12px;letter-spacing:.02em}.bbw .jkt b{font-size:19px}.bbw .bibbox img{width:120px}.bbw .om{padding:0 6px 22px}.bbw .om-l{gap:13px;margin:0 -6px 12px;padding:16px 12px 15px}.bbw .om-l a{grid-template-columns:46px minmax(0,1fr);column-gap:12px}.bbw .om-l img{width:46px;height:46px}.bbw .om-l p{font-size:15.5px}.bbw .om-t{gap:6px}.bbw .om-t button{padding:11px 10px 10px}.bbw .tp-sh{width:calc(100% - 24px);margin-left:12px;margin-right:12px}.bbw .om-t{margin-bottom:10px}.bbw .tp-pl{column-gap:8px;padding:13px 9px 11px 12px}.bbw .tp-pl>b{font-size:17px}.bbw .tp-sb{font-size:11.5px}.bbw .tp-st em{font-size:10px}.bbw .tp-who{gap:6px}.bbw .tp-who b{font-size:13px}.bbw .tp-who i{min-width:52px;padding:7px 5px 6px;font-size:13px}.bbw .tp-lh{padding:14px 12px 12px}.bbw .tp-mv{grid-template-columns:30px 1fr auto;column-gap:8px;padding:12px 10px 11px 12px}.bbw .tp-mv.k0{grid-template-columns:30px 1fr}.bbw .tp-mv time{font-size:11.5px}.bbw .tp-mv p{font-size:13px;line-height:18px}.bbw .tp-mv u{column-gap:6px}.bbw .tp-mv u s{font-size:11.5px}.bbw .tp-mv u i{min-width:54px;padding:8px 6px 7px;font-size:14px}.bbw .tp-s{padding:13px 12px 3px}.bbw .tp-ft{padding:0 12px 14px}.bbw .who img{width:100px}.bbw .who b{font-size:38px}.bbw .tri b{font-size:26px}.bbw .tri b.w{font-size:19px}.bbw .sit summary b{font-size:19px}.bbw .sit summary strong{font-size:24px}.bbw .lad .how{width:34%}}
+@media(min-width:900px){.bbw{max-width:1040px}.bbw .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.bbw .cols.odds{row-gap:6px}.bbw .cols.odds .om{grid-column:1/-1;padding:0 14px 22px;border-radius:12px;overflow:hidden}.bbw .cols.odds .om-l{grid-template-columns:1fr 1fr;gap:26px;margin:0 -14px 14px;padding:20px 22px 19px}.bbw .cols.odds .om-l p{font-size:18px}.bbw .cols.odds .om-g{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}.bbw .cols.odds .om-c+.om-c{margin-top:0}.bbw .cols.odds .rs{grid-column:1/-1;grid-row:2;margin-top:0}.bbw .cols.odds .rt{grid-column:2;grid-row:3}.bbw .cols.odds>section{grid-column:1;grid-row:3}}
 @media(prefers-reduced-motion:reduce){.bbw .onair i,.bbw .chg,.bbw .tp-ch .px.chg,.bbw .tp-mv.chg,.bbw .tp-who i.chg,.bbw .mv{animation:none}}
 </style></head>
 <body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700&display=swap"><style>#sitenav{position:relative;z-index:9998;background:#1c1917;color:#fff;font-family:Archivo,system-ui,sans-serif;font-style:normal;padding-top:env(safe-area-inset-top,0px);line-height:1.2;text-align:left}#sitenav .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px}#sitenav a{color:#fff;text-decoration:none;white-space:nowrap;display:inline-block}#sitenav a.home{font:400 16px "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:0}#sitenav .sns{font:400 13.5px "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding-left:10px;border-left:2px solid #ffffff66;line-height:1;white-space:nowrap;color:#fff}#sitenav .snl{margin-left:auto;display:flex;gap:18px;font:600 13px Archivo,sans-serif;letter-spacing:0;text-transform:none}#sitenav .snl a{opacity:.86;padding:4px 0 3px;border-bottom:2px solid transparent}#sitenav .snl a:hover{opacity:1}#sitenav .snl a.here{opacity:1;border-bottom-color:#ff5a4d}#sitenav i.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#57534e;margin-left:6px;vertical-align:1px;transition:background .3s,box-shadow .3s}#sitenav.live i.dot{background:#ff3b4a;box-shadow:0 0 6px #ff3b4a,0 0 14px #ff3b4a;animation:navglow 2.2s ease-in-out infinite}@keyframes navglow{50%{box-shadow:0 0 3px #ff3b4a,0 0 8px #ff3b4a}}#sitenav .snb{display:none;margin-left:auto;width:42px;height:44px;margin-right:-10px;padding:0 10px;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}#sitenav .snb u{display:block;height:2.5px;background:#fff;border-radius:2px;text-decoration:none}#sitenav .snd{display:none;position:absolute;left:0;right:0;top:100%;background:#1c1917f7;padding:0 18px 8px;border-bottom:1px solid #f5efe322;box-shadow:0 14px 24px #0008}#sitenav.open .snd{display:block}#sitenav .snd a{display:flex;justify-content:space-between;align-items:center;padding:14px 0 12px;border-top:1px solid #ffffff22;font:400 19px "Archivo Black",sans-serif;font-size:min(19px,4.6vw);text-transform:uppercase;letter-spacing:.02em}#sitenav .snd a.here{color:#ff6a5c}@media(max-width:880px){#sitenav .snl{display:none}#sitenav .snb{display:flex}}@media(max-width:350px){#sitenav .sns{font-size:11.5px}#sitenav .in{padding:0 12px}}@media(prefers-reduced-motion:reduce){#sitenav.live i.dot{animation:none}}@media print{#sitenav{display:none}}</style><nav id="sitenav" data-v="bar7" data-p=""><div class="in"><a class="home" href="index.html">BS&amp;MB</a><span class="sns">Bad moves get iced.</span><div class="snl"><a class="n-live" href="scoreboard.html">Scoreboard<i class="dot"></i></a><a class="n-bbw here" href="watch.html">End of Season Odds Tracker</a><a class="n-rdr" href="radar.html">Ice Radar</a><a class="n-min" href="issues/014.html">The Minute</a><a class="n-fo" href="office.html">Front Office</a></div><button class="snb" aria-label="Menu"><u></u><u></u><u></u></button></div><div class="snd"><a class="n-live" href="scoreboard.html">Scoreboard<i class="dot"></i></a><a class="n-bbw here" href="watch.html">End of Season Odds Tracker</a><a class="n-rdr" href="radar.html">Ice Radar</a><a class="n-min" href="issues/014.html">The Minute</a><a class="n-fo" href="office.html">Front Office</a></div></nav><script>(function(){var n=document.getElementById("sitenav");if(!n)return;var p=n.dataset.p;var b=n.querySelector(".snb");if(b)b.addEventListener("click",function(){n.classList.toggle("open")});function go(){fetch(p+"radar_status.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){n.classList.toggle("live",!!s.in_play)}).catch(function(){})}go();setInterval(go,60000)})();</script><main class="bbw" id="bbw">
@@ -625,7 +658,7 @@ function person(n){
   '. A word where a percentage would be (In, Out, Safe, Clinched) is arithmetic: no run of results could change it. The top six get in, the top two get a bye, and 12th wears the bib. Ties go to total points.'+(M.pending&&M.started?' The arrows show the change since Week '+M.week+' kicked off.':''))+'</p>';
  return h}
 /* the twelve across the top, in seed order */
-function rail(){var el=D.getElementById('bbwrail');if(!el||!M)return;var O=M.order,N=O.length,sc=el.querySelector('.rl'),
+function rail(){var el=RAIL;if(!el||!M)return;var O=M.order,N=O.length,sc=el.querySelector('.rl'),
   h='<a class="all'+(SEL?' bk" aria-label="Back to the bracket':' on')+'" href="'+link('')+'"><span>'+(SEL?'Back':'All<br>'+N)+'</span><b>Bracket</b></a><div class="rl">';
  O.forEach(function(n,i){h+='<a class="s'+(i<BYES?1:i<SEATS?2:i===N-1?4:3)+(n===SEL?' on':'')+'" href="'+link(n)+'">'+img(n)+'<i>'+(i+1)+'</i><b>'+esc(n)+'</b></a>'});h+='</div>';
  if(h!==railH){var x=sc?sc.scrollLeft:0;el.innerHTML=h;railH=h;sc=el.querySelector('.rl');sc.scrollLeft=x}el.hidden=false;
@@ -883,8 +916,12 @@ function tape(cls,title,sub,k,rows,ft,o){o=o||{};
  var key='card:'+k,isOpen=OPENED[key]!=null?OPENED[key]:!!o.open,who=o.sure||o.fav||(men[0]?men[0].n:''),hm=men.filter(function(m){return m.n===who})[0]||men[0],
   head='<summary><span class="tp-pl"><b>'+title+'</b><span class="tp-st'+(o.sure?' set':'')+'">'+(who?'<em>'+(o.sure?'Settled':'Favorite')+'</em>':'')+'</span><span class="tp-sb">'+sub+'</span>'+
    (who?'<span class="tp-who">'+img(who)+'<b>'+esc(who)+'</b>'+(o.sure?'':'<i data-k="hd:'+k+'">'+hm.px+'</i>')+'</span>':'')+'</span></summary>',
-  wrap=function(body){return '<details class="tp '+cls+'" data-c="'+key+'"'+(isOpen?' open':'')+'>'+head+body+'</details>'};
- if(!men.length)return wrap('<div class="tp-pp"><p class="tp-no">'+(o.none||'There is nothing left to decide here.')+'</p></div>'+(ft?'<p class="tp-ft">'+ft+'</p>':''));
+  wrap=function(body){return '<details class="tp '+cls+'" data-c="'+key+'"'+(isOpen?' open':'')+'>'+head+body+'</details>'},
+  /* the share line: it makes a picture of this card to text (shrOpen), and says which card in its own words */
+  shb=who?'<button type="button" class="tp-sh" data-sh="'+k+'">'+SHI+'<span>Share the '+title.replace(/^The /,'')+(o.sure?'':' odds')+'</span></button>':'';
+ HD[k]={who:who,sure:o.sure||'',px:hm?hm.px:''};
+ if(!men.length){if(who)SH[k]={t:title,sub:sub,who:who,sure:o.sure||'',px:'',say:o.none||'',alt:title+': '+who+', settled',men:[]};
+  return wrap('<div class="tp-pp"><p class="tp-no">'+(o.none||'There is nothing left to decide here.')+'</p>'+shb+'</div>'+(ft?'<p class="tp-ft">'+ft+'</p>':''))}
  for(var p=0;p<=100;p+=10)s+='<line x1="'+L+'" x2="'+xn+'" y1="'+x1(Y(p))+'" y2="'+x1(Y(p))+'" class="g'+(p%50?'':p===50?' ev':' m')+'"/>';
  [90,75,50,25,10].forEach(function(p){s+='<text x="'+(L-5)+'" y="'+x1(Y(p)+3.5)+'" text-anchor="end" class="ax">'+line(p)+'</text>'});
  if(wk){
@@ -945,10 +982,116 @@ function tape(cls,title,sub,k,rows,ft,o){o=o||{};
     men.map(function(m){return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b><i>'+line(m.o0)+'</i></span>'}).join('')+'</u></div>':
    '<div class="tp-mv k0"><time>'+hhmm(R[0].t)+'</time><p>'+(k0&&R[0].t>=k0-6e4&&R[0].t-k0<6e5?'Where the odds stood at kickoff.':'Where the odds stood at the day’s first check.')+'</p><u>'+
    men.map(function(m){return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b><i>'+line(rv(R[0],k,m.n))+'</i></span>'}).join('')+'</u></div>'}
+ SH[k]={t:title,sub:sub,who:who,sure:o.sure||'',px:hm.px,s:s,VW:VW,sm:sm,fx:xn+(sm?20:24),alt:title+': '+men.map(function(m){return m.n+' '+m.px}).join(', '),men:men.map(function(m){return{n:m.n,c:m.c,ly:m.ly}})};
  return wrap('<div class="tp-pp"><div class="tp-ch"><svg viewBox="0 0 '+VW+' '+VH+'"'+(sm?' class="sm"':'')+' role="img" aria-label="'+
-  esc(title+' today: '+men.map(function(m){return m.n+' '+m.px}).join(', '))+'">'+s+'</svg>'+f+'</div><div class="tp-lg">'+h+'</div></div>'+
+  esc(title+' today: '+men.map(function(m){return m.n+' '+m.px}).join(', '))+'">'+s+'</svg>'+f+'</div>'+shb+'<div class="tp-lg">'+h+'</div></div>'+
   '<ul class="tp-s">'+(o.lines?o.lines.map(function(l){return '<li style="--ink:'+ink(l.n)+'"><a href="'+link(l.n)+'" data-o="'+esc(l.n)+'">'+l.say+'</a></li>'}):
    men.map(function(m){return '<li style="--ink:'+m.c+'"><a href="'+link(m.n)+'" data-o="'+esc(m.n)+'">'+named(m.n,m.say)+'</a></li>'})).join('')+'</ul>'+(ft?'<p class="tp-ft">'+ft+'</p>':''))}
+
+/* ---------- the top of the odds, and a picture of any race to text ---------- */
+/* HD is what each card's head says (the man, and his odds or that it is settled) and SH is what a picture of the card needs. Both are
+   written by tape() as it builds the card, so the sentences at the top, the head of the card and the picture cannot disagree */
+var HD={},SH={},RAIL=D.getElementById('bbwrail'),
+ SHI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* the two races the page was made for, each said in one sentence beside the man's face. A reader who has never seen the league learns
+   here what is at stake: last place wears the caddy suit, and the last seed is the last playoff seat */
+function lede(){var r=function(k,set,fav){var d=HD[k];if(!d||!d.who)return '';var n='<b>'+esc(d.who)+'</b>';
+   return '<a href="'+link(d.who)+'" style="--ink:'+ink(d.who)+'">'+img(d.who)+'<p>'+(d.sure||d.px==='LOCK'?n+set:n+' is the <i data-k="ld:'+k+'">'+d.px+'</i> favorite '+fav)+'</p></a>'};
+ return '<div class="om-l">'+r('bib',' is locked into last place and will wear the caddy suit.','to finish last and wear the caddy suit.')+
+  r('s'+SEATS,' has clinched the '+SEATS+' seed, the last playoff seat.','for the '+SEATS+' seed, the last playoff seat.')+'</div>'}
+/* the owner strip sits under the odds for as long as there are odds to show, and at the top of the page otherwise (an owner's card,
+   or the season settled). It is one element, moved, so its photos and its place along the row survive every redraw */
+function railHome(x){var slot=BODY.querySelector('.rs'),sc;if(!RAIL)return;
+ if(slot){if(RAIL.parentNode!==slot)slot.insertBefore(RAIL,slot.firstChild)}else if(RAIL.parentNode!==BODY.parentNode)BODY.parentNode.insertBefore(RAIL,BODY);
+ sc=RAIL.querySelector('.rl');if(sc&&x)sc.scrollLeft=x}
+
+/* ---- a picture of one race, to text. It is drawn here, in the reader's browser, from what the card already shows: the head of the
+   card, its graph as the card last drew it (the same marks, at poster size) and the photos already on the page. Nothing is uploaded
+   or stored, and nothing is asked for that the page has not already asked for ---- */
+var QW=1080,QH=1350,QF='-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';
+function qImg(src){return new Promise(function(done){if(!src){done(null);return}var im=new Image(),t=setTimeout(function(){done(null)},6000);
+  im.onload=function(){clearTimeout(t);done(im.naturalWidth?im:null)};im.onerror=function(){clearTimeout(t);done(null)};im.src=src})}
+function qFont(c,z,w){c.font=(w||800)+' '+z+'px '+QF}
+/* a line of type, shrunk until it fits in m. Returns how wide it came out */
+function qT(c,s,x,y,z,w,col,al,m){var wd;s=String(s);for(;;){qFont(c,z,w);wd=c.measureText(s).width;if(!m||wd<=m||z<=12)break;z=Math.max(12,Math.floor(z*m/wd))}
+ c.fillStyle=col;c.textBaseline='alphabetic';c.textAlign=al||'left';c.fillText(s,x,y);c.textAlign='left';return wd}
+function qBox(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+/* a face in a ring, cropped the way the page crops every face */
+function qFace(c,im,x,y,r,ring,rw){c.save();c.beginPath();c.arc(x,y,r,0,6.2832);c.fillStyle='#2a2a2a';c.fill();
+ if(im){c.clip();var iw=im.naturalWidth,ih=im.naturalHeight,k=Math.max(2*r/iw,2*r/ih),sw=2*r/k,sh=2*r/k;c.drawImage(im,(iw-sw)*.5,(ih-sh)*.18,sw,sh,x-r,y-r,2*r,2*r)}
+ c.restore();if(ring){c.beginPath();c.arc(x,y,r+rw/2,0,6.2832);c.strokeStyle=ring;c.lineWidth=rw;c.stroke()}}
+function qRGBA(h,a){h=String(h).replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');var n=parseInt(h,16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function qWhen(t){var d=new Date(t),h=d.getHours(),m=d.getMinutes();return DAYN[d.getDay()].slice(0,3)+' '+(h%12||12)+':'+(m<10?'0':'')+m+' '+(h<12?'AM':'PM')}
+/* the card's graph, redrawn from the drawing the card holds: every mark in the order the page paints it, in the page's own colours.
+   The drawing is the last frame, the odds as they stand, whatever the replay on the page is showing at the moment */
+function qGraph(c,sp,ims,x0,y0,k){var doc,ok=typeof Path2D!=='undefined';
+ try{doc=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+sp.s+'</svg>','image/svg+xml')}catch(er){return false}
+ if(!doc||!doc.documentElement||doc.getElementsByTagName('parsererror').length)return false;
+ c.save();c.translate(x0,y0);c.scale(k,k);c.lineJoin='round';c.lineCap='round';
+ [].forEach.call(doc.documentElement.getElementsByTagName('*'),function(e){var t=e.tagName,cl=' '+(e.getAttribute('class')||'')+' ',is=function(x){return cl.indexOf(' '+x+' ')>=0},n=function(a){return +e.getAttribute(a)||0},d,g,ys,col,an;
+  if(t==='rect'&&is('wd')){c.fillStyle='rgba(255,255,255,.045)';c.fillRect(n('x'),n('y'),n('width'),n('height'))}
+  else if(t==='line'&&is('g')){if(is('v'))return;c.beginPath();c.moveTo(n('x1'),n('y1'));c.lineTo(n('x2'),n('y2'));c.lineWidth=1;c.strokeStyle=is('ev')?'#6a6a6a':is('m')?'#303030':'#202020';c.setLineDash(is('ev')?[2,4]:[]);c.stroke();c.setLineDash([])}
+  else if(t==='text'&&is('ax')){if(is('wpt'))return;an=e.getAttribute('text-anchor');qFont(c,9.5,is('b')?800:600);c.fillStyle=is('b')?'#fff':'#8d8d8d';c.textBaseline='alphabetic';c.textAlign=an==='end'?'right':an==='middle'?'center':'left';c.fillText(e.textContent,n('x'),n('y'));c.textAlign='left'}
+  else if(t==='path'&&is('ar')){if(!ok)return;d=e.getAttribute('d');col=e.nextElementSibling?e.nextElementSibling.getAttribute('stroke'):'';ys=[];d.replace(/M[\d.]+ ([\d.]+)|V([\d.]+)/g,function(_,a,b){ys.push(+(a||b))});
+   if(col&&ys.length){g=c.createLinearGradient(0,Math.min.apply(null,ys),0,Math.max.apply(null,ys));g.addColorStop(0,qRGBA(col,.2));g.addColorStop(1,qRGBA(col,0));c.fillStyle=g;c.fill(new Path2D(d))}}
+  else if(t==='path'&&is('ln')){if(!ok)return;c.strokeStyle=e.getAttribute('stroke');c.lineWidth=2.3;c.stroke(new Path2D(e.getAttribute('d')))}
+  else if(t==='circle'&&is('mk')){c.beginPath();c.arc(n('cx'),n('cy'),n('r'),0,6.2832);c.fillStyle='#151515';c.fill();c.strokeStyle=e.getAttribute('stroke');c.lineWidth=is('top')?2.2:1.5;c.stroke()}
+  else if(t==='path'&&is('ld')){if(!ok)return;c.strokeStyle='#4a4a4a';c.lineWidth=1;c.stroke(new Path2D(e.getAttribute('d')))}
+  else if(t==='circle'&&is('nb')){c.beginPath();c.arc(n('cx'),n('cy'),n('r'),0,6.2832);c.fillStyle=e.getAttribute('fill');c.fill();c.strokeStyle='#151515';c.lineWidth=1.2;c.stroke()}
+  else if(t==='text'&&is('nm')){qFont(c,sp.sm?9.5:10.5,700);c.fillStyle='#fff';c.textBaseline='alphabetic';c.textAlign='left';c.fillText(e.textContent,n('x'),n('y'))}
+  else if(t==='rect'&&is('ocell')){qBox(c,n('x'),n('y'),n('width'),n('height'),n('rx'));c.fillStyle='#2a2a2a';c.fill();c.strokeStyle='#414141';c.lineWidth=1;c.stroke()}
+  else if(t==='text'&&is('px')){qFont(c,sp.sm?12:14.5,800);c.fillStyle='#53d337';c.textBaseline='alphabetic';c.textAlign='center';c.fillText(e.textContent,n('x'),n('y'));c.textAlign='left'}});
+ sp.men.forEach(function(m){qFace(c,ims[m.n],sp.fx,m.ly,sp.VW*(sp.sm?.054:.0695)/2,m.c,2)});
+ c.restore();return true}
+/* the picture: the page's name and when it was drawn, the head of the card at poster size (the race, the man and his odds), the card's
+   graph with every man on it, and a foot that says what is at stake and where the page is */
+function drawOdds(k){var sp=SH[k];if(!sp||!M)return Promise.reject(new Error('no card'));
+ var names=sp.men.map(function(m){return m.n});if(sp.who&&names.indexOf(sp.who)<0)names.push(sp.who);
+ return Promise.all(names.map(function(n){return qImg(PH[n])})).then(function(r){
+  var ims={},cv=D.createElement('canvas'),c=cv.getContext('2d'),live=!!M.nfl.live,bib=k==='bib',set=!!(sp.sure||sp.px==='LOCK'),j=bib?-1:+k.slice(1)-1,w,x,tag=live?'LIVE':'WEEK '+M.week,
+   foot=bib?'Last place wears the caddy suit.':j===SEATS-1?'The '+SEATS+' seed is the last playoff seat.':j<BYES?'The top two seeds get a bye.':'The top six make the playoffs.';
+  names.forEach(function(n,i){ims[n]=r[i]});cv.width=QW;cv.height=QH;c.fillStyle='#000';c.fillRect(0,0,QW,QH);
+  /* the name over a green rule, the way a sportsbook heads a market, and beside it whether a game is on and when this was drawn */
+  w=qT(c,'END OF SEASON ODDS TRACKER',48,92,33,800,'#fff');c.fillStyle='#53d337';c.fillRect(48,119,w,7);c.fillStyle='#2a2a2a';c.fillRect(0,126,QW,2);
+  qFont(c,25,800);w=c.measureText(tag).width+(live?58:34);x=QW-48-w;qBox(c,x,56,w,48,8);c.fillStyle=live?'#e0243a':'#2a2a2a';c.fill();
+  if(live){c.beginPath();c.arc(x+24,80,7,0,6.2832);c.fillStyle='#fff';c.fill()}
+  qT(c,tag,x+(live?41:17),89,25,800,live?'#fff':'#cfcfcf');qT(c,qWhen(tnow()),x-20,89,27,600,'#9d9d9d','right');
+  if(sp.s){
+   /* the head of the card */
+   qBox(c,40,156,1000,406,30);c.fillStyle='#202020';c.fill();
+   qT(c,sp.t,84,252,84,800,'#fff','left',600);qT(c,set?(bib?'locked into last place':'clinched'):sp.sub,84,306,37,600,'#9d9d9d','left',600);
+   qT(c,set?'SETTLED':'FAVORITE',996,240,29,800,set?'#53d337':'#9d9d9d','right');
+   qFace(c,ims[sp.who],168,442,82,ink(sp.who),7);
+   if(set)qT(c,sp.who,286,476,100,800,'#fff','left',700);
+   else{qBox(c,742,374,254,136,16);c.fillStyle='#2a2a2a';c.fill();c.strokeStyle='#414141';c.lineWidth=2;c.stroke();qT(c,sp.px,869,472,84,800,'#53d337','center',226);qT(c,sp.who,286,476,100,800,'#fff','left',430)}
+   qBox(c,40,584,1000,626,30);c.fillStyle='#151515';c.fill();qGraph(c,sp,ims,40,595,1000/sp.VW)}
+  else{
+   /* a seed that is clinched has no graph: the race, then the man at full size and the card's one sentence */
+   qBox(c,40,156,1000,196,30);c.fillStyle='#202020';c.fill();qT(c,sp.t,84,282,96,800,'#fff','left',600);qT(c,'SETTLED',996,270,29,800,'#53d337','right');
+   qBox(c,40,374,1000,836,30);c.fillStyle='#151515';c.fill();qFace(c,ims[sp.who],540,700,236,ink(sp.who),10);
+   qT(c,sp.who,540,1076,120,800,'#fff','center',900);qT(c,sp.say,540,1150,42,600,'#9d9d9d','center',900)}
+  qT(c,foot,48,1276,36,700,'#fff','left',984);
+  w=qT(c,'bloodsweatandminibeers.com/watch.html',48,1322,29,600,'#8d8d8d','left',600);qT(c,'Blood, Sweat & Mini Beers',1032,1322,29,600,'#8d8d8d','right',984-w-30);
+  return cv})}
+/* the sheet: tap a card's share line, see its picture, hand it to the phone's share sheet (Messages, Save Image, Copy).
+   The same steps as the Scoreboard's Rundown cards */
+var SHR=null,shrF=null,shrU='',shrTok=0,shrBack=null;
+function shrCan(){try{return !!(shrF&&navigator.canShare&&navigator.canShare({files:[shrF]}))}catch(er){return false}}
+function shrDrop(){if(shrU){URL.revokeObjectURL(shrU);shrU=''}shrF=null}
+function shrClose(){if(!SHR||SHR.hidden)return;SHR.hidden=true;shrTok++;D.documentElement.style.overflow='';SHR.querySelector('img').removeAttribute('src');shrDrop();if(shrBack&&shrBack.isConnected)shrBack.focus()}
+function shrSave(){if(!shrF)return;var a=D.createElement('a');a.href=shrU;a.download=shrF.name;D.body.appendChild(a);a.click();D.body.removeChild(a)}
+function shrSend(){if(!shrF)return;if(shrCan())navigator.share({files:[shrF]}).then(function(){shrClose()},function(er){if(!er||er.name!=='AbortError')shrSave()});else shrSave()}
+function shrOpen(k,from){var sp=SH[k],im,go,tip,wait,tok;if(!sp)return;
+ if(!SHR){SHR=D.createElement('div');SHR.className='shr';SHR.hidden=true;SHR.setAttribute('role','dialog');SHR.setAttribute('aria-modal','true');SHR.setAttribute('aria-label','A picture of this card, to text');
+  SHR.innerHTML='<div class="pic"><img alt="" loading="eager" decoding="sync"><span></span></div><div class="row"><button type="button" class="go">Share</button><button type="button" class="x">Close</button></div><p></p>';D.getElementById('bbw').appendChild(SHR);
+  SHR.addEventListener('click',function(ev){if(ev.target===SHR||ev.target.closest('.x'))shrClose();else if(ev.target.closest('.go'))shrSend()});
+  D.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!SHR.hidden)shrClose()})}
+ im=SHR.querySelector('img');go=SHR.querySelector('.go');tip=SHR.querySelector('p');wait=SHR.querySelector('.pic span');tok=++shrTok;
+ shrDrop();shrBack=from||null;im.removeAttribute('src');im.alt='';wait.textContent='Drawing the picture';wait.hidden=false;go.disabled=true;go.textContent='Share';tip.textContent='';SHR.hidden=false;D.documentElement.style.overflow='hidden';SHR.querySelector('.x').focus();
+ drawOdds(k).then(function(cv){return new Promise(function(done){cv.toBlob(done,'image/jpeg',.92)})}).then(function(b){if(tok!==shrTok)return;if(!b)throw new Error('no picture');
+  shrF=new File([b],'bsmb-week-'+M.week+'-'+slug(sp.t.replace(/^The /,''))+(sp.sure?'':'-odds')+'.jpg',{type:'image/jpeg'});shrU=URL.createObjectURL(b);im.src=shrU;im.alt=sp.alt;wait.hidden=true;go.disabled=false;
+  if(shrCan())tip.textContent='Or press and hold the picture to save or copy it.';else go.textContent='Save the picture';
+  go.focus()}).then(null,function(){if(tok===shrTok){shrDrop();go.disabled=true;wait.hidden=false;wait.textContent='That one would not draw. Close it and try again.'}})}
 
 /* ---------- the page ---------- */
 function league(){
@@ -981,13 +1124,14 @@ function league(){
  if(rest.length){var grp={},keys=[];rest.forEach(function(n){var o=M.settled||F[n].out,c=M.settled||F[n].bibsafe,k=M.settled?'missed the playoffs and stayed clear of the bib':
     (o?'out of the playoffs':'under 1% for a seat')+' and '+(c?'clear of the bib':o?'under 1% for the bib':'for the bib');if(!grp[k]){grp[k]=[];keys.push(k)}grp[k].push('<a href="'+link(n)+'">'+esc(n)+'</a> ('+recS(n)+')')});
   h+='<div class="rest"><h3>Everyone else</h3>'+keys.map(function(k){var g=grp[k];return '<p>'+(g.length>1?g.slice(0,-1).join(', ')+' and '+g[g.length-1]:g[0])+esc((M.settled?' ':g.length>1?' are ':' is ')+k)+'.</p>'}).join('')+'</div>'}
- side=h;h='<p class="tap">Tap any owner for where he stands and what he needs.</p>';
- /* down a phone: the odds tracker (two buttons that open or shut every card, then the suit and the 1 seed to the 6 seed), everyone
-    else, the bracket. On a wide screen the machine runs the full width with its cards in two columns, and under it the bracket sits beside
-    everyone else. Once the season is settled it is the bracket beside the man in the suit */
- h+=M.settled?'<div class="cols"><section>'+brk+'</section><section>'+side+'</section></div>':
-  '<div class="cols odds"><div class="om"><div class="om-h"><b>End of Season Odds Tracker</b>'+(M.nfl.live?'<span>Live</span>':wkMode(tnow())?'<span class="wk">Week '+M.week+' replay</span>':'')+'</div><div class="om-t"><button type="button" data-all="1">Expand all</button><button type="button" data-all="0">Collapse all</button></div>'+
-   '<div class="om-g"><div class="om-c">'+su+sda+'</div><div class="om-c">'+sdb+'</div></div></div><div class="rt">'+side+'</div><section>'+brk+'</section></div>';
+ side=h;var tap='<p class="tap">Tap any owner for where he stands and what he needs.</p>';
+ /* down a phone: the odds first (the two sentences at the top, a badge that says live or replay beside the two buttons that open or shut
+    every card, then the suit and the 1 seed to the 6 seed), then the owner strip in its place under them (.rs, filled by railHome()),
+    everyone else, the bracket. On a wide screen the odds run the full width with their cards in two columns, and under the owner strip
+    the bracket sits beside everyone else. Once the season is settled the strip is back on top and it is the bracket beside the man in the suit */
+ h=M.settled?tap+'<div class="cols"><section>'+brk+'</section><section>'+side+'</section></div>':
+  '<div class="cols odds"><div class="om">'+lede()+'<div class="om-t">'+(M.nfl.live?'<span>Live</span>':wkMode(tnow())?'<span class="wk">Week '+M.week+' replay</span>':'')+'<button type="button" data-all="1">Expand all</button><button type="button" data-all="0">Collapse all</button></div>'+
+   '<div class="om-g"><div class="om-c">'+su+sda+'</div><div class="om-c">'+sdb+'</div></div></div><div class="rs">'+tap+'</div><div class="rt">'+side+'</div><section>'+brk+'</section></div>';
  h+='<p class="note">'+(M.settled?'<b>The regular season is over.</b> These are the final seeds. ':'<b>How this is figured.</b> '+(live?'The seeds and records are the standings if every game ended at its current projection. ':'The seeds are the standings as they are. ')+
   'The percentages come from playing out the rest of the regular season 20,000 times'+(live?' from the live scores':M.alldone?' from Week '+M.week+'\u2019s final scores':'')+'. ')+'The top six get in, the top two get a bye, and 12th wears the bib. Ties go to total points.'+(M.settled?'':' The odds are the same chances written the way a sportsbook would, with no juice: 75% is \u2212300 and 25% is +300.')+
   (M.settled?'':' While games are on, each graph shows today. Between game days it replays the week so far, starting Tuesday.'+(pastOn()?' Thursday night\u2019s odds were worked out afterwards from the game\u2019s play-by-play.':'')+' The odds are checked whenever the Rundown posts a play and every five minutes while a game is on, and the right edge is where they stand right now. A card reads Settled once nothing left to play can change who finishes there. Until then it names the favorite. No man is the favorite for two seeds: a man with the shortest odds for two seeds is named for the one where his odds are shorter, and the other seed names the next man.')+
@@ -996,7 +1140,7 @@ function league(){
 /* the two buttons over the cards: one that would do nothing is dimmed */
 function allBtns(){var d=BODY.querySelectorAll('details.tp'),n=0;[].forEach.call(d,function(x){if(x.open)n++});
  [].forEach.call(BODY.querySelectorAll('[data-all]'),function(b){b.disabled=b.getAttribute('data-all')==='1'?n===d.length:!n})}
-function paint(){SEL=pick();taped=false;RP={};BODY.innerHTML=SEL?person(SEL):league();allBtns();
+function paint(){SEL=pick();taped=false;RP={};HD={};SH={};var rl=RAIL?RAIL.querySelector('.rl'):null,rx=rl?rl.scrollLeft:0;BODY.innerHTML=SEL?person(SEL):league();railHome(rx);allBtns();
  /* a number that moved since the last look flashes once */
  var cur={};[].forEach.call(BODY.querySelectorAll('[data-k]'),function(e){var k=e.getAttribute('data-k');cur[k]=e.textContent;if(!first&&last[k]!=null&&last[k]!==cur[k])e.classList.add('chg')});last=cur;
  if(MOVED.length){MOVED.forEach(function(n){[].forEach.call(BODY.querySelectorAll('[data-o]'),function(e){if(e.getAttribute('data-o').split('|').indexOf(n)>=0)e.classList.add('mv')})});MOVED=[]}
@@ -1062,6 +1206,8 @@ BODY.addEventListener('toggle',function(e){var k=e.target&&e.target.getAttribute
 /* Expand all and Collapse all: every card at once, and the choice is remembered card by card like any other */
 BODY.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-all]'):null;if(!b)return;var on=b.getAttribute('data-all')==='1';
  [].forEach.call(BODY.querySelectorAll('details.tp'),function(d){OPENED[d.getAttribute('data-c')]=on;d.open=on});allBtns()});
+/* a card's share line opens its picture */
+BODY.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-sh]'):null;if(b)shrOpen(b.getAttribute('data-sh'),b)});
 clock();setInterval(clock,5000);tick();setInterval(tick,5000);setInterval(function(){if(!D.hidden){head();flash()}},30000);
 D.addEventListener('visibilitychange',function(){if(!D.hidden){due={w:0,r:due.r,m:0,s:0,f:0,t:0};tick()}});
 })();

@@ -52,7 +52,7 @@ if(!document.querySelector('.who')){
   if(!B.bump)bad.push('ref.json has no bump');
   /* live tracking, the week replayed, or today's graph: the band's badge says which, and ref.py works it out a second time. A week
      graph has its clip (.wcr); a rehearsal folder stands on the replay's last frame, so no graph is left part of the way along (svg.rp) */
-  var badge=document.querySelector('.om-h span'),mode=!badge?'day':/(^| )wk( |$)/.test(badge.className)?'week':'live',
+  var badge=document.querySelector('.om-t span'),mode=!badge?'day':/(^| )wk( |$)/.test(badge.className)?'week':'live',
    graphs=document.querySelectorAll('.tp-ch svg').length,clips=document.querySelectorAll('.tp-ch .wcr').length;
   if(!B.mode)bad.push('ref.json has no mode');else if(mode!==B.mode)bad.push('mode: page '+mode+' v '+B.mode);
   if(B.mode==='week'?clips!==graphs:clips)bad.push('week graphs: '+clips+' of '+graphs+' in '+B.mode);
