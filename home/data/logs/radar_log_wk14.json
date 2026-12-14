@@ -1261,5 +1261,44 @@
 "pts": 0,
 "win": "SUN NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-13 20:10",
+"clock": "8:10 PM",
+"kind": "adv",
+"owner": "Ian",
+"id": "10236",
+"player": "Dalton Kincaid",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q2 14:57",
+"empty": false
+},
+{
+"time": "2026-12-13 20:10",
+"clock": "8:10 PM",
+"kind": "adv",
+"owner": "Tanner",
+"id": "12501",
+"player": "Matthew Golden",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q2 14:57",
+"empty": false
+},
+{
+"time": "2026-12-13 20:10",
+"clock": "8:10 PM",
+"kind": "adv",
+"owner": "Pelan",
+"id": "4983",
+"player": "DJ Moore",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q2 14:57",
+"empty": false
 }
 ]
