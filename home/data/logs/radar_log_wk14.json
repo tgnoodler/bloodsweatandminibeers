@@ -1249,5 +1249,17 @@
 "win": "SUN NIGHT",
 "game": "Q1 7:10",
 "empty": false
+},
+{
+"time": "2026-12-13 19:56",
+"clock": "7:56 PM",
+"kind": "cleared",
+"owner": "Sko",
+"id": "8134",
+"player": "Khalil Shakir",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": ""
 }
 ]
