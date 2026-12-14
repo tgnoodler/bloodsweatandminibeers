@@ -1336,5 +1336,18 @@
 "pts": 0,
 "win": "SUN NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-13 21:03",
+"clock": "9:03 PM",
+"kind": "adv",
+"owner": "Brad",
+"id": "7042",
+"player": "Tyler Bass",
+"pos": "K",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q2 00:00",
+"empty": false
 }
 ]
