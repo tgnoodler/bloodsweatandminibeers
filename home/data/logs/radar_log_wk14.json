@@ -1349,5 +1349,18 @@
 "win": "SUN NIGHT",
 "game": "Q2 00:00",
 "empty": false
+},
+{
+"time": "2026-12-13 21:17",
+"clock": "9:17 PM",
+"kind": "watch",
+"owner": "Brad",
+"id": "7042",
+"player": "Tyler Bass",
+"pos": "K",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q3 14:49",
+"empty": false
 }
 ]
