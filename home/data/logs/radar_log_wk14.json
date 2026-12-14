@@ -1300,5 +1300,17 @@
 "win": "SUN NIGHT",
 "game": "Q2 14:57",
 "empty": false
+},
+{
+"time": "2026-12-13 20:17",
+"clock": "8:17 PM",
+"kind": "cleared",
+"owner": "Ian",
+"id": "10236",
+"player": "Dalton Kincaid",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": ""
 }
 ]
