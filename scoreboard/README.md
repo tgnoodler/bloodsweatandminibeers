@@ -357,3 +357,7 @@ The page reads three files from this folder (`wire.json`, `status.json`, `latest
 to the home build once its week rollover is fixed: stop both workflows, delete the fetch handler in `/sw.js` (leave
 the file, so browsers pick up the change), and point the nav links back at `sunday.html`. To go the other way and
 retire the home build's Scoreboard, have it stop writing `sunday.html` and `wire.json`.
+
+### The rate a race is called at
+
+A card on the End of Season Odds Tracker reads Favorite, then Called, then Settled. Called is a rate and Settled is arithmetic. A race is called for a man once his chance reaches 99.5% (`CALL` in `watch.html`), which is where the odds stop at −19900, and the call is taken back only if his chance falls under 95% (`HOLD`), judged against the week's readings, so a man sitting on the line does not flip between the two words. Settled is unchanged: nothing left to play can change who finishes there. The model and its Python copy are not touched; the call is made where the card is drawn.

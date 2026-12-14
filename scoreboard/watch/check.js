@@ -31,7 +31,7 @@ if(JSON.stringify(R.future)!==JSON.stringify(M.future))bad.push('future '+JSON.s
 if(JSON.stringify(R.flips)!==JSON.stringify(M.flips))bad.push('flips '+JSON.stringify(M.flips).slice(0,600));
 /* the races as they are drawn, each on its tape (not on an owner's card): the same men in the same order as the Python copy, each pen on the
    same line and carrying the same opening line, the sentence under the last seed that says who has a seat and who can still get one, and the playoff seeds
-   (the same men on the same lines), the head of every card (Favorite or Settled, who, and his line), and the cards in their order.
+   (the same men on the same lines), the head of every card (Favorite, Called or Settled, who, and his line), and the cards in their order.
    After the season is settled there are no tapes */
 var B=R.board,drawn=function(k){return [].map.call(document.querySelectorAll('.tp.'+k+' .tp-s a'),function(a){var n=a.getAttribute('data-o'),t=document.querySelector('.tp.'+k+' text.px[data-n="'+n+'"]');
  return [n,t?t.textContent:'',t&&t.getAttribute('data-op')?t.getAttribute('data-op'):null]})};
@@ -46,7 +46,11 @@ if(!document.querySelector('.who')){
    pens=function(k){var c=card(k);return c?[].map.call(c.querySelectorAll('text.px'),function(t){return [t.getAttribute('data-n'),t.textContent,t.getAttribute('data-op')||null]}).sort():null},
    headOf=function(k){var c=card(k),s=c&&c.querySelector('summary .tp-st em'),w=c&&c.querySelector('summary .tp-who b'),p=c&&c.querySelector('summary .tp-who i');return s&&w?[s.textContent,w.textContent,p?p.textContent:null]:null};
   (B.seeds||[]).forEach(function(want,j){var k='s'+(j+1),a=JSON.stringify(pens(k)),b=JSON.stringify(want.slice().sort());if(a!==b)bad.push('board '+k+': page '+a+' v '+b)});
-  Object.keys(B.head||{}).forEach(function(k){var a=JSON.stringify(headOf(k)),b=JSON.stringify(B.head[k]);if(a!==b)bad.push('head '+k+': page '+a+' v '+b)});
+  /* Called is a rate, made where the card is drawn (CALL and HOLD in watch.html), and the Python copy does not know it: where the copy says Favorite the page must say
+     Called at 99.5% or more and Favorite under 95%; between the two it depends on the week's readings and either word is right */
+  Object.keys(B.head||{}).forEach(function(k){var h=headOf(k),w=B.head[k].slice(),v=w[0]==='Favorite'&&M.p[w[1]]?M.p[w[1]][k]:null;
+   if(v!=null&&(v>=99.5||(v>=95&&h&&h[0]==='Called')))w[0]='Called';
+   var a=JSON.stringify(h),b=JSON.stringify(w);if(a!==b)bad.push('head '+k+': page '+a+' v '+b)});
   /* no man heads two cards, and a card whose favourite is not the man with its shortest odds says why in its first line */
   var hs=Object.keys(B.head||{}).map(function(k){return (headOf(k)||[])[1]}),dup=hs.filter(function(n,i){return n&&hs.indexOf(n)!==i});if(dup.length)bad.push('two cards name '+dup.join(', '));
   if(!B.bump)bad.push('ref.json has no bump');

@@ -778,6 +778,10 @@ function tnow(){return FX&&TP&&TP.now?TP.now:Date.now()}
 function sameDay(a,b){return new Date(a).toDateString()===new Date(b).toDateString()}
 function readings(){return TP&&TP.week===M.week&&TP.n>0&&TP.r&&TP.r.length?TP.r:[]}
 function rv(r,k,n){return 100*((r[k]||{})[n]||0)/TP.n}
+/* the rate a race is called at. A race is called for a man once his chance reaches CALL (99.5%, where the odds stop at −19900), and
+   the call is taken back only if his chance falls under HOLD: a man sitting on the line does not flip between Called and Favorite */
+var CALL=99.5,HOLD=95;
+function called(k,n,v,all,now){return v>=CALL||(v>=HOLD&&all.some(function(r){return r.t<=now&&rv(r,k,n)>=CALL}))}
 /* a man's sentence with his name on it: on a tape it does not sit beside his face */
 function named(n,say){var e=esc(n);return say.indexOf(e)===0?say:/^Needs /.test(say)?e+' needs '+say.slice(6):/^Gets in /.test(say)?e+' gets in '+say.slice(8):/^Is done /.test(say)?e+' is done '+say.slice(8):/^\d+ games? (up on|back of) /.test(say)?e+' is '+say:/^Level with /.test(say)?e+' is level with '+say.slice(11):e+': '+say}
 /* the Rundown items that moved a race today, newest first. A reading carries the items first seen on its pass, and the reading before
@@ -925,13 +929,13 @@ function tape(cls,title,sub,k,rows,ft,o){o=o||{};
  /* the head: the title and the favourite with his odds (o.fav where favs() names a man who is not the shortest odds on this card), or the man
     the race is settled on. The card opens and shuts on it. What the reader
     chose is kept in OPENED through every redraw; until he chooses, the bib and the last seed are open and the other seeds are shut */
- var key='card:'+k,isOpen=OPENED[key]!=null?OPENED[key]:!!o.open,who=o.sure||o.fav||(men[0]?men[0].n:''),hm=men.filter(function(m){return m.n===who})[0]||men[0],
-  head='<summary><span class="tp-pl"><b>'+title+'</b><span class="tp-st'+(o.sure?' set':'')+'">'+(who?'<em>'+(o.sure?'Settled':'Favorite')+'</em>':'')+'</span><span class="tp-sb">'+sub+'</span>'+
+ var key='card:'+k,isOpen=OPENED[key]!=null?OPENED[key]:!!o.open,who=o.sure||o.fav||(men[0]?men[0].n:''),hm=men.filter(function(m){return m.n===who})[0]||men[0],cl=!o.sure&&!!hm&&hm.px!=='LOCK'&&called(k,hm.n,hm.v,all,now),
+  head='<summary><span class="tp-pl"><b>'+title+'</b><span class="tp-st'+(o.sure||cl?' set':'')+'">'+(who?'<em>'+(o.sure?'Settled':cl?'Called':'Favorite')+'</em>':'')+'</span><span class="tp-sb">'+sub+'</span>'+
    (who?'<span class="tp-who">'+img(who)+'<b>'+esc(who)+'</b>'+(o.sure?'':'<i data-k="hd:'+k+'">'+hm.px+'</i>')+'</span>':'')+'</span></summary>',
   wrap=function(body){return '<details class="tp '+cls+'" data-c="'+key+'"'+(isOpen?' open':'')+'>'+head+body+'</details>'},
   /* the share line: it makes a picture of this card to text (shrOpen), and says which card in its own words */
   shb=who?'<button type="button" class="tp-sh" data-sh="'+k+'">'+SHI+'<span>Share the '+title.replace(/^The /,'')+(o.sure?'':' odds')+'</span></button>':'';
- HD[k]={who:who,sure:o.sure||'',px:hm?hm.px:''};
+ HD[k]={who:who,sure:o.sure||'',cl:cl,px:hm?hm.px:''};
  if(!men.length){if(who)SH[k]={t:title,sub:sub,who:who,sure:o.sure||'',px:'',say:o.none||'',alt:title+': '+who+', settled',men:[]};
   return wrap('<div class="tp-pp"><p class="tp-no">'+(o.none||'There is nothing left to decide here.')+'</p>'+shb+'</div>'+(ft?'<p class="tp-ft">'+ft+'</p>':''))}
  for(var p=0;p<=100;p+=10)s+='<line x1="'+L+'" x2="'+xn+'" y1="'+x1(Y(p))+'" y2="'+x1(Y(p))+'" class="g'+(p%50?'':p===50?' ev':' m')+'"/>';
@@ -995,7 +999,7 @@ function tape(cls,title,sub,k,rows,ft,o){o=o||{};
    '<div class="tp-mv k0"><time>'+hhmm(R[0].t)+'</time><p>'+(k0&&R[0].t>=k0-6e4&&R[0].t-k0<6e5?'Where the odds stood at kickoff.':'Where the odds stood at the day’s first check.')+'</p><u>'+
    men.map(function(m){return '<span style="--c:'+m.c+'"><b>'+esc(m.n)+'</b><i>'+line(rv(R[0],k,m.n))+'</i></span>'}).join('')+'</u></div>'+
    (k0&&R[0].t>=k0-6e4&&R[0].t-k0<6e5?preRow(k,men,R[0],all):'')}
- SH[k]={t:title,sub:sub,who:who,sure:o.sure||'',px:hm.px,s:s,VW:VW,sm:sm,fx:xn+(sm?20:24),alt:title+': '+men.map(function(m){return m.n+' '+m.px}).join(', '),men:men.map(function(m){return{n:m.n,c:m.c,ly:m.ly}})};
+ SH[k]={t:title,sub:sub,who:who,sure:o.sure||'',cl:cl,px:hm.px,s:s,VW:VW,sm:sm,fx:xn+(sm?20:24),alt:title+': '+men.map(function(m){return m.n+' '+m.px}).join(', '),men:men.map(function(m){return{n:m.n,c:m.c,ly:m.ly}})};
  return wrap('<div class="tp-pp"><div class="tp-ch"><svg viewBox="0 0 '+VW+' '+VH+'"'+(sm?' class="sm"':'')+' role="img" aria-label="'+
   esc(title+' today: '+men.map(function(m){return m.n+' '+m.px}).join(', '))+'">'+s+'</svg>'+f+'</div>'+shb+'<div class="tp-lg">'+h+'</div></div>'+
   '<ul class="tp-s">'+(o.lines?o.lines.map(function(l){return '<li style="--ink:'+ink(l.n)+'"><a href="'+link(l.n)+'" data-o="'+esc(l.n)+'">'+l.say+'</a></li>'}):
@@ -1008,10 +1012,10 @@ var HD={},SH={},RAIL=D.getElementById('bbwrail'),
  SHI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* the two races the page was made for, each said in one sentence beside the man's face. A reader who has never seen the league learns
    here what is at stake: last place wears the bib, and the last seed is the last playoff seat */
-function lede(){var r=function(k,set,fav){var d=HD[k];if(!d||!d.who)return '';var n='<b>'+esc(d.who)+'</b>';
-   return '<a href="'+link(d.who)+'" style="--ink:'+ink(d.who)+'">'+img(d.who)+'<p>'+(d.sure||d.px==='LOCK'?n+set:n+' is the <i data-k="ld:'+k+'">'+d.px+'</i> favorite '+fav)+'</p></a>'};
- return '<div class="om-l">'+r('bib',' is locked into last place and will wear the bib.','to finish last and wear the bib.')+
-  r('s'+SEATS,' has clinched the '+SEATS+' seed, the last playoff seat.','for the '+SEATS+' seed, the last playoff seat.')+'</div>'}
+function lede(){var r=function(k,set,fav,cal){var d=HD[k];if(!d||!d.who)return '';var n='<b>'+esc(d.who)+'</b>';
+   return '<a href="'+link(d.who)+'" style="--ink:'+ink(d.who)+'">'+img(d.who)+'<p>'+(d.sure||d.px==='LOCK'?n+set:d.cl?n+cal:n+' is the <i data-k="ld:'+k+'">'+d.px+'</i> favorite '+fav)+'</p></a>'};
+ return '<div class="om-l">'+r('bib',' is locked into last place and will wear the bib.','to finish last and wear the bib.',' is called to finish last and wear the bib.')+
+  r('s'+SEATS,' has clinched the '+SEATS+' seed, the last playoff seat.','for the '+SEATS+' seed, the last playoff seat.',' is called for the '+SEATS+' seed, the last playoff seat.')+'</div>'}
 /* the owner strip sits under the odds for as long as there are odds to show, and at the top of the page otherwise (an owner's card,
    or the season settled). It is one element, moved, so its photos and its place along the row survive every redraw */
 function railHome(x){var slot=BODY.querySelector('.rs'),sc;if(!RAIL)return;
@@ -1073,7 +1077,7 @@ function drawOdds(k){var sp=SH[k];if(!sp||!M)return Promise.reject(new Error('no
    /* the head of the card */
    qBox(c,40,156,1000,406,30);c.fillStyle='#202020';c.fill();
    qT(c,sp.t,84,252,84,800,'#fff','left',600);qT(c,set?(bib?'locked into last place':'clinched'):sp.sub,84,306,37,600,'#9d9d9d','left',600);
-   qT(c,set?'SETTLED':'FAVORITE',996,240,29,800,set?'#53d337':'#9d9d9d','right');
+   qT(c,set?'SETTLED':sp.cl?'CALLED':'FAVORITE',996,240,29,800,set||sp.cl?'#53d337':'#9d9d9d','right');
    qFace(c,ims[sp.who],168,442,82,ink(sp.who),7);
    if(set)qT(c,sp.who,286,476,100,800,'#fff','left',700);
    else{qBox(c,742,374,254,136,16);c.fillStyle='#2a2a2a';c.fill();c.strokeStyle='#414141';c.lineWidth=2;c.stroke();qT(c,sp.px,869,472,84,800,'#53d337','center',226);qT(c,sp.who,286,476,100,800,'#fff','left',430)}
@@ -1147,7 +1151,7 @@ function league(){
    '<div class="om-g"><div class="om-c">'+su+sda+'</div><div class="om-c">'+sdb+'</div></div></div><div class="rs">'+tap+'</div><div class="rt">'+side+'</div><section>'+brk+'</section></div>';
  h+='<p class="note">'+(M.settled?'<b>The regular season is over.</b> These are the final seeds. ':'<b>How this is figured.</b> '+(live?'The seeds and records are the standings if every game ended at its current projection. ':'The seeds are the standings as they are. ')+
   'The percentages come from playing out the rest of the regular season 20,000 times'+(live?' from the live scores':M.alldone?' from Week '+M.week+'\u2019s final scores':'')+'. ')+'The top six get in, the top two get a bye, and 12th wears the bib. Ties go to total points.'+(M.settled?'':' The odds are the same chances written the way a sportsbook would, with no juice: 75% is \u2212300 and 25% is +300.')+
-  (M.settled?'':' While games are on, each graph shows today. Between game days it replays the week so far, starting Tuesday.'+(pastOn()?' Thursday night\u2019s odds were worked out afterwards from the game\u2019s play-by-play.':'')+' The odds are checked whenever the Rundown posts a play and every five minutes while a game is on, and the right edge is where they stand right now. A card reads Settled once nothing left to play can change who finishes there. Until then it names the favorite. No man is the favorite for two seeds: a man with the shortest odds for two seeds is named for the one where his odds are shorter, and the other seed names the next man.')+
+  (M.settled?'':' While games are on, each graph shows today. Between game days it replays the week so far, starting Tuesday.'+(pastOn()?' Thursday night\u2019s odds were worked out afterwards from the game\u2019s play-by-play.':'')+' The odds are checked whenever the Rundown posts a play and every five minutes while a game is on, and the right edge is where they stand right now. A race is called once one man\u2019s odds reach 99.5%, which is \u221219900, and the call is taken back only if his odds fall under 95%. A card reads Settled once nothing left to play can change who finishes there. Until a race is called or settled, its card names the favorite. No man is the favorite for two seeds: a man with the shortest odds for two seeds is named for the one where his odds are shorter, and the other seed names the next man.')+
   (M.pending&&M.started&&!M.settled?' The arrows show the change since Week '+M.week+' kicked off.':'')+'</p>';
  return h}
 /* the two buttons over the cards: one that would do nothing is dimmed */

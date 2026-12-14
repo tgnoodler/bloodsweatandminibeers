@@ -408,7 +408,7 @@ import math
 # while there are odds to show, back on top for an owner's card or a settled season
 assert 'om-h' not in watch and '<b>%s</b>' % NAME not in watch and 'Odds Machine' not in watch, \
     'the odds band no longer has a heading of its own'
-for need in ('function lede(){', "HD[k]={who:who,sure:o.sure||'',px:hm?hm.px:''};", "'to finish last and wear the bib.'", "'for the '+SEATS+' seed, the last playoff seat.'",
+for need in ('function lede(){', "HD[k]={who:who,sure:o.sure||'',cl:cl,px:hm?hm.px:''};", "'to finish last and wear the bib.'", "'for the '+SEATS+' seed, the last playoff seat.'",
              "' is locked into last place and will wear the bib.'", "' has clinched the '+SEATS+' seed, the last playoff seat.'", "<div class=\"om\">'+lede()+'<div class=\"om-t\">'",
              'function railHome(x){', "<div class=\"rs\">'+tap+'</div>", "BODY.innerHTML=SEL?person(SEL):league();railHome(rx);", "h=M.settled?tap+'<div class=\"cols\">"):
     assert need in watch, 'the watch page lost the top of the odds or the owner strip\'s place under them: %r' % need
@@ -454,7 +454,7 @@ for need in ('function suit(shown){', 'function seatNote(shown){', "return tape(
 # that open or shut them all. The page and its Python copy price the same number of seeds, and the recorder writes them under the
 # keys the page reads (s1 is the 1 seed)
 for need in ('function seedCard(j,shown,fv){', 'function favs(){', "who=o.sure||o.fav||(men[0]?men[0].n:''),", "' seed is the next man, '+fav+'.'", "t=['The '+SEATS+' seed is the last playoff seat.']", "'Chance of getting in: '", "{open:last,sure:sure,", 'function seedSay(j,rows){', 'function saySeed(f,j){', "return tape('sd','The '+(j+1)+' seed','odds to finish '+ord(j+1),k,",
-             "'<em>'+(o.sure?'Settled':'Favorite')+'</em>'", '<details class="tp \'+cls+\'" data-c="\'+key+\'"', "if(!M.settled){su=suit(shown);var FV=favs();for(var sj=0;sj<SLOTS;sj++){if(sj<Math.ceil(SLOTS/2))sda+=seedCard(sj,shown,FV);else sdb+=seedCard(sj,shown,FV)}}",
+             "'<em>'+(o.sure?'Settled':cl?'Called':'Favorite')+'</em>'", '<details class="tp \'+cls+\'" data-c="\'+key+\'"', "if(!M.settled){su=suit(shown);var FV=favs();for(var sj=0;sj<SLOTS;sj++){if(sj<Math.ceil(SLOTS/2))sda+=seedCard(sj,shown,FV);else sdb+=seedCard(sj,shown,FV)}}",
              '<button type="button" data-all="1">Expand all</button><button type="button" data-all="0">Collapse all</button>', "BODY.querySelectorAll('details.tp')",
              "all=readings().filter(function(r){return r[k]})", "p[n]['s'+(j+1)]=100*now.sd[j*N+i]/RUNS"):
     assert need in watch, 'the watch page lost its seed cards, their heads or the two buttons: %r' % need
@@ -579,6 +579,12 @@ for need in ('function preRow(k,men,r0,all){var bf=all.filter(function(r){return
              "(k0&&R[0].t>=k0-6e4&&R[0].t-k0<6e5?preRow(k,men,R[0],all):'')",
              "<p>Lineup and projection changes moved the odds before today\u2019s '+(cnt>1?'games':'game')+'.</p>"):
     assert need in watch, 'live tracking no longer says what moved the odds before kickoff: %r' % need
+# A race is called at a fixed rate (Tanner, Sunday 2026-12-13: "Let's get a rate and stick to it"): 99.5%, where the odds stop, and the
+# call holds until the man falls under 95%. Settled stays what it was, arithmetic
+for need in ('var CALL=99.5,HOLD=95;', 'function called(k,n,v,all,now){return v>=CALL||(v>=HOLD&&all.some(function(r){return r.t<=now&&rv(r,k,n)>=CALL}))}',
+             "(o.sure?'Settled':cl?'Called':'Favorite')", "' is called to finish last and wear the bib.'",
+             'A race is called once one man\\u2019s odds reach 99.5%'):
+    assert need in watch, 'a race is no longer called at the fixed rate: %r' % need
 # ---- and what that night did to each race, a sentence a card (Tanner, 2026-12-12: "since we know what moved the Thursday odds in
 # general can we state that in each card"). The sentences are in PAST.why. Their numbers were checked against the model's own runs
 # when they were written (the README says how); what can be held here is their shape and that they name owners the readings know
