@@ -1197,5 +1197,57 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-13 19:48",
+"clock": "7:48 PM",
+"kind": "outlook",
+"owner": "Ian",
+"id": "10236",
+"player": "Dalton Kincaid",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 7:10",
+"empty": false
+},
+{
+"time": "2026-12-13 19:48",
+"clock": "7:48 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "12501",
+"player": "Matthew Golden",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 7:10",
+"empty": false
+},
+{
+"time": "2026-12-13 19:48",
+"clock": "7:48 PM",
+"kind": "outlook",
+"owner": "Sko",
+"id": "8134",
+"player": "Khalil Shakir",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 7:10",
+"empty": false
+},
+{
+"time": "2026-12-13 19:48",
+"clock": "7:48 PM",
+"kind": "outlook",
+"owner": "Pelan",
+"id": "4983",
+"player": "DJ Moore",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 7:10",
+"empty": false
 }
 ]
