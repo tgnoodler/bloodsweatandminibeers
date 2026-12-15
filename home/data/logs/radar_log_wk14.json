@@ -1514,5 +1514,18 @@
 "win": "MON NIGHT",
 "game": "Q3 14:54",
 "empty": false
+},
+{
+"time": "2026-12-14 21:30",
+"clock": "9:30 PM",
+"kind": "warning",
+"owner": "Will",
+"id": "9480",
+"player": "Brenton Strange",
+"pos": "TE",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q4 14:51",
+"empty": false
 }
 ]
