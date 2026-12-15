@@ -364,3 +364,20 @@ retire the home build's Scoreboard, have it stop writing `sunday.html` and `wire
 ### The rate a race is called at
 
 A card on the End of Season Odds Tracker reads Favorite, then Called, then Settled. Called is a rate and Settled is arithmetic. A race is called for a man once his chance reaches 99.5% (`CALL` in `watch.html`), which is where the odds stop at −19900, and the call is taken back only if his chance falls under 95% (`HOLD`), judged against the week's readings, so a man sitting on the line does not flip between the two words. Settled is unchanged: nothing left to play can change who finishes there. The model and its Python copy are not touched; the call is made where the card is drawn.
+
+## The playoff weeks (15 to 17)
+
+The site follows the owners still playing for the jacket and nobody else (Tanner, 2026-12-15). There is no $50 for high
+score in these weeks, and an owner who is out, or on a bye, cannot be Iced.
+
+`build.playoffs()` reads Sleeper's winners bracket: the games on the way to the title, the seeds, the byes, and `in`, the
+owners with a game this week. The losers bracket and the third and fifth place games are never shown. The games come off
+the bracket because Sleeper's own list for Week 15 still had six ordinary games two days before kickoff.
+
+- The Scoreboard draws those games and a card for the byes. The high score has no money on it.
+- The Rundown (`engine.py`) follows only the owners in `po.in`, which `build.py` writes to `week.json`.
+- The Ice Radar gets the same owners from `radar.title_race()` in `MBM_TITLE_RACE` and spaces their faces evenly round the
+  dial. It still reads all twelve rosters to know who is a free agent.
+- The weekly report card lists only those owners.
+
+Rehearse a round with `python3 scoreboard/playoff_preview.py 1 out.html` (2 for the semifinals, 3 for the title game).

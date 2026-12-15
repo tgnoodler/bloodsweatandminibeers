@@ -41,12 +41,28 @@ def env():
     return e
 
 
+def title_race():
+    """The rosters the radar follows in each playoff week, off the winners bracket: {} until the playoffs. An error here
+    stops the pass, and the page that is up stays up, because a radar with the wrong owners on it calls Ices nobody owes."""
+    import build                                                 # build imports this file
+    api = 'https://api.sleeper.app/v1/'
+    with urllib.request.urlopen(urllib.request.Request(api + 'state/nfl', headers={'User-Agent': 'bsmb-scoreboard'}), timeout=60) as r:
+        if int(json.load(r)['week']) < build.PO_START:
+            return {}
+    with urllib.request.urlopen(urllib.request.Request(api + 'league/' + LEAGUE + '/winners_bracket', headers={'User-Agent': 'bsmb-scoreboard'}), timeout=60) as r:
+        race = build.title_race(json.load(r))
+    if not race:
+        raise ValueError('the winners bracket came back empty')
+    return race
+
+
 def run():
     """Build the radar and publish it if it changed. Returns True if the page was republished."""
     if not os.path.exists(os.path.join(HOME, 'build/iceradar.py')) or not os.path.exists(os.path.join(HOME, 'build/photos/smirnoff-ice.png')):
         return False                                             # not moved here yet
     setup()
     e = env()
+    e['MBM_TITLE_RACE'] = json.dumps(title_race())
     r = subprocess.run([sys.executable, os.path.join(HOME, 'build/iceradar.py'), '--html', '--check'], capture_output=True, text=True, env=e, timeout=240)
     last = (r.stdout.strip().splitlines() or [''])[-1]
     if r.returncode or last not in ('CHANGED', 'UNCHANGED'):

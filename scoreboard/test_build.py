@@ -384,11 +384,11 @@ for wk in (Ht['week'] + 1, Ht['week'] + 4, Ht['week'] + 6):
     assert said == ('Scoreboard, Week %d' % wk, 'Week %d' % wk), 'a page built for Week %d says %s' % (wk, said)
 print('the page says the week it was built for, however old the template is')
 
-# The playoff weeks (15, 16 and 17). Sleeper pairs the week's games off two brackets, and in the first and last round
-# it leaves four rosters with no game at all. Read plainly that is four games that look alike, with the two owners on
-# a bye and two more missing from the page. The bracket rows below are the shape Sleeper returned on 2026-12-11, and
-# the same shape as every season from 2023: games 1 and 2 are 4 v 5 and 6 v 3, the 1 and 2 seeds wait in games 3 and 4,
-# and the losers bracket mirrors it from the bottom of the table (9 v 8, 7 v 10, with 12th and 11th waiting).
+# The playoff weeks (15, 16 and 17), read off Sleeper's winners bracket. Only the owners with a game on the way to the
+# title are followed: an owner who is out is not on the page, in the Rundown or on the radar (Tanner, 2026-12-15). The rows
+# below are the shape Sleeper gives this league every season: games 1 and 2 are 4 v 5 and 6 v 3, and the 1 and 2 seeds wait
+# in games 3 and 4. Sleeper's own list of the week's games is not trusted: two days before Week 15 it still had six ordinary
+# ones (Ian v Craig) with the bracket already right.
 own = {'1': 'Ian', '2': 'Tanner', '3': 'Brad', '4': 'Will', '5': 'Craig', '6': 'Ty', '7': 'Hayden', '8': 'PJ', '9': 'Ethan', '10': 'Sko', '11': 'John T', '12': 'Pelan'}
 table = [(1, 20, 6, 1826.80), (2, 18, 8, 1961.14), (3, 16, 10, 1754.92), (11, 15, 11, 1724.28), (7, 15, 11, 1584.62), (6, 13, 13, 1697.08),
          (12, 13, 13, 1678.26), (8, 12, 14, 1630.96), (9, 10, 16, 1588.84), (4, 10, 16, 1543.58), (5, 7, 19, 1583.18), (10, 7, 19, 1448.06)]
@@ -411,55 +411,54 @@ def filled(rows, by, done, sleeper_fills=True):
                 if sleeper_fills and f.get('w') == m: r[k] = w
                 if sleeper_fills and f.get('l') == m: r[k] = l
     return rows
-def brackets(done_w=(), done_l=(), sleeper_fills=True):
-    wb, wby = bracket(11, 7, 6, 3); wby[3]['t1'], wby[4]['t1'] = 1, 2
-    lb, lby = bracket(9, 8, 12, 4); lby[3]['t1'], lby[4]['t1'] = 10, 5
-    return filled(wb, wby, done_w, sleeper_fills), filled(lb, lby, done_l, sleeper_fills)
+def brackets(done=(), sleeper_fills=True):
+    wb, by = bracket(11, 7, 6, 3); by[3]['t1'], by[4]['t1'] = 1, 2
+    return filled(wb, by, done, sleeper_fills)
 def week(games):
     """The week's matchups as Sleeper returns them: a matchup_id for the rosters that play, none for the rest."""
     mid = {t: i + 1 for i, g in enumerate(games) for t in g}
     return [{'roster_id': r, 'matchup_id': mid.get(r), 'starters': [], 'players': [], 'players_points': {}} for r in range(1, 13)]
 
-wb, lb = brackets()
-w15 = week([(7, 11), (3, 6), (8, 9), (4, 12)])
-po, order = build.playoffs(15, w15, own, wb, lb, records)
-assert (po['r'], po['name'], po['wk']) == (1, 'First round', 15), po
-assert order == [[11, 7], [3, 6], [8, 9], [4, 12]], order                         # playoff games first, the better seed on the left
+wb = brackets()
+w15 = week([(1, 5), (2, 10), (3, 9), (4, 11), (6, 12), (7, 8)])                    # what Sleeper listed on 2026-12-15
+po, order = build.playoffs(15, w15, own, wb, records)
+assert (po['r'], po['name'], po['wk'], po['end']) == (1, 'First round', 15, False), po
+assert order == [[11, 7], [3, 6]], order                                          # off the bracket, the better seed on the left
+assert po['in'] == ['John T', 'Hayden', 'Brad', 'Ty'], po['in']                   # the owners on a bye have no game, so no Ices either
 assert po['seed'] == {'Ian': 1, 'Tanner': 2, 'Brad': 3, 'John T': 4, 'Hayden': 5, 'Ty': 6}, po['seed']
-assert po['g'] == [{'k': 'po', 'x': 'Winner plays Ian', 'y': ' in the semifinals', 'w': '@ advances', 'z': ' to play Ian'},
-                   {'k': 'po', 'x': 'Winner plays Tanner', 'y': ' in the semifinals', 'w': '@ advances', 'z': ' to play Tanner'}, {'k': 'lb'}, {'k': 'lb'}], po['g']
+assert po['g'] == [{'x': 'Winner plays Ian', 'y': ' in the semifinals', 'w': '@ advances', 'z': ' to play Ian'},
+                   {'x': 'Winner plays Tanner', 'y': ' in the semifinals', 'w': '@ advances', 'z': ' to play Tanner'}], po['g']
 assert po['byes'] == [{'o': 'Ian', 'x': 'Plays John T or Hayden', 'g': 0}, {'o': 'Tanner', 'x': 'Plays Brad or Ty', 'g': 1}] and po['to'] == 'Semifinals', po
-assert all(set(order[b['g']]) == set(t for t, o in ((int(k), v) for k, v in own.items()) if o in b['x']) for b in po['byes']), 'a bye points at the wrong game'
-assert po['idle'] == ['Craig', 'Sko'], po['idle']                                 # 11th and 12th sit the week out in Sleeper's losers bracket
 assert json.loads(json.dumps(po)) == po                                           # it is kept in the page and compared with the next build's
-print('first round: the two playoff games lead, with seeds and who waits; the byes and the idle owners are named')
+assert build.title_race(wb) == {15: [11, 7, 6, 3], 16: [1, 2], 17: []} and build.title_race([]) == {}
+print('first round: the two playoff games come off the bracket, with seeds and who waits, and nobody else is followed')
 
-assert build.playoffs(14, w15, own, wb, lb, records) == (None, None)              # a regular week is left alone
-assert build.playoffs(15, w15, own, [], [], records) == (None, None)              # no bracket to read
-assert build.playoffs(15, week([(1, 2), (3, 4), (5, 6), (7, 8)]), own, wb, lb, records) == (None, None)   # games that are not the bracket's: the plain page
-assert build.playoffs(18, week([]), own, wb, lb, records) == (None, None)         # past the last round
+assert build.playoffs(14, w15, own, wb, records) == (None, None)                  # a regular week is left alone
+assert build.playoffs(15, w15, own, [], records) == (None, None)                  # no bracket to read
+assert build.playoffs(18, week([]), own, wb, records) == (None, None)             # past the last round
 swapped = [dict(r, settings=dict(r['settings'], wins=14)) if r['roster_id'] == 11 else r for r in records]
-po2, order2 = build.playoffs(15, w15, own, wb, lb, swapped)                       # the table and the bracket disagree on who is 4 and who is 5
-assert po2['seed'] == {} and [g['k'] for g in po2['g']] == ['po', 'po', 'lb', 'lb'] and order2 == [[7, 11], [3, 6], [8, 9], [4, 12]], (po2, order2)
+po2, order2 = build.playoffs(15, w15, own, wb, swapped)                           # the table and the bracket disagree on who is 4 and who is 5
+assert po2['seed'] == {} and order2 == [[7, 11], [3, 6]], (po2, order2)
 print('no seed is printed unless the bracket and the final table agree on all six')
 
-r1w, r1l = [(1, 7, 11), (2, 3, 6)], [(1, 8, 9), (2, 4, 12)]
+r1 = [(1, 7, 11), (2, 3, 6)]
 w16 = week([(1, 7), (2, 3), (6, 11), (8, 10), (4, 5), (9, 12)])
 for fills in (True, False):                                                       # before and after Sleeper writes the winners into the next round
-    wb, lb = brackets(r1w, r1l, fills)
-    po, order = build.playoffs(16, w16, own, wb, lb, records)
-    assert (po['r'], po['name']) == (2, 'Semifinals') and order == [[1, 7], [2, 3], [11, 6], [8, 10], [4, 5], [9, 12]], (fills, order)
-    assert po['g'][:3] == [{'k': 'po', 'x': 'Winner plays for the jacket', 'w': '@ plays for the jacket'}] * 2 + [{'k': 'pl', 'x': 'Fifth place'}], po['g']
-    assert [g['k'] for g in po['g'][3:]] == ['lb'] * 3 and po['byes'] == [] and po['idle'] == [], po
-wb, lb = brackets()                                                               # Sleeper has no results in yet but has paired the week
-po, order = build.playoffs(16, w16, own, wb, lb, records)
-assert order[:2] == [[1, 7], [2, 3]] and [g['k'] for g in po['g']] == ['po', 'po', 'lb', 'lb', 'lb', 'lb'], (order, po['g'])
-wb, lb = brackets(r1w + [(3, 1, 7), (4, 3, 2)], r1l + [(3, 10, 8), (4, 5, 4), (5, 9, 12)])
-po, order = build.playoffs(17, week([(1, 3), (2, 7), (5, 10), (4, 8)]), own, wb, lb, records)
-assert (po['r'], po['name']) == (3, 'Title game') and order == [[1, 3], [2, 7], [5, 10], [4, 8]], order
-assert po['g'] == [{'k': 'po', 'x': 'For the jacket', 'w': '@ wins the jacket'}, {'k': 'pl', 'x': 'Third place'}, {'k': 'lb'}, {'k': 'lb'}], po['g']
-assert po['byes'] == [] and po['idle'] == ['John T', 'Ty', 'Pelan', 'Ethan'], po['idle']      # the fifth-place pair of each bracket is done
-print('semifinals and the title game: what the winner gets, the place games named, nobody on a bye')
+    wb = brackets(r1, fills)
+    po, order = build.playoffs(16, w16, own, wb, records)
+    assert (po['r'], po['name']) == (2, 'Semifinals') and order == [[1, 7], [2, 3]], (fills, order)
+    assert po['g'] == [{'x': 'Winner plays for the jacket', 'w': '@ plays for the jacket'}] * 2 and po['byes'] == [], po
+    assert po['in'] == ['Ian', 'Hayden', 'Tanner', 'Brad'], 'the fifth place game is being followed'
+    assert build.title_race(wb)[16] == [1, 7, 2, 3]
+wb = brackets()                                                                   # Sleeper has no results in yet: the week's pairings say who the other man is
+assert build.playoffs(16, w16, own, wb, records)[1] == [[1, 7], [2, 3]]
+assert build.playoffs(16, week([]), own, wb, records) == (None, None)             # and with neither, the plain page
+wb = brackets(r1 + [(3, 1, 7), (4, 3, 2)])
+po, order = build.playoffs(17, week([(1, 3), (2, 7), (5, 10), (4, 8)]), own, wb, records)
+assert (po['r'], po['name'], po['end']) == (3, 'Title game', True) and order == [[1, 3]] and po['in'] == ['Ian', 'Brad'], (po, order)
+assert po['g'] == [{'x': 'For the jacket', 'w': '@ wins the jacket'}] and po['byes'] == [], po
+assert build.title_race(wb)[17] == [1, 3]
+print('semifinals and the title game: what the winner gets, no place games, nobody on a bye')
 
 # The page itself in a playoff week, as render() draws it from the template with what playoffs() read.
 faces = {}
@@ -468,53 +467,47 @@ for art in re.findall(r'<article class="fgt" data-i="\d+".*?</article>', tpl, fl
         faces[nm] = src
 Hp = dict(Ht, owners=own)
 blank = lambda ms: (ms, [], [], {}, {})                                           # lineups and nothing else: no schedule, no projections
-wb, lb = brackets()
-po, order = build.playoffs(15, w15, own, wb, lb, records)
+wb = brackets()
+po, order = build.playoffs(15, w15, own, wb, records)
 pg, H2 = build.render(tpl, Hp, 15, blank(w15), {}, po, order)
 plain, Hplain = build.render(tpl, Hp, 15, blank(w15), {})                         # the same week with no bracket to read
 assert '<title>Scoreboard, Week 15</title>' in pg and '<b class="ttl">Scoreboard</b><em class="po">Playoffs</em>' in pg, 'a playoff week does not say so in its header'
 assert build.DOOR[1] in pg and build.DOOR[0] not in pg and build.DOOR[0] in plain, 'in a playoff week the gold door is the way to the bracket'
 head = '<div class="pohd"><b>Playoffs</b><span>First round</span><i>Week 15</i></div><div class="fights">'
-lower = '<div class="pohd low"><span>The other games</span></div><div class="fights low">'
-idle = '<p class="idle"><span>No game this week</span><b>Craig</b><b>Sko</b></p>'
-marks = [head, '<article class="fgt po" data-i="0"', '<article class="fgt po" data-i="1"', '<div class="bye">', lower,
-         '<article class="fgt low" data-i="2"', '<article class="fgt low" data-i="3"', idle + '<div class="soft"></div><section class="wire" id="hubwire">']
+marks = [head, '<article class="fgt po" data-i="0"', '<article class="fgt po" data-i="1"', '<div class="bye">', '<div class="soft"></div><section class="wire" id="hubwire">']
 assert all(pg.count(m) == 1 for m in marks), [m for m in marks if pg.count(m) != 1]
-assert [pg.index(m) for m in marks] == sorted(pg.index(m) for m in marks), 'the playoff games, the byes, the other games and the idle owners are out of order'
-assert re.findall(r'<article class="fgt[^"]*" data-i="(\d+)" style="order:(\d+)"', pg) == [(str(i), str(i)) for i in range(4)], 'a card lost its number'
+assert [pg.index(m) for m in marks] == sorted(pg.index(m) for m in marks), 'the playoff games and the byes are out of order'
+assert re.findall(r'<article class="fgt[^"]*" data-i="(\d+)" style="order:(\d+)"', pg) == [('0', '0'), ('1', '1')], 'a card lost its number, or an owner who is out still has one'
 card = lambda i: re.search(r'<article class="fgt[^"]*" data-i="%d".*?</article>' % i, pg, flags=re.S).group(0)
 names = lambda h: re.findall(r'<span class="nm"(?: data-sd="(\d+)")?><i>([^<]+)</i>', h)
-assert [names(card(i)) for i in range(4)] == [[('4', 'John T'), ('5', 'Hayden')], [('3', 'Brad'), ('6', 'Ty')], [('', 'PJ'), ('', 'Ethan')], [('', 'Will'), ('', 'Pelan')]]
+assert [names(card(i)) for i in range(2)] == [[('4', 'John T'), ('5', 'Hayden')], [('3', 'Brad'), ('6', 'Ty')]]
 for i, who in ((0, 'Ian'), (1, 'Tanner')):                                        # what the winner gets, across the top of the card
     assert '<div class="stk"><span>Winner plays %s<u> in the semifinals</u></span></div><div class="fh"' % who in card(i), card(i)[:400]
-assert 'class="stk"' not in card(2) + card(3) and 'class="plc"' not in pg, 'a game off the road to the title was given a line'
-for i, (a, b) in enumerate((('John T', 'Hayden'), ('Brad', 'Ty'), ('PJ', 'Ethan'), ('Will', 'Pelan'))):
+for i, (a, b) in enumerate((('John T', 'Hayden'), ('Brad', 'Ty'))):
     assert re.findall(r'<img class="ph" src="([^"]+)"', card(i)) == [faces[a], faces[b]], 'card %d shows the wrong faces' % i
-bye = pg[pg.index('<div class="bye">'):pg.index(lower)]
+bye = pg[pg.index('<div class="bye">'):pg.index('<div class="soft"></div>')]
 seat = '<div class="feed %s"><img class="ph" src="%s" alt=""><div class="fb"><span class="nm" data-sd="%d"><i>%s</i></span><b class="sc">Bye</b><small class="pj">%s</small></div></div>'
 assert bye == ('<div class="bye"><div class="stk"><span>On a bye<u>, straight to the semifinals</u></span></div><div class="pic">'
                + seat % ('a', faces['Ian'], 1, 'Ian', 'Plays John T or Hayden') + seat % ('b', faces['Tanner'], 2, 'Tanner', 'Plays Brad or Ty') + '</div></div></div>'), bye
 body = pg[pg.index(head):pg.index('<div class="soft"></div>')]
-assert sorted([o for _, o in names(body)] + re.findall(r'<b>([^<]+)</b>', idle)) == sorted(own.values()), 'an owner is missing from the page or on it twice'
-quiet = pg[pg.index(lower):pg.index('<div class="soft"></div>')]                   # last place is settled by the regular season: the lower games say nothing else
-assert not re.search(r'\bbib\b|last place|loser|consolation|toilet|playoff|seed', re.sub(r'<[^>]+>', ' ', quiet), flags=re.I), 'the lower games say what they are for'
+assert sorted(o for _, o in names(body)) == sorted(['Ian', 'Tanner', 'Brad', 'John T', 'Hayden', 'Ty']), 'the page shows an owner who is out, or misses one who is not'
 assert pg.count('<div') - pg.count('</div>') == plain.count('<div') - plain.count('</div>') and pg.count('<span') - pg.count('</span>') == plain.count('<span') - plain.count('</span>'), 'the playoff page opens a box it does not close'
-assert H2['po'] == po and build.grab(pg, 'window.HUB')[2]['po'] == po and [(g['a'], g['b']) for g in H2['games']] == [('John T', 'Hayden'), ('Brad', 'Ty'), ('PJ', 'Ethan'), ('Will', 'Pelan')]
-print('the first-round page: Playoffs in the header, the two games with seeds and what the winner gets, the byes, the other games set apart, the idle owners named')
+assert H2['po'] == po and build.grab(pg, 'window.HUB')[2]['po'] == po and [(g['a'], g['b']) for g in H2['games']] == [('John T', 'Hayden'), ('Brad', 'Ty')]
+print('the first-round page: Playoffs in the header, the two games with seeds and what the winner gets, the byes, and nobody who is out')
 
 # a regular week, and a week whose bracket could not be read, carry none of it
 for page_, H_ in ((plain, Hplain), build.render(tpl, dict(Hp, po=po), 14, blank(twelve(lambda r: (r + 1) // 2)), {})):
     body_ = page_[page_.index('<div class="hub" id="hub">'):page_.index('<section class="wire" id="hubwire">')]
-    for mark in ('class="pohd', 'class="stk"', 'class="bye"', 'class="idle"', 'class="plc"', 'data-sd="', 'class="fgt po"', 'class="fgt low"', 'class="fights low"'):
+    for mark in ('class="pohd', 'class="stk"', 'class="bye"', 'data-sd="', 'class="fgt po"'):
         assert mark not in body_, 'a regular week carries %r' % mark
     assert 'po' not in H_ and '"po":' not in page_[:page_.index('</script>', page_.index('window.HUB'))] and '<em class="po">' not in page_ and build.DOOR[0] in page_
-assert len(re.findall(r'<article class="fgt" data-i="\d+"', plain)) == 4 and len(Hplain['games']) == 4
+assert len(re.findall(r'<article class="fgt" data-i="\d+"', plain)) == 6 and len(Hplain['games']) == 6
 # a page whose cards are not in the one box the playoff layout rebuilds keeps its plain run of cards
 odd = build.cards(tpl.replace('<div class="fights">', '<div class="fights" data-x="1">'), H2['games'], None, po)
-assert 'class="pohd' not in odd[odd.index('<div class="hub" id="hub">'):] and len(re.findall(r'<article class="fgt" data-i="\d+"', odd)) == 4
+assert 'class="pohd' not in odd[odd.index('<div class="hub" id="hub">'):] and len(re.findall(r'<article class="fgt" data-i="\d+"', odd)) == 2
 print('a regular week, and a week whose bracket cannot be read, are drawn the plain way')
 
-# the home page keeps its own plain cards, cut down to the games still on the way to the title: its headline is written from them
+# the home page keeps its own plain cards, the playoff games only: its headline is written from them
 hp, Hh = build.render(tpl, Hp, 15, blank(w15), {}, po, order, home=True)           # the template stands in for the home page: the same cards
 assert re.findall(r'<article class="fgt" data-i="(\d+)"', hp) == ['0', '1'] and 'class="fgt po"' not in hp and 'class="pohd' not in hp[hp.index('<div class="hub" id="hub">'):]
 assert [(g['a'], g['b']) for g in Hh['games']] == [('John T', 'Hayden'), ('Brad', 'Ty')] and Hh['po'] == po and '<em>Week 15</em>' in hp
@@ -524,30 +517,40 @@ wide, Hw = build.render(again, Hh2, 16, blank(twelve(lambda r: (r + 1) // 2)), {
 assert len(re.findall(r'<article class="fgt" data-i="\d+"', wide)) == 6 and len(Hw['games']) == 6 and 'po' not in Hw
 print('the home page in a playoff week: the playoff games only, in its own plain cards')
 
-# the semifinals and the title game: no byes, a small tab on the place game, four names in the idle line
-wb, lb = brackets(r1w, r1l)
-po16, order16 = build.playoffs(16, w16, own, wb, lb, records)
+# the semifinals and the title game
+po16, order16 = build.playoffs(16, w16, own, brackets(r1), records)
 p16 = build.render(tpl, Hp, 16, blank(w16), {}, po16, order16)[0]
-assert '<div class="pohd"><b>Playoffs</b><span>Semifinals</span><i>Week 16</i></div>' in p16 and 'class="bye"' not in p16 and 'class="idle"' not in p16
-assert re.findall(r'<article class="fgt( \w+)" data-i="(\d+)"', p16) == [(' po', '0'), (' po', '1'), (' low', '2'), (' low', '3'), (' low', '4'), (' low', '5')]
-assert p16.count('<div class="stk"><span>Winner plays for the jacket<u></u></span></div><div class="fh"') == 2 and p16.count('<div class="plc">Fifth place</div><div class="fh"') == 1
-assert '<div class="plc">Fifth place</div>' in re.search(r'<article class="fgt low" data-i="2".*?</article>', p16, flags=re.S).group(0)
-wb, lb = brackets(r1w + [(3, 1, 7), (4, 3, 2)], r1l + [(3, 10, 8), (4, 5, 4), (5, 9, 12)])
+assert '<div class="pohd"><b>Playoffs</b><span>Semifinals</span><i>Week 16</i></div>' in p16 and 'class="bye"' not in p16
+assert re.findall(r'<article class="fgt( \w+)" data-i="(\d+)"', p16) == [(' po', '0'), (' po', '1')]
+assert p16.count('<div class="stk"><span>Winner plays for the jacket<u></u></span></div><div class="fh"') == 2 and 'ifth place' not in p16[p16.index('<div class="pohd">'):p16.index('<section class="wire"')]
 w17 = week([(1, 3), (2, 7), (5, 10), (4, 8)])
-po17, order17 = build.playoffs(17, w17, own, wb, lb, records)
+po17, order17 = build.playoffs(17, w17, own, brackets(r1 + [(3, 1, 7), (4, 3, 2)]), records)
 p17 = build.render(tpl, Hp, 17, blank(w17), {}, po17, order17)[0]
-assert '<div class="pohd"><b>Playoffs</b><span>Title game</span><i>Week 17</i></div>' in p17 and 'class="bye"' not in p17
-assert p17.count('<div class="stk"><span>For the jacket<u></u></span></div><div class="fh"') == 1 and p17.count('<div class="plc">Third place</div><div class="fh"') == 1
-assert '<p class="idle"><span>No game this week</span><b>John T</b><b>Ty</b><b>Pelan</b><b>Ethan</b></p>' in p17
+assert '<div class="pohd"><b>Playoffs</b><span>Title game</span><i>Week 17</i></div>' in p17 and 'class="bye"' not in p17 and 'hird place' not in p17[p17.index('<div class="pohd">'):p17.index('<section class="wire"')]
+assert p17.count('<div class="stk"><span>For the jacket<u></u></span></div><div class="fh"') == 1 and len(re.findall(r'<article class="fgt', p17[p17.index('<div class="pohd">'):])) == 1
 assert names(re.search(r'<article class="fgt po" data-i="0".*?</article>', p17, flags=re.S).group(0)) == [('1', 'Ian'), ('3', 'Brad')]
-print('the semifinal and title pages: the round in the heading, the place games tabbed, nobody on a bye')
+print('the semifinal and title pages: the round in the heading, the title games and nothing else')
+
+# no $50 in the playoffs, on the page or on the report card, and only the owners with a game on the card
+tot = lambda *p: [{'roster_id': r, 'points': x} for r, x in p]
+base = '<span>Week 1 report &middot; 2026</span><h1>Week 1</h1><div class="pod"><div><i>1</i></div></div><p class="say">x</p><div class="ice"><h2>Ice report</h2></div><div class="ft">'
+import report as weekly
+reg = weekly.card(base, 14, tot((1, 150), (5, 160), (3, 90)), own, [])
+assert 'Craig took the high score and the $50 over Ian by 10.0.' in reg, reg
+pc = weekly.card(base, 17, tot((1, 150), (5, 160), (3, 90)), own, [], ['Ian', 'Brad'])
+assert 'Ian took the high score over Brad by 60.0, and it was never close.' in pc and '$50' not in pc and 'Craig' not in pc and pc.count('<div class="n">') == 2, pc
+assert "money=PO||+H.week>14?'':'$'+(H.money||50)" in tpl, 'the page offers the $50 in the playoffs'
+print('no $50 in the playoffs')
 
 # what the page's own script needs to draw a playoff week, and the rehearsal that holds a page on the scores it was built with
-for need in ('var PO=H.po||null;', "if(PO){setH(box,'');return}", "stk:q('.stk span')", "low=!!(pg&&pg.k!=='po')", "pg.w.replace('@',won)",
+for need in ('var PO=H.po||null;', "if(PO){setH(box,'');return}", "stk:q('.stk span')", "pg.w.replace('@',won)",
              "var BYE=[].slice.call(R.querySelectorAll('.bye .pj'));", "setT(BYE[k],w?'Plays '+w:(b.x||''))", 'fx[i].won=won;',
-             'if(SIM.seed){applyScores(SEED.sc);ms=SEED.ms;', '.hub .pohd{', '.hub .pohd.low{', '.hub .stk{', '.hub .plc{', '.hub .bye{', '.hub .idle{',
+             'if(SIM.seed){applyScores(SEED.sc);ms=SEED.ms;', '.hub .pohd{', '.hub .stk{', '.hub .bye{',
              '.hub .nm[data-sd]:before{content:attr(data-sd)', '.plate em.po{'):
     assert need in tpl, 'the Scoreboard template lost %r, which a playoff week needs' % need
+for gone in ('.idle{', '.plc{', '.pohd.low', 'The other games'):
+    assert gone not in tpl, 'the template still has a place for owners who are out: %r' % gone
+assert tpl.count('if(!isIn(o))') == 2 and 'isIn(H.owners[t.roster_id])' in tpl, 'the page counts owners who are out'
 assert tpl.count('<div class="fights">') == 1 and '</article></div><div class="soft"></div>' in tpl, 'the cards are no longer in the one box the playoff layout rebuilds'
 print('the template carries the playoff layout, and #sim=seed holds a rehearsal page still')
 

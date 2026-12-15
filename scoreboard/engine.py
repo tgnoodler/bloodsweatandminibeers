@@ -57,6 +57,9 @@ class Engine:
     def tick(self, now, sc, ms, stats, injury=None):
         s, W = self.s, self.W
         players, owners = W.get('players') or {}, W.get('owners') or {}
+        on = (W.get('po') or {}).get('in')
+        if on:                  # a playoff week: an owner who is out, or on a bye, is not followed and cannot be Iced
+            owners = {k: v for k, v in owners.items() if v in on}
         G = game_states(sc)
         games = list({g['k']: g for g in G.values()}.values())
         if not games or not ms:

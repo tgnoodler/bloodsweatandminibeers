@@ -29,6 +29,7 @@ import radar
 LEAD_MS = 12 * 3600 * 1000      # move to the new week this long before its first kickoff
 BUILD = 11                      # bump to make the job rebuild pages it built earlier
 PO_START = 15                   # the league's first playoff week. Its own setting, kept here because the league file is never read
+PO_END = 17                     # and its last, the title game
 PO_NAMES = ('Title game', 'Semifinals', 'First round')      # the rounds, counted back from the last
 HERE = 'scoreboard/'
 PROJ = '/projections/nfl/%s/%d?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K&position[]=DEF'
@@ -103,55 +104,64 @@ def bracket_seeds(wb):
         return {}
 
 
-def playoffs(week, ms, own, wb, lb, rosters):
-    """A playoff week, read off Sleeper's two brackets (never the league file).
+def seats(wb):
+    """Each bracket game's two rosters: named in its row, or the winner or loser of the game that feeds the slot."""
+    by, out = {r['m']: r for r in wb}, {}
+    for r in wb:
+        two = []
+        for k in ('t1', 't2'):
+            t, f = r.get(k), r.get(k + '_from') or {}
+            for res in ('w', 'l'):
+                t = t or (by.get(f.get(res)) or {}).get(res)
+            two.append(t)
+        out[r['m']] = two
+    return out
 
-    Returns (po, order). `order` is the week's pairs as the page draws them: the games still on the way to the title
-    first, then the place games of the winners bracket, then the rest, with the better seed on the left where both
-    sides have one. `po` is what the page says about them: the round, the six seeds, a line for each game in that
-    order, the owners on a bye with who they wait for (and which game on the page decides it), and the owners with
-    no game at all.
 
-    (None, None) in a regular week, and whenever the week's games are not the ones the bracket calls for: the page is
-    then drawn the plain way, which says less but nothing wrong."""
+def on_the_way(r):
+    """A game that leads to the title. The fifth and third place games are in the same bracket and do not."""
+    return r.get('p') in (None, 1) and not any('l' in f for f in (r.get('t1_from') or {}, r.get('t2_from') or {}))
+
+
+def title_race(wb):
+    """The rosters with a game on the way to the title in each playoff week, as far as the bracket knows them:
+    {15: [11, 7, 12, 3], 16: [1, 2], 17: []} before the first round is played."""
+    at = seats(wb)
+    return {PO_START + n: [t for r in sorted(wb, key=lambda r: r['m']) if r['r'] == n + 1 and on_the_way(r) for t in at[r['m']] if t]
+            for n in range(max([r['r'] for r in wb] or [0]))}
+
+
+def playoffs(week, ms, own, wb, rosters):
+    """A playoff week, read off Sleeper's winners bracket (never the league file).
+
+    Only the owners still playing for the title are followed (Tanner, 2026-12-15: no Ices for an owner who is out, and
+    the page follows the winners bracket only), so the losers bracket and the place games are left out altogether.
+
+    Returns (po, order). `order` is the games on the way to the title, with the better seed on the left. `po` is what
+    the page says about them: the round, the six seeds, a line for each game in that order, the owners with a game
+    (`in`: the only ones the Rundown and the Ice count follow), and the owners on a bye and who they wait for.
+
+    The games come from the bracket and not from the week's own pairings: on 2026-12-15 Sleeper had the bracket right
+    and still listed Week 15 as six ordinary games. The pairings are asked only who the other man is when the bracket
+    has not been told who won yet. (None, None) in a regular week, and when neither can name a game's two owners."""
     if week < PO_START or not wb:
         return None, None
     rnd, last = week - PO_START + 1, max(r['r'] for r in wb)
     if rnd > last:
         return None, None
     rname = lambda r: PO_NAMES[last - r] if last - r < len(PO_NAMES) else 'Round %d' % r
-
-    def teams(rows):
-        """Each game's two rosters: named in its row, or the winner or loser of the game that feeds the slot."""
-        by, out = {r['m']: r for r in rows}, {}
-        for r in rows:
-            two = []
-            for k in ('t1', 't2'):
-                t, f = r.get(k), r.get(k + '_from') or {}
-                for res in ('w', 'l'):
-                    t = t or (by.get(f.get(res)) or {}).get(res)
-                two.append(t)
-            out[r['m']] = two
-        return out
-
-    week_pairs = sorted(pairs(ms))
-    found = {}                                          # a pair of the week -> (which bracket, its row there)
-    for which, rows in (('w', wb), ('l', lb or [])):
-        tm, now = teams(rows), [r for r in rows if r['r'] == rnd]
-        for full in (True, False):                      # both rosters named; then, where Sleeper has not written the
-            for r in now:                               # other one in yet, the one it has
-                if any(v[1] is r for v in found.values()):
-                    continue
-                known = [t for t in tm[r['m']] if t]
-                for p in week_pairs:
-                    if tuple(p) not in found and (set(known) == set(p) if full else len(known) == 1 and known[0] in p):
-                        found[tuple(p)] = (which, r)
-                        break
-    wt = teams(wb)
-    on_the_way = lambda r: r.get('p') in (None, 1) and not any('l' in f for f in (r.get('t1_from') or {}, r.get('t2_from') or {}))
-    live = [(p, r) for p, (which, r) in found.items() if which == 'w' and on_the_way(r)]
-    if len(live) != len([r for r in wb if r['r'] == rnd and on_the_way(r)]):
-        return None, None                               # a playoff game the week does not have, or the other way round
+    at = seats(wb)
+    live = []
+    for r in sorted((r for r in wb if r['r'] == rnd and on_the_way(r)), key=lambda r: r['m']):
+        p = [t for t in at[r['m']] if t]
+        if len(p) == 1:
+            p = next((q for q in pairs(ms) if p[0] in q), p)
+        if len(set(p)) != 2:
+            return None, None
+        live.append((sorted(p), r))
+    playing = [t for p, _ in live for t in p]
+    if not live or len(set(playing)) != len(playing):
+        return None, None
 
     place = standing(rosters)
     seed = bracket_seeds(wb)
@@ -160,29 +170,21 @@ def playoffs(week, ms, own, wb, lb, rosters):
     name = lambda t: own[str(t)]
     side = lambda p: sorted(p, key=lambda t: seed[t]) if all(t in seed for t in p) else sorted(p)
 
-    order, g, slot = [], [], {}
-    for p, r in sorted(live, key=lambda x: x[1]['m']):
-        slot[r['m']] = len(order)                       # where this game sits on the page
+    order, g = [], []
+    for p, r in live:
         nxt = next((n for n in wb if {'w': r['m']} in (n.get('t1_from'), n.get('t2_from'))), None)
         if r.get('p') == 1:
-            line = {'k': 'po', 'x': 'For the jacket', 'w': '@ wins the jacket'}
+            line = {'x': 'For the jacket', 'w': '@ wins the jacket'}
         elif nxt and nxt.get('p') == 1:
-            line = {'k': 'po', 'x': 'Winner plays for the jacket', 'w': '@ plays for the jacket'}
+            line = {'x': 'Winner plays for the jacket', 'w': '@ plays for the jacket'}
         elif nxt:
-            ahead, to = [t for t in wt[nxt['m']] if t and t not in p], rname(nxt['r']).lower()
-            line = ({'k': 'po', 'x': 'Winner plays %s' % name(ahead[0]), 'y': ' in the %s' % to, 'w': '@ advances', 'z': ' to play %s' % name(ahead[0])}
-                    if len(ahead) == 1 else {'k': 'po', 'x': 'Winner goes to the %s' % to, 'w': '@ advances', 'z': ' to the %s' % to})
+            ahead, to = [t for t in at[nxt['m']] if t and t not in p], rname(nxt['r']).lower()
+            line = ({'x': 'Winner plays %s' % name(ahead[0]), 'y': ' in the %s' % to, 'w': '@ advances', 'z': ' to play %s' % name(ahead[0])}
+                    if len(ahead) == 1 else {'x': 'Winner goes to the %s' % to, 'w': '@ advances', 'z': ' to the %s' % to})
         else:
-            line = {'k': 'po'}
+            line = {}
         order.append(side(p)); g.append(line)
-    spot = {3: 'Third place', 5: 'Fifth place', 7: 'Seventh place'}
-    rest = [(p, found.get(tuple(p))) for p in week_pairs if tuple(p) not in {q for q, _ in live}]
-    rank = lambda x: (0, x[1][1]['m']) if x[1] and x[1][0] == 'w' else (1, x[1][1]['m']) if x[1] else (2, 0)
-    for p, hit in sorted(rest, key=rank):               # sorted() keeps the pairs nobody claimed in their own order
-        order.append(side(p))
-        g.append({'k': 'pl', 'x': spot[hit[1]['p']]} if hit and hit[0] == 'w' and hit[1].get('p') in spot else {'k': 'lb'})
 
-    playing = {t for p in week_pairs for t in p}
     byes, to = [], ''
     for r in sorted(wb, key=lambda r: r['m']):
         if r['r'] <= rnd or not on_the_way(r):
@@ -191,22 +193,19 @@ def playoffs(week, ms, own, wb, lb, rosters):
             t = r.get(k)
             if t and not r.get(k + '_from') and t not in playing:
                 feeder = (r.get(k2 + '_from') or {}).get('w')
-                two = side([x for x in (wt.get(feeder) or []) if x])
-                bye = {'o': name(t), 'x': ('Plays %s or %s' % (name(two[0]), name(two[1]))) if len(two) == 2 else ''}
-                if feeder in slot:
-                    bye['g'] = slot[feeder]             # once that game is final the page names its winner instead
-                byes.append((seed.get(t, 99), r['m'], bye))
+                two = side([x for x in (at.get(feeder) or []) if x])
+                b = {'o': name(t), 'x': ('Plays %s or %s' % (name(two[0]), name(two[1]))) if len(two) == 2 else ''}
+                b.update({'g': i for i, (_, q) in enumerate(live) if q['m'] == feeder})      # the card whose winner he plays
+                byes.append((seed.get(t, 99), r['m'], b))
                 to = to or rname(r['r'])
-    waiting = {b[2]['o'] for b in byes}
-    idle = sorted((t['roster_id'] for t in ms if t['roster_id'] not in playing and name(t['roster_id']) not in waiting), key=lambda t: place.get(t, 99))
-    po = {'r': rnd, 'wk': week, 'name': rname(rnd), 'seed': {name(t): n for t, n in seed.items()}, 'g': g,
-          'byes': [b[2] for b in sorted(byes, key=lambda b: b[:2])], 'to': to, 'idle': [name(t) for t in idle]}
+    po = {'r': rnd, 'wk': week, 'name': rname(rnd), 'end': rnd == last, 'seed': {name(t): n for t, n in seed.items()}, 'g': g,
+          'in': [name(t) for p in order for t in p], 'byes': [b[2] for b in sorted(byes, key=lambda b: b[:2])], 'to': to}
     return json.loads(json.dumps(po)), [list(p) for p in order]
 
 
-def week_data(H, week, ms, sc, sc_next, players_db, proj, po=None, order=None, only_po=False):
+def week_data(H, week, ms, sc, sc_next, players_db, proj, po=None, order=None):
     """The week's data in the shape the Scoreboard page carries it. In a playoff week `po` and `order` are what
-    playoffs() made of it; `only_po` keeps just the games still on the way to the title (the home page's headline)."""
+    playoffs() made of it, and the games are the ones on the way to the title and no others."""
     own, sd = H['owners'], H.get('sd', SD)
     players, pos = {}, {}
     for t in ms:
@@ -226,8 +225,6 @@ def week_data(H, week, ms, sc, sc_next, players_db, proj, po=None, order=None, o
         ap, bp = round(exp(byid[x]), 2), round(exp(byid[y]), 2)
         games.append({'a': own[str(x)], 'b': own[str(y)],
                       'aw': round(phi((ap - bp) / (sd * math.sqrt(2))) * 100, 2), 'ap': ap, 'bp': bp})
-    if po and only_po:
-        games = games[:sum(1 for g in po['g'] if g['k'] == 'po')]
     kick = {}
     for g in sc:
         m = g.get('metadata') or {}
@@ -263,12 +260,9 @@ def week_data(H, week, ms, sc, sc_next, players_db, proj, po=None, order=None, o
 def cards(s, games, faces=None, po=None):
     """Rewrite the matchup cards in the page for this week's pairings, however many there are.
 
-    In a playoff week (`po`, from playoffs()) the games still on the way to the title come first under a heading of
-    their own, each with its seeds and a line across the top saying what the winner gets. The owners on a bye are
-    drawn after them as a game with nobody to play. The other games follow under a plain heading, drawn small, and
-    the owners with no game at all are named in one line. Nothing here says what the other games are for. Sleeper
-    runs its losers bracket upside down for this league (the lower score moves on, towards a last-place game), but
-    last place here is settled by the regular season, and the page must not hint otherwise."""
+    In a playoff week (`po`, from playoffs()) the games are the ones on the way to the title and no others, under a
+    heading of their own, each with its seeds and a line across the top saying what the winner gets. The owners on a
+    bye are drawn after them as a game with nobody to play. An owner who is out is not on the page at all."""
     arts = re.findall(r'<article class="fgt" data-i="\d+".*?</article>', s, flags=re.S)
     if not arts:
         return s
@@ -301,26 +295,22 @@ def cards(s, games, faces=None, po=None):
     esc, seed = html.escape, po.get('seed') or {}
     tag = lambda o: '<span class="nm"%s><i>%s</i>' % ((' data-sd="%d"' % seed[o]) if o in seed else '', o)
     strap = lambda x, y='': '<div class="stk"><span>%s<u>%s</u></span></div>' % (esc(x), esc(y))
-    top, low = [], []
+    top = []
     for i, art in enumerate(out):
-        line = po['g'][i] if i < len(po['g']) else {'k': 'lb'}
-        on = line['k'] == 'po'
-        art = art.replace('<article class="fgt"', '<article class="fgt %s"' % ('po' if on else 'low'), 1)
-        if on:
-            for o in (games[i]['a'], games[i]['b']):
-                art = art.replace('<span class="nm"><i>%s</i>' % o, tag(o), 1)
-        if line.get('x'):                               # what the winner gets, across the top; a place game wears a small tab instead
-            art = art.replace('<div class="fh"', (strap(line['x'], line.get('y', '')) if on else '<div class="plc">%s</div>' % esc(line['x'])) + '<div class="fh"', 1)
-        (top if on else low).append(art)
+        line = po['g'][i]
+        art = art.replace('<article class="fgt"', '<article class="fgt po"', 1)
+        for o in (games[i]['a'], games[i]['b']):
+            art = art.replace('<span class="nm"><i>%s</i>' % o, tag(o), 1)
+        if line.get('x'):                               # what the winner gets, across the top
+            art = art.replace('<div class="fh"', strap(line['x'], line.get('y', '')) + '<div class="fh"', 1)
+        top.append(art)
     bye = ''
     if po.get('byes'):
         seat = '<div class="feed %s"><img class="ph" src="%s" alt=""><div class="fb">%s</span><b class="sc">Bye</b><small class="pj">%s</small></div></div>'
         bye = ('<div class="bye">' + strap('On a bye', (', straight to the %s' % po['to'].lower()) if po.get('to') else '') + '<div class="pic">'
                + ''.join(seat % ('ab'[n % 2], feed.get(x['o'], ''), tag(x['o']), esc(x.get('x', ''))) for n, x in enumerate(po['byes'])) + '</div></div>')
     head = '<div class="pohd"><b>Playoffs</b><span>%s</span><i>Week %d</i></div>' % (esc(po['name']), po['wk'])
-    rest = ('<div class="pohd low"><span>The other games</span></div><div class="fights low">' + ''.join(low) + shut) if low else ''
-    idle = ('<p class="idle"><span>No game this week</span>%s</p>' % ''.join('<b>%s</b>' % esc(o) for o in po['idle'])) if po.get('idle') else ''
-    return s[:a - len(box)] + head + box + ''.join(top) + bye + shut + rest + idle + s[b + len(shut):]
+    return s[:a - len(box)] + head + box + ''.join(top) + bye + s[b:]
 
 
 def wire_up(s):
@@ -345,7 +335,7 @@ def render(s, H, week, data, status, po=None, order=None, home=False):
     read it. The home page (`home`) keeps its plain run of cards, cut down to the games still on the way to the
     title, because its headline is written from them."""
     ms, sc, sc_next, players_db, proj = data
-    H2, lean, seed_sc = week_data(H, week, ms, sc, sc_next, players_db, proj, po, order, only_po=home)
+    H2, lean, seed_sc = week_data(H, week, ms, sc, sc_next, players_db, proj, po, order)
     a, b, _ = grab(s, 'window.HUB')
     s = s[:a] + json.dumps(H2, separators=(',', ':'), ensure_ascii=False) + s[b:]
     seed = grab(s, 'window.HUBSEED')
@@ -479,8 +469,8 @@ def main(force=False):
     starts = [g['start_time'] for g in sc if g.get('start_time')]
     if not starts:
         print('no schedule for week', week); return
-    due = now_ms() >= min(starts) - LEAD_MS
-    target = week if due else week - 1
+    due = now_ms() >= min(starts) - LEAD_MS and week <= PO_END     # the league is done after the title game: its final stays up
+    target = min(week if due else week - 1, PO_END)
     wk = read_json(HERE + 'week.json') or {}
     if not due:
         # between weeks: last week's final stays up, and is put right again if the home computer rebuilds a page
@@ -494,8 +484,8 @@ def main(force=False):
     po = order = None
     if target >= PO_START:                              # the playoffs: two brackets and the final table, never the league file
         lg = '/v1/league/%s/' % Hs['league']
-        po, order = playoffs(target, ms, Hs['owners'], get(lg + 'winners_bracket'), get(lg + 'losers_bracket'), get(lg + 'rosters'))
-        print('playoff week:', (po['name'], po['seed'], po['byes'], po['idle']) if po else 'the bracket and the week\'s games do not line up, so the page is drawn the plain way')
+        po, order = playoffs(target, ms, Hs['owners'], get(lg + 'winners_bracket'), get(lg + 'rosters'))
+        print('playoff week:', (po['name'], po['seed'], po['in'], po['byes']) if po else 'the bracket does not name its games yet, so the page is drawn the plain way')
     same = lambda H: (ids == set(H.get('players') or {}) and kick == (H.get('kick') or {}) and not moved(H.get('players') or {})
                       and H.get('po') == po)
     fresh = lambda H: bool(H) and H.get('week') == target and H.get('cloudv') == BUILD and same(H)

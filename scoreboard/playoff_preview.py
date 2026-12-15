@@ -10,8 +10,7 @@ builds the real one (build.playoffs and build.render), from:
   - a bracket in the shape Sleeper gives this league, laid over the twelve owners in the order given. With no
     order given it is the table as Sleeper has it now, which is not final until the regular season ends.
   - for rounds 2 and 3, earlier rounds that are made up, and only those: the better seed won every game in the
-    winners bracket, and in the losers bracket, which Sleeper runs upside down for this league (the lower score
-    moves on), the worse-placed owner moved on.
+    bracket.
 
 It writes OUT.html and nothing else: no page of the site, no file under scoreboard/. The page it writes holds
 itself in rehearsal (#sim=seed, which shows the scores it was built with and fetches nothing), so it cannot start
@@ -66,13 +65,10 @@ def rehearse(rnd, names=()):
         table = sorted(place, key=place.get)
     rank = {t: i + 1 for i, t in enumerate(table)}
     records = [{'roster_id': t, 'settings': {'wins': 12 - i, 'losses': i, 'ties': 0, 'fpts': 0}} for i, t in enumerate(table)]
-    wb, lb = play(rows(table[:6]), rank, rnd), play(rows(table[:5:-1]), {t: -n for t, n in rank.items()}, rnd)
+    wb = play(rows(table[:6]), rank, rnd)
 
     ms = get(lg + 'matchups/%d' % week)
-    games = [(r['t1'], r['t2']) for br in (wb, lb) for r in br if r['r'] == rnd]
-    mid = {t: i + 1 for i, g in enumerate(games) for t in g}
-    ms = [dict(t, matchup_id=mid.get(t['roster_id'])) for t in ms]              # this week's lineups, paired the bracket's way
-    po, order = build.playoffs(build.PO_START + rnd - 1, ms, own, wb, lb, records)
+    po, order = build.playoffs(build.PO_START + rnd - 1, ms, own, wb, records)
     assert po, 'the made-up bracket did not read as a playoff week'
 
     sc = get('/scores/nfl/regular/%s/%d' % (season, week))
@@ -83,7 +79,7 @@ def rehearse(rnd, names=()):
         after = []
     feed = read_json(build.HERE + 'wire.json') or {}
     feed = feed if feed.get('week') == week else {}
-    status = {'week': po['wk'], 'confirmed': len(feed.get('iced') or []), 'warnings': 0, 'in_play': False, 'live': False, 'witching': [], 'built': now_ms()}
+    status = {'week': po['wk'], 'confirmed': sum(1 for x in feed.get('iced') or [] if x.get('owner') in po['in']), 'warnings': 0, 'in_play': False, 'live': False, 'witching': [], 'built': now_ms()}
     return {'tpl': tpl, 'H': H, 'po': po, 'order': order, 'data': (ms, sc, after, get('/v1/players/nfl'), proj), 'status': status,
             'feed': feed, 'week': week, 'table': [own[str(t)] for t in table]}
 
@@ -94,15 +90,17 @@ def main(rnd, out, names):
     page, H2 = build.render(R['tpl'], R['H'], po['wk'], R['data'], R['status'], po, R['order'])
     a, b, _ = build.grab(page, 'window.HUB')
     # the Rundown as it stands, less the lines about this week's real pairings (leads and swings), which the bracket has redrawn
-    H2.update(wire=[e for e in feed.get('ev') or [] if e.get('kind') not in ('lead', 'swing', 'ender')], tds=feed.get('tds') or 0, iced=feed.get('iced') or [])
+    on = lambda e: e.get('owner') in po['in']                                   # and only the owners with a playoff game, as the engine does it
+    ev = [e for e in feed.get('ev') or [] if e.get('kind') not in ('lead', 'swing', 'ender') and on(e)]
+    H2.update(wire=ev, tds=sum(1 for e in ev if e['kind'] == 'td'), iced=[x for x in feed.get('iced') or [] if on(x)])
     page = page[:a] + json.dumps(H2, separators=(',', ':'), ensure_ascii=False) + page[b:]
     page = page.replace('<body>', '<body>' + HOLD, 1).replace('href="sunday.html"', 'href="scoreboard.html"')
     open(out, 'w').write(page)
     print('%s: %s, Week %d, drawn from Week %d as it stands' % (out, po['name'], po['wk'], R['week']))
     print('  the table used:', ', '.join(R['table']))
     for g, line in zip(H2['games'], po['g']):
-        print('  %-7s %s v %s  %s' % (line['k'], g['a'], g['b'], line.get('x', '')))
-    print('  byes:', po['byes'], '| no game:', po['idle'])
+        print('  %s v %s  %s' % (g['a'], g['b'], line.get('x', '')))
+    print('  byes:', po['byes'])
 
 
 if __name__ == '__main__':

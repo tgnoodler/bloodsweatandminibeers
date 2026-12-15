@@ -95,6 +95,13 @@ WITCHING = [lab for lab, w_ in WINDOWS.items() if w_['n'] and not w_['over'] and
 SHORT = {'in the Europe game': 'EUROPE', 'on Thursday night': 'THU NIGHT', 'in the noon games': 'SUN NOON', "in the 3 o'clock games": 'SUN 3PM', 'on Sunday night': 'SUN NIGHT', 'on Monday night': 'MON NIGHT'}
 team_window = {t: SHORT.get(lab, re.sub(r'^(in the |on )', '', lab).upper()) for lab, w_ in WINDOWS.items() for t in w_['teams']}
 m = get(f'https://api.sleeper.app/v1/league/{LEAGUE}/matchups/{W}')
+# The playoffs (Weeks 15 to 17): only the owners with a game on the way to the title are on the radar, and only they can be Iced. The cloud's
+# scoreboard/radar.py reads them off the bracket. After the title game nobody is.
+ALL_TEAMS = m                # all twelve, for who is a free agent: a man on the bench of an owner who is out cannot be picked up
+RACE = json.loads(os.environ.get('MBM_TITLE_RACE') or '{}')
+if RACE:
+    OWNERS = {k: v for k, v in OWNERS.items() if k in (RACE.get(str(W)) or [])}
+    m = [t for t in m if t['roster_id'] in OWNERS]
 STATS = get(f'https://api.sleeper.app/v1/stats/nfl/regular/{season}/{W}')
 
 now = datetime.datetime.now()
@@ -200,7 +207,7 @@ def can_still_fill(t, idx):
         out.append(p_)
     return out
 ROSTER_MAX = len(_LEAGUE_POS) if '_LEAGUE_POS' in dir() else 15
-_ROSTERED = {p_ for t_ in m for p_ in (t_.get('players') or [])}
+_ROSTERED = {p_ for t_ in ALL_TEAMS for p_ in (t_.get('players') or [])}
 _FA = {}
 def _unlocked(p_):
     """Not locked: his game has not kicked off, or his team is on a bye (Sleeper locks a player at his own kickoff)."""
@@ -630,14 +637,15 @@ def scope_html():
               '<path d="M50 11v78M11 50h78" stroke="#5FA8D3" stroke-opacity=".18" stroke-width=".3"/>')
     faces = ''; dots = ''
     # Ices sit on the frost circle in the middle, spaced evenly in the order of their owners around the rim
+    gap = 360 / max(1, len(OWNERS)); spot_ = {n: i * gap for i, n in enumerate(OWNERS.values())}   # twelve owners: every 30 degrees
     rid_ = {n: k for k, n in OWNERS.items()}
     iced = sorted(((rid_[n], r) for n, rows in by['confirmed'].items() for r in rows), key=lambda t: (t[0], t[1]['pts']))
     ice_at = {}
     if iced:
-        rad_c = 7 if len(iced) <= 6 else 9; start = (iced[0][0] - 1) * 30
+        rad_c = 7 if len(iced) <= 6 else 9; start = spot_[OWNERS[iced[0][0]]]
         for j, (k_, r) in enumerate(iced): ice_at[r['id']] = (start + j * 360 / len(iced), rad_c if len(iced) > 1 else 0)
     for k, n in OWNERS.items():
-        deg = (k - 1) * 30; x, y = at(deg, 43.5); st = owner_state(n)
+        deg = spot_[n]; x, y = at(deg, 43.5); st = owner_state(n)
         tc = TIER[st][0] if st != 'clear' else '#ffffff'
         faces += f'<img class="face{" on" if st != "clear" else ""}" src="{owner_img(n)}" alt="{n}" title="{n}" style="left:{x:.2f}%;top:{y:.2f}%;--tc:{tc}">'
         for kind in LADDER:

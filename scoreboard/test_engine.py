@@ -410,4 +410,21 @@ del os.environ['ANTHROPIC_API_KEY']
 assert colored({'kind': 'lead', 'text': lead}, Fake('Bob edges past Ann, 39.00 to 34.80, and is now 55% to win.'))[0] == 0   # no key: does nothing
 color._client = None
 print('color checks passed')
+import radar as _radar, os as _os
+_ice = open(_os.path.join(_os.path.dirname(_os.path.abspath(_radar.__file__)), '../home/build/iceradar.py')).read()
+# a playoff week: Ann and Bob have a game, Cy and Dee do not, so Cy's starter on a bye and Dee's empty slot are nobody's Ices
+P = Engine(15, dict(W, po={'in': ['Ann', 'Bob']}))
+_sc = [game('BBB', 'AAA', K, 4, '0:00', 0, 13, over=True), game('DDD', 'CCC', late_kick, 4, '0:00', over=True)]
+_ms = lineups({'q1': 6.5, 'w1': 11.5}, {'r1': 4.4, 'w2': 5, 'BBB': 3}, {}, {'x2': 0})
+_st = [stat('x1', 'CCC', 'WR', rec_td=1), stat('w1', 'AAA', 'WR', rec_td=1)]
+for _m in (500, 510):
+    P.tick(K + _m * MIN, _sc, _ms, _st)
+assert {e['owner'] for e in P.ev} == {'Ann'} and [x['owner'] for x in P.s['iced']] == ['Ann'] and P.feed()['tds'] == 1, (P.ev, P.s['iced'])
+R = Engine(15, W)
+for _m in (500, 510):
+    R.tick(K + _m * MIN, _sc, _ms, _st)
+assert {'Cy', 'Dee'} <= {x['owner'] for x in R.s['iced']}, 'the same week with no bracket calls them all'
+print('a playoff week: an owner with no game is not in the Rundown and cannot be Iced')
+assert "MBM_TITLE_RACE" in _ice and "e['MBM_TITLE_RACE'] = json.dumps(title_race())" in open(_radar.__file__).read(), 'the radar no longer reads who is still playing'
+assert _ice.index('ALL_TEAMS = m ') < _ice.index('m = [t for t in m if t[\'roster_id\'] in OWNERS]') and '_ROSTERED = {p_ for t_ in ALL_TEAMS for' in _ice, 'in a playoff week the radar takes the players of the owners who are out for free agents'
 print('runner checks passed')

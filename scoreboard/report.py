@@ -23,16 +23,17 @@ def weeks_with_cards():
     return sorted(int(re.search(r'wk(\d+)\.png$', f).group(1)) for f in glob.glob('recap/wk*.png'))
 
 
-def card(template, week, ms, owners, iced):
-    """Last week's card with this week's numbers in it."""
-    tot = sorted(((round(float(t.get('points') or 0), 2), owners[str(t['roster_id'])]) for t in ms), reverse=True)
-    (p1, o1), (p2, o2), (p3, o3) = tot[:3]
+def card(template, week, ms, owners, iced, on=None):
+    """Last week's card with this week's numbers in it. `on` is the owners with a game in a playoff week: the others are
+    not on the card, and the $50 is a regular-season prize."""
+    tot = sorted(((round(float(t.get('points') or 0), 2), owners[str(t['roster_id'])]) for t in ms if not on or owners[str(t['roster_id'])] in on), reverse=True)
+    (p1, o1), (p2, o2) = tot[:2]
     spot = lambda n, o, p, first: ('<div class="p %s"><div class="n">%d</div><div class="ph" style="background-image:url(f-%s.jpg)"></div><b>%s</b><i>%.2f</i></div>'
                                    % ('first' if first else '', n, slug(o), o, p))
-    pod = '<div class="pod">' + spot(2, o2, p2, False) + spot(1, o1, p1, True) + spot(3, o3, p3, False) + '</div>'
+    pod = '<div class="pod">' + spot(2, o2, p2, False) + spot(1, o1, p1, True) + ''.join(spot(3, o, p, False) for p, o in tot[2:3]) + '</div>'
     m = round(p1 - p2, 2)
-    say = '%s took the high score and the $50 over %s by %s%s.' % (
-        o1, o2, ('%.1f' % m) if m >= 10 else ('%.2f' % m),
+    say = '%s took the high score%s over %s by %s%s.' % (
+        o1, '' if on else ' and the $50', o2, ('%.1f' % m) if m >= 10 else ('%.2f' % m),
         ', and it was never close' if m >= 15 else ', the narrowest of margins' if m < 1 else '')
     if iced:
         rows = ''.join('<div class="r"><div class="ph" style="background-image:url(f-%s.jpg)"></div><div><b>%s</b><span>%s, %.1f</span></div><span class="tg">Owes one</span></div>'
@@ -113,7 +114,7 @@ def main():
             src = 'recap/wk%d.html' % max([w for w in done if w != week] or [0])
             feed = read_json(HERE + 'wire.json') or {}
             if os.path.exists(src) and feed.get('week') == week:
-                new = card(open(src).read(), week, get('/v1/league/%s/matchups/%d' % (W['league'], week)), W['owners'], feed.get('iced') or [])
+                new = card(open(src).read(), week, get('/v1/league/%s/matchups/%d' % (W['league'], week)), W['owners'], feed.get('iced') or [], (W.get('po') or {}).get('in'))
                 if not os.path.exists(html) or open(html).read() != new or not os.path.exists(png):
                     open(html, 'w').write(new)
                     print('weekly report card for week', week, 'drawn' if draw(html, png) else 'written, picture pending')
