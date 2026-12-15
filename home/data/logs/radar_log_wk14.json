@@ -1374,5 +1374,57 @@
 "pts": 0,
 "win": "SUN NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-14 19:37",
+"clock": "7:37 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "5846",
+"player": "DK Metcalf",
+"pos": "WR",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q1 7:05",
+"empty": false
+},
+{
+"time": "2026-12-14 19:37",
+"clock": "7:37 PM",
+"kind": "outlook",
+"owner": "Will",
+"id": "9480",
+"player": "Brenton Strange",
+"pos": "TE",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q1 7:05",
+"empty": false
+},
+{
+"time": "2026-12-14 19:37",
+"clock": "7:37 PM",
+"kind": "outlook",
+"owner": "Will",
+"id": "11786",
+"player": "Cam Little",
+"pos": "K",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q1 7:05",
+"empty": false
+},
+{
+"time": "2026-12-14 19:37",
+"clock": "7:37 PM",
+"kind": "outlook",
+"owner": "Ty",
+"id": "7523",
+"player": "Trevor Lawrence",
+"pos": "QB",
+"pts": -3.58,
+"win": "MON NIGHT",
+"game": "Q1 7:05",
+"empty": false
 }
 ]
