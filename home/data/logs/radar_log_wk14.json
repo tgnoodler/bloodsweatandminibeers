@@ -1438,5 +1438,44 @@
 "pts": 0,
 "win": "MON NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-14 20:00",
+"clock": "8:00 PM",
+"kind": "adv",
+"owner": "Tanner",
+"id": "5846",
+"player": "DK Metcalf",
+"pos": "WR",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-14 20:00",
+"clock": "8:00 PM",
+"kind": "adv",
+"owner": "Will",
+"id": "9480",
+"player": "Brenton Strange",
+"pos": "TE",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-14 20:00",
+"clock": "8:00 PM",
+"kind": "adv",
+"owner": "Ty",
+"id": "7523",
+"player": "Trevor Lawrence",
+"pos": "QB",
+"pts": -3.2,
+"win": "MON NIGHT",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
