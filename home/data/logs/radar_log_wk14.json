@@ -1477,5 +1477,17 @@
 "win": "MON NIGHT",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-12-14 20:03",
+"clock": "8:03 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "5846",
+"player": "DK Metcalf",
+"pos": "WR",
+"pts": 0,
+"win": "MON NIGHT",
+"game": ""
 }
 ]
