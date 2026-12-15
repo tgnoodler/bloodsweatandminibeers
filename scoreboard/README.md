@@ -32,6 +32,9 @@ those two files on every run, so they cannot be fixed in place from here.
   newsletter that were made on the home computer. `build.py` then puts its own pieces back: the scoreboard, the
   links, the week in the labels, and any issue listed in `issues.json`. It changes nothing else on the page, and
   running it twice changes nothing more.
+  An Extra is a page named for the issue it follows (`issues/014-extra.html`, `"n": "014-extra"` in `issues.json`).
+  It takes the card and The Minute in the menu until the next numbered issue, then sits between the two in Back
+  issues, marked "Extra" where the others have a number.
 - **Scoreboard live** (`.github/workflows/scoreboard-live.yml`) runs `live.py`. GitHub starts scheduled runs hours
   late (in this repo, about one run every six to ten hours whatever the schedule says), so the live watch does not
   depend on the schedule. A run that finds a kickoff within 16 hours stays up: it naps until game time, reads Sleeper

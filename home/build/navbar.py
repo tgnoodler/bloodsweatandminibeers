@@ -13,7 +13,7 @@ OLD = re.compile(r'(?:<link rel="stylesheet" href="https://fonts\.googleapis\.co
 BOTTLE = os.path.join(ROOT, 'build', 'photos', 'smirnoff-ice.png')
 
 def _issue_n():
-    fs = [os.path.basename(f)[:-5] for f in glob.glob(os.path.join(SITE, 'issues', '[0-9][0-9][0-9].html'))]
+    fs = [os.path.basename(f)[:-5] for f in glob.glob(os.path.join(SITE, 'issues', '[0-9][0-9][0-9].html')) + glob.glob(os.path.join(SITE, 'issues', '[0-9][0-9][0-9]-extra.html'))]
     return max(fs) if fs else '001'
 
 CSS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700&display=swap">'

@@ -1,5 +1,5 @@
 """Checks what the cloud build puts back on pages the home computer rebuilds.  python3 scoreboard/test_build.py"""
-import json, os, sys, tempfile
+import json, os, re, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build
 
@@ -45,6 +45,31 @@ with tempfile.TemporaryDirectory() as tmp:
         assert build.issues(page(13, [])) == page(13, [12])
         print('an older cloud issue takes its place in the back issues, newest first')
 
+        # an Extra: after issue 14 and before issue 15, marked "Extra" where the others have a number
+        ex = {'n': '014-extra', 'label': 'Week 14', 'art': 'img/ax.jpg', 'headline': 'An Extra', 'deck': 'It could not wait.'}
+        mark = lambda s: s.replace('No. 014-extra', 'Extra')
+        def extra(card, back):
+            it = lambda n: ex if n == 'x' else issue(n)
+            return mark('<div class="wrap">' + CARD % it(card) + '<a class="sec" href="office.html">The Front Office</a></div>'
+                        '<div class="wrap"><div class="back"><h3>Back issues</h3>' + ''.join(ROW % it(n) for n in back) + '</div></div><footer>')
+        def press(cloud, files):
+            site([], files)
+            json.dump([ex if n == 'x' else issue(n) for n in cloud], open('scoreboard/issues.json', 'w'))
+            open('issues/014-extra.html', 'w').write('x')
+        press([12, 13, 14, 'x'], range(1, 15))
+        up = build.issues(page(14, [13, 12, 11]))
+        assert up == extra('x', [14, 13, 12, 11]) and '&middot; Extra &middot; Week 14</span>' in up and 'No. 014-extra' not in up, up
+        assert build.issues(up) == up
+        assert build.issues(page(11, [10])) == up.replace(ROW % issue(11), ROW % issue(11) + ROW % issue(10))   # rebuilt from scratch by the home build
+        press([12, 13, 14, 'x', 15], range(1, 16))
+        assert build.issues(up) == extra(15, ['x', 14, 13, 12, 11])                 # issue 15 from the cloud takes the card
+        assert build.issues(build.issues(up)) == build.issues(up)
+        assert build.issues(page(11, [10])) == extra(15, ['x', 14, 13, 12, 11, 10])
+        press([12, 13, 14, 'x'], range(1, 16))
+        assert build.issues(page(15, [14, 13])) == extra(15, ['x', 14, 13, 12])     # or the home build makes 15 and never heard of the Extra
+        print('an Extra takes the card, gives it up to the next issue and lands between the two')
+        site([12], range(1, 13))
+
         bare = lambda s: s.replace('<img class="ph" src="img/a11.jpg" alt="">', '')   # an issue with no picture on its card
         assert build.issues(bare(page(11, [10, 9]))) == page(12, [11, 10, 9])
 
@@ -76,7 +101,14 @@ with tempfile.TemporaryDirectory() as tmp:
         assert open('owners/ty.html').read() == want % ('../', '../', '../')
         assert open('sunday.html').read() == nav % ('', '', '')
         before = open('index.html').read(); build.repoint(); assert open('index.html').read() == before
-        print('links point at the cloud pages and the newest issue')
+        open('scoreboard.html', 'w').write(nav % ('', '', ''))                   # its template names an old issue
+        open('issues/003.html', 'w').write((nav % ('../', '../', '../')).replace('"n-min"', '"n-min here"'))
+        for add, to in (('014-extra', '014-extra'), ('015', '015')):
+            open('issues/%s.html' % add, 'w').write('x'); build.repoint()
+            for f in ('index.html', 'owners/ty.html', 'scoreboard.html', 'issues/003.html'):
+                got = re.findall(r'issues/([^"]*)\.html', open(f).read())
+                assert got == [to], (f, to, got)
+        print('links point at the cloud pages and the newest issue, an Extra included, on every page')
     finally:
         os.chdir(here)
 
@@ -327,6 +359,10 @@ with tempfile.TemporaryDirectory() as tmp:
         assert out.count('class="n-min" href="issues/014.html"') == 2 and not re.search(r'issues/01[23]\.html', out), 'the Weekly Report page does not send The Minute to the newest issue'
         assert '>Week %d</h1>' % (cur + 2) in out and 'src="recap/wk%d.png" alt="Week %d report"' % (cur + 2, cur + 2) in out, 'the Weekly Report page did not move on to the newest card'
         assert weekly.page(out, cur + 2) == out, 'drawing the Weekly Report page twice changes it'
+        open('issues/014-extra.html', 'w').write('x'); ext = weekly.page(out, cur + 2)
+        assert ext.count('class="n-min" href="issues/014-extra.html"') == 2, 'the Weekly Report page does not send The Minute to an Extra'
+        open('issues/015.html', 'w').write('x')
+        assert weekly.page(ext, cur + 2).count('class="n-min" href="issues/015.html"') == 2, 'the Weekly Report page stays on an Extra after the next issue'
     finally:
         os.chdir(here)
 print('the Weekly Report page carries the bar navbar.py writes, with The Minute on the newest issue')

@@ -91,9 +91,9 @@ def page(s, n):
         s = s.replace('<a href="#wk%d" data-w="%d" class="on">Week %d</a>' % (cur, cur, cur), links + '<a href="#wk%d" data-w="%d">Week %d</a>' % (cur, cur, cur))
         s = re.sub(r'\bW=%d,' % cur, 'W=%d,' % n, s, count=1)
     s = s.replace('href="sunday.html"', 'href="scoreboard.html"')
-    nums = [x.group(1) for x in (re.fullmatch(r'issues/(\d{3})\.html', f) for f in glob.glob('issues/*.html')) if x]
+    nums = [x.group(1) for x in (re.fullmatch(r'issues/(\d{3}(?:-extra)?)\.html', f) for f in glob.glob('issues/*.html')) if x]
     if nums:                                        # as build.repoint() does on the pages it looks after
-        s = re.sub(r'(class="n-min" href="issues/)\d{3}(\.html")', lambda x: x.group(1) + max(nums) + x.group(2), s)
+        s = re.sub(r'(class="n-min" href="issues/)\d{3}(?:-extra)?(\.html")', lambda x: x.group(1) + max(nums) + x.group(2), s)
     if '/sw.js' not in s:
         s = s.replace('</body>', "<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){})}</script></body>", 1)
     return s

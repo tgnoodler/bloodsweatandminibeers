@@ -185,10 +185,14 @@ def render(s, H, week, data, status):
     return wire_up(s), H2
 
 
-CARD = re.compile(r'<a class="sec" href="issues/(\d{3})\.html">(?:<img class="ph" src="([^"]*)" alt="">)?<span class="k">The Mini Beer Minute &middot; '
-                  r'No\. \d{3} &middot; ([^<]*)</span><h2>(.*?)</h2><p>(.*?)</p><span class="lnk">Read the issue</span></a>', re.S)
+# An issue is three digits; an Extra is the number of the issue it follows plus "-extra" (issues/014-extra.html). Sorted
+# as text that puts it where it belongs, after 014 and before 015. Readers see "Extra" where a number would be.
+ISSUE = r'\d{3}(?:-extra)?'
+called = lambda n: 'Extra' if n.endswith('-extra') else 'No. ' + n
+CARD = re.compile(r'<a class="sec" href="issues/(' + ISSUE + r')\.html">(?:<img class="ph" src="([^"]*)" alt="">)?<span class="k">The Mini Beer Minute &middot; '
+                  r'(?:No\. \d{3}|Extra) &middot; ([^<]*)</span><h2>(.*?)</h2><p>(.*?)</p><span class="lnk">Read the issue</span></a>', re.S)
 BACK = '<div class="back"><h3>Back issues</h3>'
-ROW = re.compile(r'<a href="issues/(\d{3})\.html"><span>No\. \d{3}</span><div>.*?<small>[^<]*</small></div></a>', re.S)
+ROW = re.compile(r'<a href="issues/(' + ISSUE + r')\.html"><span>(?:No\. \d{3}|Extra)</span><div>.*?<small>[^<]*</small></div></a>', re.S)
 
 
 def back_issue(s, n, headline, label):
@@ -208,7 +212,7 @@ def back_issue(s, n, headline, label):
             at = m.start()
         pos = m.end()
     at = pos if at is None else at
-    return s[:at] + '<a href="issues/%s.html"><span>No. %s</span><div>%s<small>%s</small></div></a>' % (n, n, headline, label) + s[at:]
+    return s[:at] + '<a href="issues/%s.html"><span>%s</span><div>%s<small>%s</small></div></a>' % (n, called(n), headline, label) + s[at:]
 
 
 def issues(s):
@@ -223,8 +227,8 @@ def issues(s):
     top = max(mine, key=lambda i: i['n'])
     if top['n'] > shown:
         art = ('<img class="ph" src="%s" alt="">' % top['art']) if top.get('art') else ''     # the card's picture is optional
-        card = ('<a class="sec" href="issues/%s.html">%s<span class="k">The Mini Beer Minute &middot; No. %s &middot; %s</span>'
-                '<h2>%s</h2><p>%s</p><span class="lnk">Read the issue</span></a>') % (top['n'], art, top['n'], top['label'], top['headline'], top['deck'])
+        card = ('<a class="sec" href="issues/%s.html">%s<span class="k">The Mini Beer Minute &middot; %s &middot; %s</span>'
+                '<h2>%s</h2><p>%s</p><span class="lnk">Read the issue</span></a>') % (top['n'], art, called(top['n']), top['label'], top['headline'], top['deck'])
         s = s[:m.start()] + card + s[m.end():]
         s = back_issue(s, shown, m.group(4), m.group(3))        # the one it replaced joins the back issues
         shown = top['n']
@@ -243,11 +247,22 @@ def home(s, week):
     return issues(s)
 
 
+def newest_issue():
+    """The newest issue of the newsletter there is a page for, an Extra included."""
+    return max((m.group(1) for m in (re.fullmatch('issues/(' + ISSUE + r')\.html', f) for f in glob.glob('issues/*.html')) if m), default=None)
+
+
+def minute(s, newest):
+    """The Minute, in the bar across the top: sent to the newest issue there is, on the issues' own pages too."""
+    if not newest:
+        return s
+    return re.sub(r'(class="n-min(?: here)?" href="(?:\.\./)?issues/)' + ISSUE + r'(\.html")', lambda m: m.group(1) + newest + m.group(2), s)
+
+
 def repoint():
     """Send Scoreboard links to scoreboard.html and register the redirect, on every page the regular build leaves alone."""
     skip = {'sunday.html', 'scoreboard.html', 'recap.html', 'report.html'}
-    nums = [m.group(1) for m in (re.fullmatch(r'issues/(\d{3})\.html', f) for f in glob.glob('issues/*.html')) if m]
-    newest = max(nums) if nums else None
+    newest = newest_issue()
     n = 0
     for f in glob.glob('**/*.html', recursive=True):
         if f in skip or f.startswith(('recap/wk', HERE, 'home/')):      # the report cards are pictures' sources, not pages
@@ -256,12 +271,14 @@ def repoint():
         u = t.replace('href="sunday.html"', 'href="scoreboard.html"').replace('href="../sunday.html"', 'href="../scoreboard.html"')
         u = u.replace('url=sunday.html"', 'url=scoreboard.html"').replace('location.replace("sunday.html")', 'location.replace("scoreboard.html")')
         u = u.replace('href="recap.html"', 'href="report.html"').replace('href="../recap.html"', 'href="../report.html"')
-        if newest:                                      # The Minute, in the bar across the top: the newest issue there is
-            u = re.sub(r'(class="n-min" href="(?:\.\./)?issues/)\d{3}(\.html")', lambda m: m.group(1) + newest + m.group(2), u)
+        u = minute(u, newest)
         if '/sw.js' not in u and '</body>' in u:
             u = u.replace('</body>', SW_TAG + '</body>', 1)
         if u != t:
             open(f, 'w').write(u); n += 1
+    t = read('scoreboard.html')                         # drawn from its template, which names the issue that was newest when it was made
+    if t and minute(t, newest) != t:
+        open('scoreboard.html', 'w').write(minute(t, newest)); n += 1
     if n:
         print('links and redirect updated on', n, 'pages')
 
