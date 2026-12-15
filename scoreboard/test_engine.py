@@ -1,5 +1,5 @@
 """Replays a made-up game day through the engine and checks the Rundown it writes.  python3 scoreboard/test_engine.py"""
-import copy, os, sys
+import copy, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine
 from engine import Engine
@@ -427,4 +427,9 @@ assert {'Cy', 'Dee'} <= {x['owner'] for x in R.s['iced']}, 'the same week with n
 print('a playoff week: an owner with no game is not in the Rundown and cannot be Iced')
 assert "MBM_TITLE_RACE" in _ice and "e['MBM_TITLE_RACE'] = json.dumps(title_race())" in open(_radar.__file__).read(), 'the radar no longer reads who is still playing'
 assert _ice.index('ALL_TEAMS = m ') < _ice.index('m = [t for t in m if t[\'roster_id\'] in OWNERS]') and '_ROSTERED = {p_ for t_ in ALL_TEAMS for' in _ice, 'in a playoff week the radar takes the players of the owners who are out for free agents'
+sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(_radar.__file__)), '../home/build'))
+import radarlook as _look
+_pg = lambda wk: _look.apply('<div class="wrap"><header class="top">x</header></div>', wk, ['Ann'], [], [], [], [], [], [], False, None, 'now')
+assert 'class="spon"' not in _pg(14) and _pg(15).count('<figure class="spon">') == 1 and _pg(15).index('</header>') < _pg(15).index('<figure class="spon">'), 'the sponsor banner belongs under the radar headline from Week 15'
+assert _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(_radar.__file__)), '..', re.search(r'<img src="([^"]+)"', _look.SPONSOR).group(1))), 'the sponsor picture is not on the site'
 print('runner checks passed')

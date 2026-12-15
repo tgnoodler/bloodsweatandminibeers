@@ -71,7 +71,19 @@ h2{font-size:22px!important;letter-spacing:0!important;margin:28px 0 12px!import
 .who .pl,.rec .pl,.people .pl,.tile .stamp.who,.scope .blip img{background:#fff!important}
 .chip.share{color:#fff!important}.back a{color:#a8a29e}.foot{color:#78716c!important}
 .clear{border-radius:14px!important;box-shadow:none!important}
+.spon{margin:16px 0 0}
+.spon figcaption{margin:0 0 6px;font:700 11px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#d6d0c4}
+.spon .ad{border-radius:8px;overflow:hidden;background:#b5121b}
+.spon .ad img{display:block;width:100%;height:auto;aspect-ratio:1000/352;object-fit:cover;object-position:50% 1%}
+.spon .call{display:flex;align-items:center;justify-content:center;gap:.5em;padding:5px 10px 4px;font:700 14px Archivo,sans-serif;text-transform:uppercase;color:#fff}
+.spon .call b{font:400 21px/1 "Archivo Black",sans-serif;color:#ffef00}
 '''
+
+# The playoff sponsor (Tanner, 2026-12-15: "Playoffs Ice Radar brought to you by", with the lawyer ad that ran as Issue 010's sponsor card).
+# The picture is the one already on the site for that issue; its lower third is set again here so the banner stays short above the dial.
+SPONSOR_FROM = 15
+SPONSOR = ('<figure class="spon"><figcaption>Playoffs Ice Radar brought to you by</figcaption><div class="ad"><img src="img/2566d643ce703b.jpg" alt="A lawyer ad: call Brad today" '
+           'width="720" height="404" loading="eager" decoding="sync"><div class="call">Free consultation <b>555-BRAD</b></div></div></figure>')
 
 def apply(page, week, owners, confirmed, injury, warning, watch, adv, outlook, in_play, next_when, stamp, over=False):
     h1, lede = words(owners, confirmed, injury, warning, watch, adv, outlook, in_play, next_when, over, week)
@@ -82,6 +94,7 @@ def apply(page, week, owners, confirmed, injury, warning, watch, adv, outlook, i
     kicker = ('<i class="dot"></i>Live &middot; ' if in_play else '') + 'Ice Radar &middot; Week %s' % week
     head = ('<header class="top"><span class="k">%s</span><h1>%s</h1>%s<div class="sub">Updated %s &middot; every 2 minutes during games</div></header>'
             % (kicker, H.escape(h1), ('<p class="lede">%s</p>' % H.escape(lede)) if lede else '', stamp))
+    if int(week or 0) >= SPONSOR_FROM: head += SPONSOR
     page, n = re.subn(r'<header class="top">.*?</header>', lambda m: head, page, count=1, flags=re.S)
     style = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;600;700&display=swap"><style>' + CSS + '</style>'
     return page.replace('<div class="wrap">', style + '<div class="wrap">', 1) if '<div class="wrap">' in page else page + style
