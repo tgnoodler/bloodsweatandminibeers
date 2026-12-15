@@ -8,3 +8,4 @@ Add a line below saying when and why.
 2026-12-12, 8:13 PM CT. Started by hand so a run is up through the night for Sunday's noon kickoff, when the odds recorder takes its first readings.
 2026-12-15, 11:13 AM CT. Started by hand so the home page and the menu pick up the Week 14 Extra.
 2026-12-15, 12:06 PM CT. Started by hand so the site rebuilds with the playoff weeks code and the Ice Radar follows the winners bracket.
+2026-12-15, 4:03 PM CT. Started by hand so the Ice Radar page is redrawn with its playoff sponsor banner.
