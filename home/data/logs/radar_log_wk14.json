@@ -1489,5 +1489,17 @@
 "pts": 0,
 "win": "MON NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-14 20:35",
+"clock": "8:35 PM",
+"kind": "cleared",
+"owner": "Ty",
+"id": "7523",
+"player": "Trevor Lawrence",
+"pos": "QB",
+"pts": -3.2,
+"win": "MON NIGHT",
+"game": ""
 }
 ]
