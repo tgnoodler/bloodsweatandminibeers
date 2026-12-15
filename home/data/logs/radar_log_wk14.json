@@ -1501,5 +1501,18 @@
 "pts": -3.2,
 "win": "MON NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-14 20:59",
+"clock": "8:59 PM",
+"kind": "watch",
+"owner": "Will",
+"id": "9480",
+"player": "Brenton Strange",
+"pos": "TE",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q3 14:54",
+"empty": false
 }
 ]
