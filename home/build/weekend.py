@@ -32,8 +32,9 @@ def touchdown_records(path, week, write):
     if os.path.exists(path): os.remove(path)
     return 'touchdown records: none, and no copy from home-build to keep, because ' + why[:160]
 RS = load(os.path.join(ROOT, 'data', 'radar_status.json'), {}) or {}; M = load(MARK, {}) or {}; W = int(RS.get('week') or 0)
+OWED = int(os.environ.get('MBM_WEEK_OWED') or 0); W = OWED or W      # the finished week scoreboard/radar.py asks for: this one, or the last if its build failed
 cur = (load(os.path.join(ROOT, 'data', 'season.json'), {}) or {}).get('league', {}).get('last_scored_week', 0)
-if not TEST and (not RS.get('over') or W <= max(M.get('week', 0), cur)): print('unchanged'); sys.exit()
+if not TEST and (not (OWED or RS.get('over')) or W <= max(M.get('week', 0), cur)): print('unchanged'); sys.exit()
 if not TEST:
     if time.time() - M.get('asked', 0) < 600: print('unchanged'); sys.exit()        # a failed try waits ten minutes
     M['asked'] = int(time.time()); json.dump(M, open(MARK, 'w'))

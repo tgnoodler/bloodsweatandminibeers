@@ -432,4 +432,27 @@ import radarlook as _look
 _pg = lambda wk: _look.apply('<div class="wrap"><header class="top">x</header></div>', wk, ['Ann'], [], [], [], [], [], [], False, None, 'now')
 assert 'class="spon"' not in _pg(14) and _pg(15).count('<figure class="spon">') == 1 and _pg(15).index('</header>') < _pg(15).index('<figure class="spon">'), 'the sponsor banner belongs under the radar headline from Week 15'
 assert _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(_radar.__file__)), '..', re.search(r'<img src="([^"]+)"', _look.SPONSOR).group(1))), 'the sponsor picture is not on the site'
+
+# A run that loses the race to main puts back its own files and nothing else. On 2026-12-17 the watch, started before a
+# fix was pushed, laid its whole older copy of home/ and scoreboard/ over the fix.
+import subprocess as _sp
+_g = lambda d, *a: _sp.run(('git', '-C', d, '-c', 'user.name=t', '-c', 'user.email=t@t') + a, check=True, capture_output=True, text=True).stdout
+_t = tempfile.mkdtemp(); _bare, _dev, _run = (_t + x for x in ('/main.git', '/dev', '/run')); _cwd, _settle = _os.getcwd(), live.SETTLE
+def _put(d, **files):
+    for k, v in files.items():
+        f = d + '/scoreboard/' + k.replace('_dot_', '.'); _os.makedirs(_os.path.dirname(f), exist_ok=True); open(f, 'w').write(v)
+_sp.run(['git', 'init', '-q', '--bare', '-b', 'main', _bare], check=True); _sp.run(['git', 'clone', '-q', _bare, _dev], check=True, capture_output=True)
+_g(_dev, 'checkout', '-q', '-b', 'main')
+_put(_dev, radar_dot_py='old code', week_dot_json='week 14', wire_dot_json='[]'); _g(_dev, 'add', '-A'); _g(_dev, 'commit', '-q', '-m', 'a'); _g(_dev, 'push', '-q', 'origin', 'main')
+_sp.run(['git', 'clone', '-q', '--depth', '1', 'file://' + _bare, _run], check=True, capture_output=True)      # as GitHub checks it out
+_g(_run, 'config', 'user.name', 'watch'); _g(_run, 'config', 'user.email', 'watch@t')
+_put(_dev, radar_dot_py='the fix', week_dot_json='week 15, theirs', new_dot_json='new'); _g(_dev, 'add', '-A'); _g(_dev, 'commit', '-q', '-m', 'fix'); _g(_dev, 'push', '-q', 'origin', 'main')
+try:
+    _os.chdir(_run); live.SETTLE = 0
+    _put(_run, week_dot_json='week 15, the watch'); assert live.publish(['.'], 'Scoreboard week roll')
+finally:
+    _os.chdir(_cwd); live.SETTLE = _settle
+_main = lambda f: _g(_bare, 'show', 'main:scoreboard/' + f)
+assert (_main('radar.py'), _main('week.json'), _main('new.json'), _main('wire.json')) == ('the fix', 'week 15, the watch', 'new', '[]'), [_main(f) for f in ('radar.py', 'week.json', 'new.json')]
+shutil.rmtree(_t, ignore_errors=True)
 print('runner checks passed')

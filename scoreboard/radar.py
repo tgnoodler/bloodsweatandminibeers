@@ -118,6 +118,18 @@ def inputs():
     return os.path.isdir(os.path.join(HOME, 'data/raw/history'))
 
 
+REG_WEEKS = 14
+
+
+def week_owed(st, done):
+    """The finished week the Front Office still has to be built for, or 0. The week on the radar once its games are over,
+    or the one before it if that build failed and the radar has since moved on. Never past the regular season: the
+    standings, the rankings and the Record Book all stop at Week 14."""
+    week = int(st.get('week') or 0)
+    week = min(week if st.get('over') else week - 1, REG_WEEKS)
+    return week if week > int(done or 0) else 0
+
+
 def weekend():
     """When the week's last game is final: the home build's own end-of-week step (home/build/weekend.py), which pulls
     the week, rolls the season data, and rebuilds the Record Book, the home page and the Front Office. It decides for
@@ -130,12 +142,13 @@ def weekend():
         done = json.load(open(os.path.join(HOME, 'data/office_week.json'))).get('week', 0)
     except Exception:
         return False
-    if not st.get('over') or int(st.get('week') or 0) <= done:
+    owed = week_owed(st, done)
+    if not owed:
         return False
     setup()
     if not inputs():
         return False
-    e = env()
+    e = dict(env(), MBM_WEEK_OWED=str(owed))
     link = os.path.join(HOME, 'site')
     try:
         if not os.path.lexists(link):
