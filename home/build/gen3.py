@@ -836,6 +836,7 @@ if _ed.get('BACK_PAGES'):
     body = body.replace('<!--S:archives--><span id="p-records" class="anc"></span>', '<!--S:archives--><span id="p-records" class="anc"></span>' + cap('PART V &middot; RECORD WATCH'), 1)
 chunks = _re.split(r'<!--S:(\w+)-->', body)
 front, sections = chunks[0], dict(zip(chunks[1::2], chunks[2::2]))
+if not pv: sections.setdefault('preview', '')      # after Week 14 the regular season has no next week to preview
 missing = [k for k in ORDER if k not in sections]
 if missing: raise SystemExit(f'sections not built: {missing}')
 # the parts fold at their caps so the issue reads short on a phone; the reader's choice is remembered (FOLD_JS)
@@ -1441,7 +1442,7 @@ def _bigsrc(n):
     f = os.path.join(IMG, 'feeds', f'{slug(n)}.jpg')      # the owner's full photo, cached there by build/hub.py
     return b64(f, 'image/jpeg') if os.path.exists(f) else OWNER_IMG.get(n)
 RB_CSS = (open(os.path.join(HERE, 'recordbook.css')).read().replace('BOTTLE', photo('smirnoff-ice.png')) + OWNER_CSS
-          + ''.join(f'.bp-{slug(n)}{{background-image:url({_bigsrc(n)})}}' for n in OWNERS if _bigsrc(n)))
+          + ''.join(f'.bp-{slug(n)}{{background-image:url({_bigsrc(n)}),url(fo/{slug(n)}.jpg)}}' for n in OWNERS if _bigsrc(n)))
 RB_GROUPS = {
     'league': (('Single game', ('Highest score', 'Lowest score', 'Biggest win', 'Closest game', 'Most points in a loss', 'Fewest points in a win', 'Most points on the bench', 'Highest combined score', 'Lowest combined score')),
                ('Streaks', ('Longest win streak', 'Longest losing streak')),
