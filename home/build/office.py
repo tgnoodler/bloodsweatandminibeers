@@ -128,7 +128,7 @@ def s_luck(o):
 def luckchip(o):
     l = LUCK[o]; return '<span class="gr lk" style="background:%s"><b>%s%.1f</b></span>' % ('#1f8a4c' if l > .4 else '#d2342a' if l < -.4 else '#9aa3b5', '+' if l > 0 else '', l)
 def s_claim(c):
-    if c.get('grade') is None: t = "The grade comes next Wednesday." if W < 14 else "Claimed after the regular season, so there's no grade."
+    if c.get('grade') is None: t = "The grade comes next Wednesday."
     else:
         wk = 'week' if c['held'] == 1 else 'weeks'
         if c['grade'] == 'I': t = "He started him and got nothing, which is an Ice."

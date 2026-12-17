@@ -164,15 +164,10 @@ def publish(paths, msg, push=True):
     for i in range(5):
         if sh('git', 'pull', '--rebase', '-q', 'origin', 'main').returncode:
             # Someone else changed one of the same files. Ours are whole snapshots, so take theirs for everything
-            # and lay back on top only the files this run has itself changed since it last matched main. Everything
-            # else stays as it is upstream: on 2026-12-17 laying back every file in OWN undid a fix pushed ten
-            # minutes earlier, because the copy this run started from was older than the fix.
+            # and lay our own files back on top. Anything outside OWN is left exactly as it is upstream.
             sh('git', 'rebase', '--abort')
             mine = {}
-            base = sh('git', 'merge-base', 'HEAD', 'origin/main').stdout.strip() or 'HEAD~1'
-            for f in sh('git', 'diff', '--name-only', base, 'HEAD', '--', *[x for x in OWN if os.path.exists(x)]).stdout.split('\n'):
-                if not f:
-                    continue
+            for f in sh('git', 'ls-files', '--', *[x for x in OWN if os.path.exists(x)]).stdout.split():
                 try:
                     mine[f] = open(f, 'rb').read()
                 except Exception:

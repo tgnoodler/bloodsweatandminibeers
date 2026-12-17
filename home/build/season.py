@@ -567,7 +567,6 @@ def main():
                 for key, add in (('fpts', me), ('fpts_against', them)):
                     tot = round((s.get(key, 0) + s.get(key + '_decimal', 0) / 100 + add) * 100); s[key] = tot // 100; s[key + '_decimal'] = tot % 100
         last = int(os.environ['MBM_LAST']); nxt = last + 1
-    last = min(last, REG_WEEKS); nxt = min(nxt, REG_WEEKS + 1)   # the season file is the regular season; playoff weeks are not in it
     if nxt <= last: nxt = last + 1   # Sleeper has scored the week but not rolled the league to the next one yet (Monday night to Wednesday)
 
     # schedule for every regular season week

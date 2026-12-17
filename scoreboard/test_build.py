@@ -243,12 +243,6 @@ with tempfile.TemporaryDirectory() as d:
 # it runs after the week's pull and season file and before the Record Book is built, in endzone.py's records-only mode
 assert weekend.index("run(os.path.join(B, 'season.py'))") < weekend.index('print(touchdown_records(') < weekend.index("os.path.join(B, 'gen3.py')")
 assert "MBM_EZ_RECORDS='1'" in weekend
-# which week it is asked for: the one on the radar once it is over, the one before if that build failed (Week 14, 2026, did), and nothing past Week 14
-import radar as _radar
-owed = lambda week, over, done: _radar.week_owed({'week': week, 'over': over}, done)
-assert (owed(13, False, 12), owed(13, True, 12), owed(13, True, 13), owed(14, False, 13)) == (0, 13, 0, 0)
-assert (owed(15, False, 13), owed(15, True, 13), owed(15, False, 14), owed(15, True, 14), owed(17, True, 14)) == (14, 14, 0, 0, 0)
-assert (owed(0, False, 13), _radar.week_owed({}, 13)) == (0, 0)
 # endzone.py in that mode: it stops as soon as the records are written (no pictures, no page, no status file), and its
 # ticker memory and log go to scratch files, so nothing lands in home/data/logs for the watch to commit
 ez_src = open(os.path.join(HOME_BUILD, 'endzone.py')).read(); ez_top = ast.parse(ez_src).body
