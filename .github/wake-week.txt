@@ -1,0 +1,2 @@
+A line added here starts the Scoreboard week job by hand, without the Actions tab.
+2026-12-17, 7:19 AM CT. Started by hand to move the Scoreboard to the first round and build the Front Office through Week 14.

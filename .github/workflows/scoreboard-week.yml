@@ -4,14 +4,14 @@
 # The home computer rebuilds the home page and the Front Office from scratch when a week ends, with last week's
 # scoreboard and its own links, so this also runs straight after any push that changes either page and puts the
 # cloud's pieces back. (A push made by this job itself does not start it again.)
-# Runs on its own; "Run workflow" on the Actions tab forces a check.
+# Runs on its own; "Run workflow" on the Actions tab forces a check, and so does a change to .github/wake-week.txt.
 name: Scoreboard week
 on:
   schedule:
     - cron: '7,37 * * * *'
   push:
     branches: [main]
-    paths: ['index.html', 'office.html']
+    paths: ['index.html', 'office.html', '.github/wake-week.txt']
   workflow_dispatch:
 permissions:
   contents: write

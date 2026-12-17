@@ -836,6 +836,7 @@ if _ed.get('BACK_PAGES'):
     body = body.replace('<!--S:archives--><span id="p-records" class="anc"></span>', '<!--S:archives--><span id="p-records" class="anc"></span>' + cap('PART V &middot; RECORD WATCH'), 1)
 chunks = _re.split(r'<!--S:(\w+)-->', body)
 front, sections = chunks[0], dict(zip(chunks[1::2], chunks[2::2]))
+if not pv: sections.setdefault('preview', '')      # after Week 14 the regular season has no next week to preview
 missing = [k for k in ORDER if k not in sections]
 if missing: raise SystemExit(f'sections not built: {missing}')
 # the parts fold at their caps so the issue reads short on a phone; the reader's choice is remembered (FOLD_JS)
