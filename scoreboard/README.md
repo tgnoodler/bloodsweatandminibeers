@@ -381,5 +381,3 @@ the bracket because Sleeper's own list for Week 15 still had six ordinary games 
 - The weekly report card lists only those owners.
 
 Rehearse a round with `python3 scoreboard/playoff_preview.py 1 out.html` (2 for the semifinals, 3 for the title game).
-
-**The Front Office stops at Week 14.** The end-of-week step builds it for the last finished regular-season week. If that build fails and the radar moves on to the next week, the step still owes the missed week and builds it on its next try (`week_owed()` in `radar.py`). To start the week job by hand, add a line to `.github/wake-week.txt` and push.
