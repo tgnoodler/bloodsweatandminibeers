@@ -1,1 +1,28 @@
-[]
+[
+{
+"time": "2026-12-17 19:38",
+"clock": "7:38 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"pts": 0,
+"win": "THU NIGHT",
+"game": "Q1 6:19",
+"empty": false
+},
+{
+"time": "2026-12-17 19:38",
+"clock": "7:38 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "5872",
+"player": "Deebo Samuel Sr.",
+"pos": "WR",
+"pts": 0,
+"win": "THU NIGHT",
+"game": "Q1 6:19",
+"empty": false
+}
+]
