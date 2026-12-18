@@ -24,5 +24,17 @@
 "win": "THU NIGHT",
 "game": "Q1 6:19",
 "empty": false
+},
+{
+"time": "2026-12-17 19:47",
+"clock": "7:47 PM",
+"kind": "cleared",
+"owner": "Brad",
+"id": "4217",
+"player": "George Kittle",
+"pos": "TE",
+"pts": 0,
+"win": "THU NIGHT",
+"game": ""
 }
 ]
