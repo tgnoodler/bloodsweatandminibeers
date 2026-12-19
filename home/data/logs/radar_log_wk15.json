@@ -48,5 +48,18 @@
 "pts": 0,
 "win": "THU NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-19 16:17",
+"clock": "4:17 PM",
+"kind": "outlook",
+"owner": "Pelan",
+"id": "2747",
+"player": "Jason Myers",
+"pos": "K",
+"pts": 0,
+"win": "",
+"game": "Q1 7:23",
+"empty": false
 }
 ]
