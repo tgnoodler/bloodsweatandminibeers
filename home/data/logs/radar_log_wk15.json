@@ -61,5 +61,17 @@
 "win": "",
 "game": "Q1 7:23",
 "empty": false
+},
+{
+"time": "2026-12-19 16:22",
+"clock": "4:22 PM",
+"kind": "cleared",
+"owner": "Pelan",
+"id": "2747",
+"player": "Jason Myers",
+"pos": "K",
+"pts": 0,
+"win": "",
+"game": ""
 }
 ]
