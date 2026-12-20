@@ -175,5 +175,18 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-20 12:30",
+"clock": "12:30 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "9997",
+"player": "Zay Flowers",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:10",
+"empty": false
 }
 ]
