@@ -264,5 +264,18 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-20 13:11",
+"clock": "1:11 PM",
+"kind": "injury",
+"owner": "John T",
+"id": "8112",
+"player": "Drake London",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 00:55",
+"empty": false
 }
 ]
