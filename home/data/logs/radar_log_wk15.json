@@ -314,5 +314,31 @@
 "win": "SUN NOON",
 "game": "FINAL",
 "empty": false
+},
+{
+"time": "2026-12-20 15:28",
+"clock": "3:28 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "5119",
+"player": "Jason Sanders",
+"pos": "K",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 5:22",
+"empty": false
+},
+{
+"time": "2026-12-20 15:28",
+"clock": "3:28 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "8130",
+"player": "Trey McBride",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 5:22",
+"empty": false
 }
 ]
