@@ -301,5 +301,18 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-20 15:01",
+"clock": "3:01 PM",
+"kind": "confirmed",
+"owner": "John T",
+"id": "8112",
+"player": "Drake London",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "FINAL",
+"empty": false
 }
 ]
