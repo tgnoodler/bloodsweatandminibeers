@@ -226,5 +226,31 @@
 "pts": 0,
 "win": "SUN NOON",
 "game": ""
+},
+{
+"time": "2026-12-20 12:44",
+"clock": "12:44 PM",
+"kind": "adv",
+"owner": "Brad",
+"id": "7569",
+"player": "Nico Collins",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
+},
+{
+"time": "2026-12-20 12:44",
+"clock": "12:44 PM",
+"kind": "adv",
+"owner": "John T",
+"id": "3451",
+"player": "Ka'imi Fairbairn",
+"pos": "K",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
