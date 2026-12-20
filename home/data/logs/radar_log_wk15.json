@@ -124,5 +124,18 @@
 "win": "SUN NOON",
 "game": "Q1 7:22",
 "empty": false
+},
+{
+"time": "2026-12-20 12:21",
+"clock": "12:21 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "8112",
+"player": "Drake London",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:21",
+"empty": false
 }
 ]
