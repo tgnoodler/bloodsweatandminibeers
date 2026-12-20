@@ -137,5 +137,31 @@
 "win": "SUN NOON",
 "game": "Q1 7:21",
 "empty": false
+},
+{
+"time": "2026-12-20 12:25",
+"clock": "12:25 PM",
+"kind": "outlook",
+"owner": "Brad",
+"id": "8144",
+"player": "Chris Olave",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:26",
+"empty": false
+},
+{
+"time": "2026-12-20 12:25",
+"clock": "12:25 PM",
+"kind": "outlook",
+"owner": "John T",
+"id": "12514",
+"player": "Emeka Egbuka",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 7:26",
+"empty": false
 }
 ]
