@@ -86,5 +86,17 @@
 "win": "",
 "game": "Q1 7:21",
 "empty": false
+},
+{
+"time": "2026-12-19 19:52",
+"clock": "7:52 PM",
+"kind": "cleared",
+"owner": "Pelan",
+"id": "4983",
+"player": "DJ Moore",
+"pos": "WR",
+"pts": 0,
+"win": "",
+"game": ""
 }
 ]
