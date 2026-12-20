@@ -378,5 +378,18 @@
 "win": "SUN 3PM",
 "game": "Q2 14:52",
 "empty": false
+},
+{
+"time": "2026-12-20 15:57",
+"clock": "3:57 PM",
+"kind": "adv",
+"owner": "Pelan",
+"id": "11604",
+"player": "Brock Bowers",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q2 14:56",
+"empty": false
 }
 ]
