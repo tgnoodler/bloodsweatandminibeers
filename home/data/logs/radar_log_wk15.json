@@ -340,5 +340,17 @@
 "win": "SUN 3PM",
 "game": "Q1 5:22",
 "empty": false
+},
+{
+"time": "2026-12-20 15:31",
+"clock": "3:31 PM",
+"kind": "cleared",
+"owner": "Brad",
+"id": "5119",
+"player": "Jason Sanders",
+"pos": "K",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
