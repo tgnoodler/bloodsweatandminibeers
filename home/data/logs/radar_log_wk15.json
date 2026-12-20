@@ -201,5 +201,18 @@
 "win": "SUN NOON",
 "game": "Q2 14:34",
 "empty": false
+},
+{
+"time": "2026-12-20 12:42",
+"clock": "12:42 PM",
+"kind": "adv",
+"owner": "John T",
+"id": "12514",
+"player": "Emeka Egbuka",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 14:56",
+"empty": false
 }
 ]
