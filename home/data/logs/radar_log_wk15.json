@@ -352,5 +352,18 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-20 15:37",
+"clock": "3:37 PM",
+"kind": "outlook",
+"owner": "Pelan",
+"id": "11604",
+"player": "Brock Bowers",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:22",
+"empty": false
 }
 ]
