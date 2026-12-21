@@ -415,5 +415,18 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-20 19:38",
+"clock": "7:38 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "6794",
+"player": "Justin Jefferson",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": "Q1 6:34",
+"empty": false
 }
 ]
