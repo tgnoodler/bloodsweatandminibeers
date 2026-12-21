@@ -428,5 +428,17 @@
 "win": "SUN NIGHT",
 "game": "Q1 6:34",
 "empty": false
+},
+{
+"time": "2026-12-20 19:39",
+"clock": "7:39 PM",
+"kind": "cleared",
+"owner": "Hayden",
+"id": "6794",
+"player": "Justin Jefferson",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NIGHT",
+"game": ""
 }
 ]
