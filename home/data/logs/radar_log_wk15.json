@@ -478,5 +478,18 @@
 "pts": 0,
 "win": "MON NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-21 19:53",
+"clock": "7:53 PM",
+"kind": "adv",
+"owner": "Hayden",
+"id": "10229",
+"player": "Rashee Rice",
+"pos": "WR",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
