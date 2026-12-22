@@ -440,5 +440,31 @@
 "pts": 0,
 "win": "SUN NIGHT",
 "game": ""
+},
+{
+"time": "2026-12-21 19:33",
+"clock": "7:33 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "10229",
+"player": "Rashee Rice",
+"pos": "WR",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q1 7:15",
+"empty": false
+},
+{
+"time": "2026-12-21 19:33",
+"clock": "7:33 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "1264",
+"player": "Justin Tucker",
+"pos": "K",
+"pts": 0,
+"win": "MON NIGHT",
+"game": "Q1 7:15",
+"empty": false
 }
 ]
