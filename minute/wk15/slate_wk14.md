@@ -1,0 +1,29 @@
+# Story slate, Week 14
+
+- **Record**: closest game ever: Pelan vs PJ, Week 1, 133.9
+- **Record**: lowest score ever: Will vs Sko, Week 3, 68.06
+- **High score**: Tanner 188.72, 11-0 against the field
+- **Low score**: Ty 84.70
+- **Closest game**: John T over Pelan by 8.80
+- **Blowout**: Ethan over Hayden by 72.80
+- **Lineup call that cost a result**: Will started Fernando Mendoza (10.34) over Anthony Richardson Sr. (26.5), flipped median
+- **Ice**: Will, Brenton Strange 0.0
+- **Ice**: Sko, DeVonta Smith 0.0
+- **Ice**: Sko, Darren Waller 0.0
+- **Multiple Ices**: Sko took 2 this week
+- **Luckiest**: Ian +2.6, all-play 101-53, record 21-7
+- **Unluckiest**: Craig -3.5, all-play 63-91, record 8-20
+- **Streak**: Ian has won 4 straight head to head
+- **Streak**: Sko has lost 8 straight head to head
+- **Biggest spender**: Tanner $100 used
+- **Overbid**: Sko left $50 on the table for Audric Estime
+- **Waiver grade F**: Brad paid $6 for Harrison Wallace III, 0.0
+- **Worst draft so far**: Sko -85.3 points against what his money should have bought
+- **Best draft so far**: Tanner +87.4
+- **Worst buy**: PJ paid $42 for De'Von Achane, 24.6 points
+- **Best buy**: Tanner paid $2 for Matthew Golden, 231.8 points
+- **Best free pickup**: Tanner, Raheim Sanders 22.7
+- **Worst drop**: Will cut Sam Darnold, who scored 29.36
+- **Cr-ICE-is averted**: Ethan, Josh Downs: on the board from 12:17 PM (Q1 7:08), finished 1.8, low 0
+- **Title favorite**: Tanner 40.41%
+- **Bib favorite**: Sko 100.0%
