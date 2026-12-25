@@ -342,9 +342,17 @@ function label(){if(!pf)return;var i=pf.getCurrentPageIndex(),land=pf.getOrienta
 function init(){size();pf=new St.PageFlip(book,{width:400,height:600,size:'stretch',minWidth:MINW,maxWidth:1400,minHeight:100,maxHeight:2100,autoSize:false,showCover:true,usePortrait:true,
   mobileScrollSupport:false,flippingTime:calm?350:900,maxShadowOpacity:.55,drawShadow:true,swipeDistance:24,showPageCorners:true,clickEventForward:true,startZIndex:2});
  pf.loadFromHTML(book.querySelectorAll('.bk-pg'));pf.on('flip',label);pf.on('changeOrientation',function(){setTimeout(label,0)});pf.on('init',label);label()}
-function open(){bk.classList.add('on');document.documentElement.classList.add('bk-lock');
+function isOpen(){return bk.classList.contains('on')}
+function show(){if(isOpen())return;bk.classList.add('on');document.documentElement.classList.add('bk-lock');
  if(!pf)init();else{size();pf.update();if(pf.getCurrentPageIndex()>=N-2)pf.turnToPage(0);label()}}
-function close(){bk.classList.remove('on');document.documentElement.classList.remove('bk-lock')}
+function hide(){bk.classList.remove('on');document.documentElement.classList.remove('bk-lock')}
+/* The open book is its own step in the browser's history (the address ends #open), so the phone's Back button shuts the book
+   and does not leave the page. Arriving from the issue with #open already in the address adds no step: Back returns to the issue. */
+function open(){if(location.hash!=='#open'){try{history.pushState({bk:1},'','#open')}catch(e){}}show()}
+function close(){var mine=false;try{mine=!!(history.state&&history.state.bk)}catch(e){}hide();
+ if(mine){try{history.back()}catch(e){}}else if(location.hash==='#open'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
+function sync(){if(location.hash==='#open')show();else hide()}
+window.addEventListener('popstate',sync);window.addEventListener('hashchange',sync);
 prev.addEventListener('click',function(){pf&&pf.flipPrev('bottom')});next.addEventListener('click',function(){if(!pf)return;if(pf.getCurrentPageIndex()>=N-1)close();else pf.flipNext('bottom')});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-book],[data-book-close]');if(!t)return;e.preventDefault();
  if(t.hasAttribute('data-book-close'))close();else open()});
@@ -361,11 +369,11 @@ book.addEventListener('touchend',function(e){var c=e.changedTouches[0];if(!t0||!
  tch.commit=lock===null?null:(lock===1?dx:-dx)>=(land?r.width/2:r.width)*.2;
  setTimeout(clear,0)},{passive:true});
 book.addEventListener('touchcancel',function(){t0=null;lock=null;clear()},{passive:true});
-document.addEventListener('keydown',function(e){if(!bk.classList.contains('on')||!pf)return;
+document.addEventListener('keydown',function(e){if(!isOpen()||!pf)return;
  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();pf.flipNext('bottom')}else if(e.key==='ArrowLeft'){e.preventDefault();pf.flipPrev('bottom')}else if(e.key==='Escape')close()});
-window.addEventListener('resize',function(){if(bk.classList.contains('on')&&pf){size();setTimeout(label,60)}});
+window.addEventListener('resize',function(){if(isOpen()&&pf){size();setTimeout(label,60)}});
 window.bsmbBook={open:open,close:close,flip:function(){return pf}};
-if(location.hash==='#open')open()})();</script>""" % NPAGES
+if(location.hash==='#open')show()})();</script>""" % NPAGES
 
 # The edition's own front: the Minute's masthead, as the Week 14 Extra had it, then the book's cover as the way in.
 headx = head0
