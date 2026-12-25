@@ -1,8 +1,10 @@
 # The Mini Beer Minute, No. 016, Week 15
 
-Home page line: ESPN Films looks at Brad's third first-round exit, Dateline returns to Hayden, the commissioner is visited by three spirits, and four owners are left in The Playoff Picture.
+Home page line: ESPN Films looks at Brad's third first-round exit, Dateline returns to Hayden, four owners are left in The Playoff Picture, and the commissioner is visited by three spirits in a Christmas special edition.
 
-Order: lead, middle, Christmas special, closer. No back pages this issue (they are regular season only).
+Two pages. Issue 016 is `issues/016.html`: lead, middle, a door to the Christmas special, closer. The Christmas special is an edition of its own, `issues/016-extra.html`: a picture book whose pages turn. Issue 016 links to it in three places (the button under the masthead, the cover in the middle of the issue, the button at the end), and each link opens the book straight away. The special links back to Issue 016 from its front and from The End. No back pages this issue (they are regular season only).
+
+Both pages are built by `minute/wk15/build016.py`. The words of the book below are copied from the built page.
 
 ## LEAD
 
@@ -24,6 +26,8 @@ And in the first round of the playoffs, Brad delivered the best game of his post
 *What if I told you it was the wrong week to do it?*
 
 Across from him was Pelan. Pelan had got in last, with a losing record. Pelan had left his best quarterback on the bench. Pelan scored more, and that was that.
+
+(Card in the story: "Brad In The Playoffs: The complete filmography." 2023, 2025 and 2026, who beat him and both scores, ending "0-3. He scored more each time.")
 
 There's a piece of film from that Sunday that Brad has probably watched more than once. It's his own bench. Harrison Wallace III is on it, a six-dollar pickup that this newspaper had graded an F a week earlier. He outscored most of the men Brad started. One swap doesn't win the game. Two do.
 
@@ -64,6 +68,8 @@ Until this one.
 
 Hayden won by a point and a half. Closest playoff game this league has ever seen.
 
+(Card in the story: "Exhibit A: John T's Bench. He lost by 1.54." Drake London's 0.0 in the lineup, then each bench player and his score.)
+
 And then somebody looked at John T's bench. Always a mistake. Every player sitting on it had outscored the margin. Every single one. Including a defense he'd picked up that week and then, for reasons known only to John T, left right where it was.
 
 And Hayden? Hayden had a perfectly ordinary week. A little below average, by his own standards. It was the lowest score that has ever won a playoff game here. It was also the first playoff game he's ever won. He seemed fine with it.
@@ -76,48 +82,14 @@ Next up for Hayden is Ian, the top seed. We reached out to Hayden again for comm
 
 Somebody probably should.
 
-## CHRISTMAS SPECIAL
+## CHRISTMAS SPECIAL (the door in Issue 016)
 
-### A Christmas Carol: Commissioner Visited By Three Spirits On The Eve Of The Semifinals
-*Being a ghost story of the 1 seed.*
+Eyebrow: Christmas Special Edition
 
-The regular season was over: to begin with. There is no doubt whatever about that. It was as dead as a door-nail, and Ian had won it.
+### A BSMB Carol: Commissioner Visited By Three Spirits On The Eve Of The Semifinals
+*Being a ghost story of the 1 seed, told as a picture book in a special edition of its own.*
 
-Oh! but he was a tight-fisted hand at the waiver wire, Ian! A squeezing, grasping, covetous old commissioner. He was the 1 seed, he had the week off, and he was very nearly asleep on Christmas Eve when he heard a clanking on the stair.
-
-It was Ethan. The chain he dragged was made of Smirnoff Ice bottles, every one of them empty.
-
-"I wear the chain I forged this season," said the Ghost. "I was the 1 seed once. Last year! Look upon me now." Ian looked. It was a great many bottles. "You will be haunted by Three Spirits," said Ethan, and went out the way he had come, clinking dreadfully.
-
-The first had three faces. "I am the Ghost of Champions Past," it said, and it showed him the men who had worn the jacket. There was Ty, who won it the first year and missed these playoffs by twenty-nine points. There was Will, who won it last December and finished tenth defending it. And a little behind each of them, holding his coat, stood the same patient gentleman. It was John T.
-
-"Each of them had to pass through him first," said the Spirit. "He is very gracious about it."
-
-"And the third champion?" The Spirit pointed to the window. Pelan was down in the street, with a losing record, in the semifinals. Nobody had told him he was meant to be a ghost.
-
-"Come in!" cried the second Spirit, "and know me better, man!" It had laid a table for four. Ian knew his own chair. Beside it sat Tanner, who had scored more points than any owner in the history of the league, before an empty plate, for he had never once been served in December. Opposite sat Pelan, eating everything. And at the foot sat Hayden, with a crust and a cup of water, entirely content.
-
-"Spirit, how does he do it?"
-
-"We do not know either."
-
-Two faces were pressed to the window. One was Brad, who had come to this house three times and never been shown past the front hall. He was holding a dinner. The other was Craig, who had given it to him in November and gone hungry since.
-
-The last Spirit spoke not a word. It led him to a bare room with two hooks on the wall. From one hung the jumpsuit, with Sko's name already stitched above the pocket. From the other hung the jacket. Ian looked inside the collar. There was no name there. Not yet.
-
-"Spirit! Are these the shadows of things that Will be, or of things that May be, only? I reached the title game last year!"
-
-The Phantom held up a card. It said 74.
-
-Ian awoke. He was still the 1 seed! He flung open the window and called down to a boy in the street.
-
-"What's to-day?"
-
-It was PJ. He had been standing there since Week 1, when his quarterback took a knee, and had not much felt like going indoors.
-
-"It's the semifinals," said PJ. "You've got Hayden."
-
-"A remarkable boy," said Ian, and closed the window.
+The cover of the book, and a button: Open the book.
 
 ## CLOSER
 
@@ -137,3 +109,78 @@ Three trips to the playoffs, three exits in the first round. This one came with 
 
 **Eliminated: John T — Loses Only To Champions**
 Four years, four playoff trips, and until now every team that knocked him out went on to win the title. Then he lost by a point and a half to Hayden, with a zero in his lineup and a better defense on his bench. Either Hayden wins two more games, or John T has finally lost to somebody ordinary.
+
+---
+
+# The Mini Beer Minute, Christmas Special Edition (`issues/016-extra.html`)
+
+Masthead: Blood, Sweat & Mini Beers · Christmas 2026. "A special edition, because it is Christmas." Special Edition · Friday, December 25, 2026.
+
+### A BSMB Carol: Commissioner Visited By Three Spirits On The Eve Of The Semifinals
+*Being a ghost story of the 1 seed, in which all twelve owners appear.*
+
+The book: a hard cover (the painted "A BSMB Carol" cover), a title page, eight pictures with the words under each, The End, a back cover. One page at a time on a phone, a two-page spread on a wide screen. Every page fits the screen without scrolling.
+
+**Page 1. Title page, no picture**
+
+The regular season was over: to begin with. There is no doubt whatever about that. It was as dead as a door-nail, and Ian had won it.
+
+Oh! but he was a tight-fisted hand at the waiver wire, Ian! A squeezing, grasping, covetous old commissioner. He was the 1 seed, the semifinals were upon him, and he was very nearly asleep on Christmas Eve when he heard a clanking on the stair.
+
+**Page 2. Ethan's Ghost**
+
+It was Ethan. The chain he dragged was hung with Smirnoff Ice bottles, every one of them empty.
+
+“I wear the chain I forged this season,” said the Ghost. “I was the 1 seed once. Last year! Look upon me now.”
+
+“You will be haunted by Three Spirits,” said Ethan, and went out clinking dreadfully.
+
+**Page 3. The Ghosts of Champions Past**
+
+The first Spirit turned out to be three, each in the same tan jacket. “We are the Ghosts of Champions Past.”
+
+Ty won the jacket the first year and missed these playoffs by twenty-nine points. Pelan won it the year after and got back in with a losing record. Will won it last December and finished tenth defending it. No one has ever kept it.
+
+**Page 4. The Doorman**
+
+The Champions left by the front door, where a patient gentleman stood holding it open, as he had for each of them once before. It was John T.
+
+“Every one of us had to get past him first,” said Ty. “He is very gracious about it.”
+
+“And last week,” said Will, “he held it open for Hayden.”
+
+**Page 5. The Table For Four**
+
+“Come in!” cried the second Spirit, “and know me better, man!” It had laid a table for the four still playing.
+
+Tanner had just set the league scoring record and had never once been served in December. Pelan was eating everything. Hayden had a crust and was content.
+
+“How does he do it?” asked Ian. “We do not know either,” said the Spirit.
+
+**Page 6. Burning The Trade**
+
+Outside, beneath the window, two men crouched in the snow over a small fire. One was Brad, who had come to this house three times and never been shown past the front hall. The other was Craig.
+
+It was the trade they were burning. It had got Brad as far as the front hall, and it had cost Craig his supper.
+
+**Page 7. The Two Hooks**
+
+The last Spirit spoke not a word. It led him to a bare room with two hooks on the wall.
+
+From one hung the caddie’s jumpsuit, with Sko’s name across the back and nine empty bottles beneath it. From the other hung the jacket. Ian looked inside the collar for his own name. There was no name there. Not yet.
+
+**Page 8. The Card**
+
+“Spirit!” cried Ian. “Are these the shadows of things that Will be, or of things that May be, only? I reached the title game last year!”
+
+The Phantom held up a card. It was his score from that game.
+
+**Page 9. The Boy In The Street**
+
+Ian awoke. He was still the 1 seed! He flung open the window and called down to a boy in the street. “What’s to-day?”
+
+It was PJ. He had been standing there since Week 1, when his quarterback took a knee. “It’s the semifinals,” said PJ. “You’ve got Hayden.”
+
+“A remarkable boy,” said Ian, and closed the window.
+
+**The End.** Ian plays Hayden in the semifinals. Button: Read Issue 016.

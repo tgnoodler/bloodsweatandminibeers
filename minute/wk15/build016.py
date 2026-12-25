@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Builds issues/016.html (Week 15) from Issue 015's page: same masthead, styles and flip, new stories.
+"""Builds the two Week 15 pages from Issue 015's page: same masthead, styles and furniture, new stories.
 
-The front is the lead, the middle and The Playoff Picture. The flip side, which in a regular-season issue holds the
-back pages, holds the Christmas special instead: a nine-plate picture book that turns a page at a time.
+  issues/016.html        Issue 016: the lead, Dateline and The Playoff Picture, with a door to the special edition.
+  issues/016-extra.html  The Christmas special edition, A BSMB Carol: a picture book whose pages turn. An Extra takes
+                         the number of the issue it goes with, as issues/014-extra.html did.
 
 Run from the repo root:  python3 minute/wk15/build016.py <folder holding the artwork>
 The artwork is copied into img/ under names made from its contents, the way the home build names pictures.
@@ -11,7 +12,8 @@ import hashlib, html, io, os, re, sys
 from PIL import Image
 
 ART = sys.argv[1] if len(sys.argv) > 1 else 'minute/wk15/art'
-SRC, OUT = 'issues/015.html', 'issues/016.html'
+SRC, OUT, OUT_X = 'issues/015.html', 'issues/016.html', 'issues/016-extra.html'
+TO_BOOK = '016-extra.html#open'          # from the issue, the link goes straight into the open book
 e = lambda t: html.escape(t, quote=False).replace("'", '&rsquo;').replace('&quot;', '"')
 
 
@@ -50,24 +52,25 @@ BANNER = '../img/97ef76ff58648e.jpg'            # The Playoff Picture, from Issu
 
 # ---------------- masthead ----------------
 a = s.index('<div class="rule"><span>&#129482;</span></div><div id="s-lead">')
-head = s[:a]
+head0 = s[:a]
+head = head0
 head = head.replace('<title>The Mini Beer Minute - Week 14</title>', '<title>The Mini Beer Minute - Week 15</title>')
 head = head.replace('Blood, Sweat &amp; Mini Beers &middot; Week 14 Readout', 'Blood, Sweat &amp; Mini Beers &middot; Week 15 Readout')
-SUB = ('ESPN Films looks at Brad&rsquo;s third first-round exit, Dateline returns to Hayden, the commissioner is visited by '
-       'three spirits, and four owners are left in The Playoff Picture.')
+SUB = ('ESPN Films looks at Brad&rsquo;s third first-round exit, Dateline returns to Hayden, four owners are left in '
+       'The Playoff Picture, and the commissioner is visited by three spirits in a Christmas special edition.')
 head = re.sub(r'<div class="sub">.*?</div>', '<div class="sub">%s</div>' % SUB, head, count=1, flags=re.S)
 head = head.replace('<div class="badge">ISSUE 015</div>', '<div class="badge">ISSUE 016</div>')
 head = re.sub(r'<div class="inside">.*?</div>',
               '<div class="inside"><span class="ins">Inside</span><a href="#s-mid">Dateline<span class="pg">A2</span></a>'
-              '<a href="#s-carol">A BSMB Carol<span class="pg">A3</span></a>'
-              '<a href="#s-closer">The Playoff Picture<span class="pg">A4</span></a></div>', head, count=1, flags=re.S)
+              '<a href="#s-carol">A BSMB Carol<span class="pg">Special</span></a>'
+              '<a href="#s-closer">The Playoff Picture<span class="pg">A3</span></a></div>', head, count=1, flags=re.S)
 BOOK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.6-5-2-8-1.5v13c3-.5 6-.1 8 1.5"/><path d="M12 6c2-1.6 5-2 8-1.5v13c-3-.5-6-.1-8 1.5"/><path d="M12 6v13"/></svg>'
 FLIP_SVG = re.search(r'(<svg viewBox="0 0 24 24" fill="none".*?</svg>)Flip to The Back Pages', head, re.S).group(1)
-head = re.sub(r'(<button type="button" class="flipbtn lite top" data-flip="back">).*?</button>',
-              '<button type="button" class="flipbtn lite top" data-book="1">' + BOOK_SVG + 'Open the Christmas Special<span class="fb-s">A BSMB Carol &middot; a picture book</span></button>',
+TOPBTN = r'<button type="button" class="flipbtn lite top" data-flip="back">.*?</button>'
+head = re.sub(TOPBTN, '<a class="flipbtn lite top" href="%s">' % TO_BOOK + BOOK_SVG + 'The Christmas Special Edition<span class="fb-s">A BSMB Carol &middot; a picture book</span></a>',
               head, count=1, flags=re.S)
 head = head.replace('Wednesday, December 16, 2026', 'Friday, December 25, 2026')
-assert 'Friday, December 25' in head and 'ISSUE 016' in head and 'Week 15 Readout' in head and 'Open the Christmas Special' in head
+assert 'Friday, December 25' in head and 'ISSUE 016' in head and 'Week 15 Readout' in head and 'The Christmas Special Edition' in head
 
 GFX_CSS = ('<style>.gx{max-width:560px;margin:18px auto 20px;font-family:Verdana,sans-serif;font-style:normal;text-align:left;border:1px solid #1e1611;background:#fffdf7;color:#1e1611}'
            '.gx-t{background:#1e1611;color:#fffdf7;font-family:Georgia,serif;font-weight:bold;font-size:17px;line-height:1.2;padding:9px 12px}'
@@ -144,14 +147,15 @@ mid = (RULE + '<div id="s-mid"><div class="story"><div style="grid-column:1/-1;m
        '<div style="grid-column:1/-1;text-align:center;margin:6px 0 10px"><img src="%s" alt="The case board" style="width:100%%;max-width:none;border-radius:4px;border:1px solid #11111144" loading="lazy" decoding="async"></div>'
        '<div style="grid-column:1/-1;min-width:0;max-width:100%%">%s</div></div></div>' % (MID, paras(BENCH if x == '@@BENCH@@' else q(x) for x in MIDTEXT)))
 
-# ---------------- the Christmas special: its door on the front ----------------
+# ---------------- the Christmas special: its door in the issue ----------------
+CAROL_HL = 'A BSMB Carol: Commissioner Visited By Three Spirits On The Eve Of The Semifinals'
 door = (RULE + '<div id="s-carol"><div class="story"><div style="grid-column:1/-1;min-width:0">'
-        '<div class="eyebrow hot">Christmas Special</div>'
-        '<h3 class="shl">A BSMB Carol: Commissioner Visited By Three Spirits On The Eve Of The Semifinals</h3>'
-        '<div class="deck">Being a ghost story of the 1&nbsp;seed. Open the book and turn the pages.</div></div>'
-        '<div style="grid-column:1/-1;min-width:0"><a href="#s-carol" data-book="1" class="bk-door" aria-label="Open the book">'
-        '<span class="bk-cv"><img src="%s" alt="A BSMB Carol" width="1100" height="1100"></span>'
-        '<span class="bk-open">Open the book</span></a></div></div></div>' % PLATES[0])
+        '<div class="eyebrow hot">Christmas Special Edition</div>'
+        '<h3 class="shl">%s</h3>'
+        '<div class="deck">Being a ghost story of the 1&nbsp;seed, told as a picture book in a special edition of its own.</div></div>'
+        '<div style="grid-column:1/-1;min-width:0"><a href="%s" class="bk-door" aria-label="Open the book">'
+        '<span class="bk-cv"><img src="%s" alt="A BSMB Carol" width="1100" height="1100" loading="lazy" decoding="async"></span>'
+        '<span class="bk-open">Open the book</span></a></div></div></div>' % (CAROL_HL, TO_BOOK, PLATES[0]))
 
 # ---------------- the closer ----------------
 c0 = s.index('<div id="s-closer">'); c1 = s.index('<div class="pg-back">')
@@ -185,65 +189,97 @@ closer = (RULE + '<div id="s-closer"><div class="story"><div style="grid-column:
           + card('brad', 'Brad', '18-10', 'Has Never Seen A Semifinal', 'Three trips to the playoffs, three exits in the first round. This one came with the most points anyone has ever scored in a playoff loss here. The trade with Craig got him the 3 seed, and the 3 seed got him Pelan.')
           + card('john-t', 'John T', '17-11', 'Loses Only To Champions', 'Four years, four playoff trips, and until now every team that knocked him out went on to win the title. Then he lost by a point and a half to Hayden, with a zero in his lineup and a better defense on his bench. Either Hayden wins two more games, or John T has finally lost to somebody ordinary.')
           + '</div></div></div>'
-          + '<button type="button" class="flipbtn" data-book="1">' + BOOK_SVG + 'Open the Christmas Special</button></div>')
+          + '<a class="flipbtn" href="%s">' % TO_BOOK + BOOK_SVG + 'Open the Christmas Special</a></div>')
 
-# ---------------- the Christmas special: a picture book whose pages turn ----------------
-# The turning is done by StPageFlip 2.0.7 (MIT), kept beside this script and set into the page so the issue stays one file.
+# ---------------- furniture both pages share ----------------
 b0 = s.index('<div class="pg-back">')
 back_style = re.search(r'(?s)<style>.*?</style>', s[b0:]).group(0)        # carries the headline, deck and button styles the front uses
 tail = s[s.index("<script>(function(){var doc=document.getElementById('doc')"):]
-HERE = os.path.dirname(os.path.abspath(__file__))
-PAGEFLIP = open(os.path.join(HERE, 'vendor/page-flip-2.0.7.js')).read()
-assert '</script' not in PAGEFLIP
-# One change to the library: a page that has been dragged half way across a phone (a fifth of the way across a spread) finishes
-# turning when let go. As shipped it only finishes once the corner reaches the spine, which on a phone is the edge of the screen.
-_stop = 't.x<=0?this.animateFlippingTo(t,{x:-e.pageWidth,y:i},!0)'
-assert PAGEFLIP.count(_stop) == 1
-PAGEFLIP = PAGEFLIP.replace(_stop, 't.x<=e.pageWidth*("portrait"===this.render.getOrientation()?.5:.8)?this.animateFlippingTo(t,{x:-e.pageWidth,y:i},!0)')
-OPENING = ["The regular season was over: to begin with. There is no doubt whatever about that. It was as dead as a door-nail, and Ian had won it.",
-           "Oh! but he was a tight-fisted hand at the waiver wire, Ian! A squeezing, grasping, covetous old commissioner. He was the 1 seed, he had the week off, and he was very nearly asleep on Christmas Eve when he heard a clanking on the stair."]
-# One plate to a page, and the words under it have to fit a phone without scrolling: about sixty words.
-BOOK = [
-    ["It was Ethan. The chain he dragged was hung with Smirnoff Ice bottles, every one of them empty.",
-     "\"I wear the chain I forged this season,\" said the Ghost. \"I was the 1 seed once. Last year! Look upon me now.\"",
-     "\"You will be haunted by Three Spirits,\" said Ethan, and went out clinking dreadfully."],
-    ["The first Spirits came three together, each in the same tan jacket. \"We are the Ghosts of Champions Past.\"",
-     "Ty won it the first year and missed these playoffs by twenty-nine points. Pelan won it the year after and got back in with a losing record. Will won it last December and finished tenth defending it."],
-    ["At the front door stood a patient gentleman, holding it open for them, as he had for each of them once before. It was John T.",
-     "\"Every one of us had to get past him first,\" said Ty. \"He is very gracious about it.\""],
-    ["\"Come in!\" cried the second Spirit, \"and know me better, man!\"",
-     "Tanner had the most points in league history and had never once been served in December. Pelan was eating everything. Hayden had a crust and was content.",
-     "\"How does he do it?\" \"We do not know either.\""],
-    ["Outside, beneath the window, two men crouched in the snow over a small fire. One was Brad, who had come to this house three times and never been shown past the front hall. The other was Craig.",
-     "It was the trade they were burning. It had got Brad as far as the door, and it had cost Craig his supper."],
-    ["The last Spirit spoke not a word. It led him to a bare room with two hooks on the wall.",
-     "From one hung the caddie suit, with Sko's name across the back and nine empty bottles beneath it. From the other hung the jacket. Ian looked inside the collar. There was no name there. Not yet."],
-    ["\"Spirit! Are these the shadows of things that Will be, or of things that May be, only? I reached the title game last year!\"",
-     "The Phantom held up a card."],
-    ["Ian awoke. He was still the 1 seed! He flung open the window and called down to a boy in the street. \"What's to-day?\"",
-     "It was PJ. He had been standing there since Week 1, when his quarterback took a knee. \"It's the semifinals,\" said PJ. \"You've got Hayden.\"",
-     "\"A remarkable boy,\" said Ian, and closed the window."],
-]
-assert len(BOOK) == len(PLATES) - 1
-orn = '<div class="bk-orn">&#10087;</div>'
-pg = lambda cls, body, hard=False, no='': ('<div class="bk-pg %s"%s><div class="bk-pgi">%s%s</div></div>'
-                                           % (cls, ' data-density="hard"' if hard else '', body, '<div class="bk-no">%s</div>' % no if no else ''))
-pages = pg('bk-cover', '<div class="bk-frame"><img data-src="%s" alt="A BSMB Carol"></div><div class="bk-imp">The Mini Beer Minute<small>Christmas, 2026</small></div>' % PLATES[0], True)
-pages += pg('bk-title', '<div class="bk-tt">A BSMB Carol</div><div class="bk-ts">Being a ghost story of the 1&nbsp;seed</div>' + orn
-            + '<div class="bk-in bk-open1">' + paras(q(x) for x in OPENING) + '</div>', no='1')
-for i, (src, text) in enumerate(zip(PLATES[1:], BOOK)):
-    pages += pg('bk-plate', '<div class="bk-pl"><img data-src="%s" alt=""></div><div class="bk-in">%s</div>' % (src, paras(q(x) for x in text)), no=str(i + 2))
-pages += pg('bk-fin', '<div class="bk-end">The End</div>' + orn + '<div class="bk-ts">Ian plays Hayden in the semifinals.</div>'
-            '<button type="button" class="bk-done" data-book-close="1">Back to the issue</button>')
-pages += pg('bk-cover bk-rear', '<div class="bk-rearin">' + orn + '<div class="bk-imp">Blood, Sweat &amp; Mini Beers<small>Bad moves get Iced.</small></div></div>', True)
-NPAGES = pages.count('class="bk-pg ')
-BOOK_CSS = '''<style>
+DOOR_CSS = """<style>
 #doc .lede p.itq::first-letter{float:none!important;font-size:inherit!important;padding:0!important;line-height:inherit!important;color:inherit!important;font-weight:inherit!important;font-family:inherit!important}
 .bk-door{display:block;max-width:420px;margin:8px auto 4px;text-decoration:none;color:inherit;cursor:pointer}
 .bk-door .bk-cv{display:block;border:1px solid #1e1611;box-shadow:6px 6px 0 #1e161122}
 .bk-door img{display:block;width:100%;height:auto}
 .bk-open{display:block;margin-top:12px;padding:12px;text-align:center;background:#111;color:#f2efe6;font-family:"Archivo Narrow",Verdana,sans-serif;font-size:13px;font-weight:bold;letter-spacing:.22em;text-transform:uppercase;border-radius:2px}
 .bk-door:hover .bk-open{background:#b3121b}
+#doc a.flipbtn{text-decoration:none;box-sizing:border-box;color:#f2efe6}
+#doc a.flipbtn.lite{color:#111}
+#doc a.flipbtn.lite:hover{color:#f2efe6}
+</style>"""
+
+# ---------------- Issue 016 ----------------
+out = head + back_style + DOOR_CSS + lead + mid + door + closer + tail
+out = out.replace('issues/015.html', 'issues/016.html')
+assert 'data-book' not in out and 'data-flip="' not in out and out.count(TO_BOOK) == 3
+open(OUT, 'w').write(out)
+print('wrote', OUT, len(out) // 1024, 'KB')
+
+# ---------------- the special edition: A BSMB Carol, a picture book whose pages turn ----------------
+# The turning is done by StPageFlip 2.0.7 (MIT), kept beside this script and set into the page so the edition stays one file.
+HERE = os.path.dirname(os.path.abspath(__file__))
+PAGEFLIP = open(os.path.join(HERE, 'vendor/page-flip-2.0.7.js')).read()
+assert '</script' not in PAGEFLIP
+# Two changes to the library, both to how a finger is read. The page's own script (below) watches the finger and leaves
+# what it sees in window.__carolTouch; the library looks there first.
+#  1. A dragged page finishes turning once the finger has carried it a fifth of a page; let go sooner and it falls back.
+#     As shipped it finishes only when the corner reaches the spine, which on a phone is the edge of the screen. (A mouse
+#     leaves nothing to look at: there the corner must come half way across a single page, a fifth of the way across a spread.)
+#  2. A drag turns the way the finger is moving: left for the next page, right for the one before. As shipped it goes by
+#     where the finger came down, so an unhurried swipe to the right from the middle of the page did nothing.
+_stop = 't.x<=0?this.animateFlippingTo(t,{x:-e.pageWidth,y:i},!0)'
+assert PAGEFLIP.count(_stop) == 1
+PAGEFLIP = PAGEFLIP.replace(_stop, '(window.__carolTouch&&null!=window.__carolTouch.commit?window.__carolTouch.commit:t.x<=e.pageWidth*("portrait"===this.render.getOrientation()?.5:.8))?this.animateFlippingTo(t,{x:-e.pageWidth,y:i},!0)')
+_dir = 'getDirectionByPoint(t){const e=this.getBoundsRect();'
+assert PAGEFLIP.count(_dir) == 1
+PAGEFLIP = PAGEFLIP.replace(_dir, 'getDirectionByPoint(t){if(window.__carolTouch&&null!=window.__carolTouch.dir)return window.__carolTouch.dir;const e=this.getBoundsRect();')
+
+# The words. One plate to a page, and the words under it have to fit a phone without scrolling: nine lines, about sixty-five words.
+OPENING = ["The regular season was over: to begin with. There is no doubt whatever about that. It was as dead as a door-nail, and Ian had won it.",
+           "Oh! but he was a tight-fisted hand at the waiver wire, Ian! A squeezing, grasping, covetous old commissioner. He was the 1 seed, the semifinals were upon him, and he was very nearly asleep on Christmas Eve when he heard a clanking on the stair."]
+BOOK = [
+    ["It was Ethan. The chain he dragged was hung with Smirnoff Ice bottles, every one of them empty.",
+     "\"I wear the chain I forged this season,\" said the Ghost. \"I was the 1 seed once. Last year! Look upon me now.\"",
+     "\"You will be haunted by Three Spirits,\" said Ethan, and went out clinking dreadfully."],
+    ["The first Spirit turned out to be three, each in the same tan jacket. \"We are the Ghosts of Champions Past.\"",
+     "Ty won the jacket the first year and missed these playoffs by twenty-nine points. Pelan won it the year after and got back in with a losing record. Will won it last December and finished tenth defending it. No one has ever kept it."],
+    ["The Champions left by the front door, where a patient gentleman stood holding it open, as he had for each of them once before. It was John T.",
+     "\"Every one of us had to get past him first,\" said Ty. \"He is very gracious about it.\"",
+     "\"And last week,\" said Will, \"he held it open for Hayden.\""],
+    ["\"Come in!\" cried the second Spirit, \"and know me better, man!\" It had laid a table for the four still playing.",
+     "Tanner had just set the league scoring record and had never once been served in December. Pelan was eating everything. Hayden had a crust and was content.",
+     "\"How does he do it?\" asked Ian. \"We do not know either,\" said the Spirit."],
+    ["Outside, beneath the window, two men crouched in the snow over a small fire. One was Brad, who had come to this house three times and never been shown past the front hall. The other was Craig.",
+     "It was the trade they were burning. It had got Brad as far as the front hall, and it had cost Craig his supper."],
+    ["The last Spirit spoke not a word. It led him to a bare room with two hooks on the wall.",
+     "From one hung the caddie's jumpsuit, with Sko's name across the back and nine empty bottles beneath it. From the other hung the jacket. Ian looked inside the collar for his own name. There was no name there. Not yet."],
+    ["\"Spirit!\" cried Ian. \"Are these the shadows of things that Will be, or of things that May be, only? I reached the title game last year!\"",
+     "The Phantom held up a card. It was his score from that game."],
+    ["Ian awoke. He was still the 1 seed! He flung open the window and called down to a boy in the street. \"What's to-day?\"",
+     "It was PJ. He had been standing there since Week 1, when his quarterback took a knee. \"It's the semifinals,\" said PJ. \"You've got Hayden.\"",
+     "\"A remarkable boy,\" said Ian, and closed the window."],
+]
+assert len(BOOK) == len(PLATES) - 1
+_all = ' '.join(OPENING + [x for t in BOOK for x in t])
+_missing = [o for o in ('Ian', 'Tanner', 'Brad', 'John T', 'Hayden', 'Pelan', 'Ty', 'PJ', 'Ethan', 'Will', 'Craig', 'Sko') if not re.search(r'\b%s\b' % o, _all)]
+assert not _missing, _missing                     # the front of the edition says all twelve owners appear
+
+orn = '<div class="bk-orn">&#10087;</div>'
+pg = lambda cls, body, hard=False, no='': ('<div class="bk-pg %s"%s><div class="bk-pgi">%s%s</div></div>'
+                                           % (cls, ' data-density="hard"' if hard else '', body, '<div class="bk-no">%s</div>' % no if no else ''))
+pages = pg('bk-cover', '<div class="bk-frame"><img src="%s" alt="A BSMB Carol" decoding="async"></div><div class="bk-imp">The Mini Beer Minute<small>Christmas, 2026</small></div>' % PLATES[0], True)
+pages += pg('bk-title', '<div class="bk-tt">A BSMB Carol</div><div class="bk-ts">Being a ghost story of the 1&nbsp;seed</div>' + orn
+            + '<div class="bk-in bk-open1">' + paras(q(x) for x in OPENING) + '</div>', no='1')
+for i, (src, text) in enumerate(zip(PLATES[1:], BOOK)):
+    pages += pg('bk-plate', '<div class="bk-pl"><img src="%s" alt="" decoding="async"></div><div class="bk-in">%s</div>' % (src, paras(q(x) for x in text)), no=str(i + 2))
+pages += pg('bk-fin', '<div class="bk-end">The End</div>' + orn + '<div class="bk-ts">Ian plays Hayden in the semifinals.</div>'
+            '<a class="bk-done" href="016.html">Read Issue 016</a>')
+pages += pg('bk-cover bk-rear', '<div class="bk-rearin">' + orn + '<div class="bk-imp">Blood, Sweat &amp; Mini Beers<small>Bad moves get Iced.</small></div></div>', True)
+NPAGES = pages.count('class="bk-pg ')
+BOOK_CSS = """<style>
+.bk-how{margin:10px 0 0;text-align:center;font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-size:14px;color:#5c5a54}
+.bk-issue{display:block;margin:26px auto 6px;max-width:420px;box-sizing:border-box;text-align:center;border:1px solid #1e1611;padding:11px 10px;font-family:"Archivo Narrow",Verdana,sans-serif;font-weight:bold;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#1e1611;text-decoration:none;background:#fffdf7}
+.bk-issue small{display:block;margin-top:4px;font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-weight:400;font-size:14px;letter-spacing:0;text-transform:none;color:#5c5a54}
+.bk-issue:hover{background:#111;color:#f2efe6}.bk-issue:hover small{color:#f2efe6}
 #bk{position:fixed;inset:0;z-index:10050;display:none;flex-direction:column;background:#0e2418;background:radial-gradient(120% 90% at 50% 40%,#1b4a31 0%,#0e2418 60%,#07140d 100%);color:#f4ecd8;font-style:normal;-webkit-user-select:none;user-select:none;touch-action:none}
 #bk.on{display:flex}
 html.bk-lock,html.bk-lock body{overflow:hidden!important}
@@ -256,18 +292,18 @@ html.bk-lock,html.bk-lock body{overflow:hidden!important}
 .bk-pgi{position:absolute;inset:0;box-sizing:border-box}
 .stf__item.--left .bk-pgi{box-shadow:inset calc(var(--u)*-7) 0 calc(var(--u)*7) calc(var(--u)*-6) #3a240f66}
 .stf__item.--right .bk-pgi{box-shadow:inset calc(var(--u)*7) 0 calc(var(--u)*7) calc(var(--u)*-6) #3a240f66}
-.bk-pl{margin:calc(var(--u)*4.5) auto 0;width:calc(var(--u)*84);height:calc(var(--u)*84);border:1px solid #6b4a1e;background:#2a1c12;box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.6) #3a240f55}
+.bk-pl{margin:calc(var(--u)*3.9) auto 0;width:calc(var(--u)*82);height:calc(var(--u)*82);border:1px solid #6b4a1e;background:#2a1c12;box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.6) #3a240f55}
 .bk-pl img,.bk-frame img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
-.bk-in{margin:calc(var(--u)*3.8) calc(var(--u)*7) 0;font-family:"Old Standard TT",Georgia,serif;font-size:calc(var(--u)*4.1);line-height:1.38;text-align:left;hyphens:manual}
+.bk-in{margin:calc(var(--u)*3.3) calc(var(--u)*7) 0;font-family:"Old Standard TT",Georgia,serif;font-size:calc(var(--u)*4.1);line-height:1.35;text-align:left;hyphens:manual}
 .bk-in p{margin:0;text-indent:1.3em}
 .bk-in p:first-child{text-indent:0}
 .bk-plate .bk-in p:first-child::first-letter,.bk-open1 p:first-child::first-letter{font-family:"UnifrakturCook","Old Standard TT",Georgia,serif;font-size:1.9em;line-height:.6;color:#9c1c16;padding-right:.04em}
-.bk-no{position:absolute;left:0;right:0;bottom:calc(var(--u)*3.2);text-align:center;font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-size:calc(var(--u)*3.1);color:#8a6f4c}
+.bk-no{position:absolute;left:0;right:0;bottom:calc(var(--u)*2.6);text-align:center;font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-size:calc(var(--u)*2.9);line-height:1.2;color:#8a6f4c}
 .bk-orn{text-align:center;color:#9c1c16;font-size:calc(var(--u)*7);line-height:1;margin:calc(var(--u)*4) 0}
 .bk-title .bk-pgi{padding-top:calc(var(--u)*17)}
 .bk-tt{text-align:center;font-family:"UnifrakturCook",Georgia,serif;font-size:calc(var(--u)*12.5);line-height:1;color:#9c1c16}
 .bk-ts{text-align:center;font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-size:calc(var(--u)*4.4);margin-top:calc(var(--u)*3)}
-.bk-open1{font-size:calc(var(--u)*4.5);margin-top:calc(var(--u)*5)}
+.bk-open1{font-size:calc(var(--u)*4.5);line-height:1.38;margin-top:calc(var(--u)*5)}
 .bk-open1 p+p{margin-top:.7em;text-indent:0}
 .bk-cover{background:#12331f;background:linear-gradient(135deg,#1a4a2e,#0f2b1b 60%,#0b2014);color:#f1d48a}
 .bk-cover .bk-pgi{box-shadow:inset 0 0 0 calc(var(--u)*2.2) #12331f,inset 0 0 0 calc(var(--u)*2.7) #c9a24a,inset 0 0 0 calc(var(--u)*3.5) #12331f,inset 0 0 0 calc(var(--u)*3.8) #c9a24a88!important}
@@ -278,50 +314,78 @@ html.bk-lock,html.bk-lock body{overflow:hidden!important}
 .bk-rear .bk-orn{color:#c9a24a;font-size:calc(var(--u)*14)}.bk-rear .bk-imp{margin-top:calc(var(--u)*6)}
 .bk-fin .bk-pgi{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:calc(var(--u)*8)}
 .bk-end{font-family:"UnifrakturCook",Georgia,serif;font-size:calc(var(--u)*15);line-height:1;color:#9c1c16}
-.bk-done{margin-top:calc(var(--u)*9);border:0;background:#1e3a29;color:#f4ecd8;font:bold calc(var(--u)*3.4) "Archivo Narrow",Verdana,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:calc(var(--u)*3.4) calc(var(--u)*5);border-radius:2px;cursor:pointer}
+.bk-done{display:inline-block;margin-top:calc(var(--u)*9);border:0;background:#1e3a29;color:#f4ecd8;font:bold calc(var(--u)*3.4) "Archivo Narrow",Verdana,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:calc(var(--u)*3.4) calc(var(--u)*5);border-radius:2px;cursor:pointer}
 .bk-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px calc(env(safe-area-inset-bottom,0px) + 8px)}
 .bk-nav button{flex:none;width:104px;padding:11px 0;border:1px solid #f1d48a;background:#f1d48a;color:#1b2a1f;font:bold 12px "Archivo Narrow",Verdana,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:2px}
 .bk-nav button[disabled]{opacity:.25;cursor:default}
-#bk-at{font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-size:14px;color:#f4ecd8cc;text-align:center}
+#bk-at{flex:1;min-width:0;min-height:36px;display:flex;flex-direction:column;justify-content:center;font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-size:14px;line-height:1.2;color:#f4ecd8cc;text-align:center}
 #bk-at small{display:block;font-size:11px;opacity:.7}
 @media print{#bk{display:none!important}}
-</style>'''
+</style>"""
 BOOK_HTML = ('<div id="bk" role="dialog" aria-modal="true" aria-label="A BSMB Carol"><div class="bk-bar"><b>A BSMB Carol</b>'
              '<button type="button" class="bk-x" data-book-close="1">Close &#10005;</button></div>'
              '<div class="bk-stage"><div id="bk-book">' + pages + '</div></div>'
              '<div class="bk-nav"><button type="button" id="bk-prev">&larr; Back</button><div id="bk-at"></div>'
              '<button type="button" id="bk-next">Next &rarr;</button></div></div>')
-BOOK_JS = '<script>/* StPageFlip 2.0.7, MIT License, github.com/Nodlik/StPageFlip */\n' + PAGEFLIP + '</script>' + '''<script>(function(){var bk=document.getElementById('bk');if(!bk||!window.St)return;document.body.appendChild(bk);
+BOOK_JS = '<script>/* StPageFlip 2.0.7, MIT License, github.com/Nodlik/StPageFlip */\n' + PAGEFLIP + '</script>' + """<script>(function(){var bk=document.getElementById('bk');if(!bk||!window.St)return;document.body.appendChild(bk);
 var RATIO=2/3,MINW=280,book=document.getElementById('bk-book'),stage=bk.querySelector('.bk-stage'),
-prev=document.getElementById('bk-prev'),next=document.getElementById('bk-next'),at=document.getElementById('bk-at'),pf=null,N=%d;
+prev=document.getElementById('bk-prev'),next=document.getElementById('bk-next'),at=document.getElementById('bk-at'),pf=null,N=%d,
+calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function size(){var w=stage.clientWidth-16,h=stage.clientHeight-8,pw,wide=w>=760&&h*RATIO>=MINW&&w>h;
  if(wide){pw=Math.min(w/2,h*RATIO,640);pw=Math.max(pw,MINW)}else{pw=Math.min(w,h*RATIO,2*MINW-1)}
  pw=Math.floor(pw);book.style.width=(wide?2*pw:pw)+'px';book.style.height=Math.floor(pw/RATIO)+'px';book.style.setProperty('--u',(pw/100)+'px');return wide}
-function label(){if(!pf)return;var i=pf.getCurrentPageIndex(),land=pf.getOrientation()==='landscape';
+function label(){if(!pf)return;var i=pf.getCurrentPageIndex(),land=pf.getOrientation()==='landscape',flat=stage.clientWidth>stage.clientHeight&&stage.clientHeight<420;
  prev.disabled=i<=0;next.innerHTML=i>=N-1?'Close':'Next &rarr;';
- at.innerHTML=i===0?'Tap, swipe or drag the corner<small>to open the book</small>':(i>=N-1?'':(land&&i+1<=N-2?'Pages '+i+' and '+(i+1):'Page '+Math.min(i,N-2))+' of '+(N-2));
+ at.innerHTML=flat?'Turn your phone upright<small>for a bigger page</small>':i===0?'Tap or swipe to open<small>or drag the corner</small>':(i>=N-1?'':(land&&i+1<=N-2?'Pages '+i+' and '+(i+1):'Page '+Math.min(i,N-2))+' of '+(N-2));
  /* a closed book sits in the middle of the table; an open one is already centred */
  var shift=0;if(land){if(i===0)shift=-25;else if(i>=N-1)shift=25}book.style.transform=shift?'translateX('+shift+'%%)':''}
-function init(){[].forEach.call(book.querySelectorAll('img[data-src]'),function(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')});
- size();pf=new St.PageFlip(book,{width:400,height:600,size:'stretch',minWidth:MINW,maxWidth:1400,minHeight:100,maxHeight:2100,autoSize:false,showCover:true,usePortrait:true,
-  mobileScrollSupport:false,flippingTime:900,maxShadowOpacity:.55,drawShadow:true,swipeDistance:24,showPageCorners:true,clickEventForward:true,startZIndex:2});
+function init(){size();pf=new St.PageFlip(book,{width:400,height:600,size:'stretch',minWidth:MINW,maxWidth:1400,minHeight:100,maxHeight:2100,autoSize:false,showCover:true,usePortrait:true,
+  mobileScrollSupport:false,flippingTime:calm?350:900,maxShadowOpacity:.55,drawShadow:true,swipeDistance:24,showPageCorners:true,clickEventForward:true,startZIndex:2});
  pf.loadFromHTML(book.querySelectorAll('.bk-pg'));pf.on('flip',label);pf.on('changeOrientation',function(){setTimeout(label,0)});pf.on('init',label);label()}
 function open(){bk.classList.add('on');document.documentElement.classList.add('bk-lock');
- if(!pf)init();else{size();pf.update();pf.turnToPage(0);label()}}
+ if(!pf)init();else{size();pf.update();if(pf.getCurrentPageIndex()>=N-2)pf.turnToPage(0);label()}}
 function close(){bk.classList.remove('on');document.documentElement.classList.remove('bk-lock')}
 prev.addEventListener('click',function(){pf&&pf.flipPrev('bottom')});next.addEventListener('click',function(){if(!pf)return;if(pf.getCurrentPageIndex()>=N-1)close();else pf.flipNext('bottom')});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-book],[data-book-close]');if(!t)return;e.preventDefault();
  if(t.hasAttribute('data-book-close'))close();else open()});
-var t0=null;book.addEventListener('touchstart',function(e){var c=e.changedTouches[0];t0=c?{x:c.clientX,y:c.clientY,t:Date.now(),el:e.target}:null},{passive:true});
-book.addEventListener('touchend',function(e){var c=e.changedTouches[0];if(!t0||!c||!pf)return;var d=Math.abs(c.clientX-t0.x)+Math.abs(c.clientY-t0.y),dt=Date.now()-t0.t,el=t0.el;t0=null;
- if(d>12||dt>240||(el.closest&&el.closest('button,a')))return;var r=book.getBoundingClientRect(),x=(c.clientX-r.left)/r.width;
- if(pf.getOrientation()==='landscape'){if(x>=.5)pf.flipNext('bottom');else pf.flipPrev('bottom')}else{if(x>=.3)pf.flipNext('bottom');else pf.flipPrev('bottom')}},{passive:true});
+/* The finger. A quick tap turns the page here. Anything longer is the library's (a flick or a drag), and it is told which way
+   the finger went (dir: 1 back, 0 forward) and whether a drag went far enough to count (commit). These run before the library's own. */
+var tch=window.__carolTouch={dir:null,commit:null},t0=null,lock=null;function clear(){tch.dir=null;tch.commit=null}
+book.addEventListener('touchstart',function(e){var c=e.changedTouches[0];t0=c?{x:c.clientX,y:c.clientY,t:Date.now(),el:e.target}:null;lock=null;clear()},{passive:true});
+book.addEventListener('touchmove',function(e){var c=e.changedTouches[0];if(!t0||!c||lock!==null)return;var dx=c.clientX-t0.x;if(Math.abs(dx)>4){lock=dx>0?1:0;tch.dir=lock}},{passive:true});
+book.addEventListener('touchend',function(e){var c=e.changedTouches[0];if(!t0||!c||!pf){clear();return}
+ var dx=c.clientX-t0.x,d=Math.abs(dx)+Math.abs(c.clientY-t0.y),dt=Date.now()-t0.t,el=t0.el,r=book.getBoundingClientRect(),land=pf.getOrientation()==='landscape';t0=null;
+ if(d<=12&&dt<=240){clear();if(el.closest&&el.closest('button,a'))return;
+  if((c.clientX-r.left)/r.width>=(land?.5:.3))pf.flipNext('bottom');else pf.flipPrev('bottom');return}
+ if(Math.abs(dx)>4)tch.dir=dx>0?1:0;
+ tch.commit=lock===null?null:(lock===1?dx:-dx)>=(land?r.width/2:r.width)*.2;
+ setTimeout(clear,0)},{passive:true});
+book.addEventListener('touchcancel',function(){t0=null;lock=null;clear()},{passive:true});
 document.addEventListener('keydown',function(e){if(!bk.classList.contains('on')||!pf)return;
  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();pf.flipNext('bottom')}else if(e.key==='ArrowLeft'){e.preventDefault();pf.flipPrev('bottom')}else if(e.key==='Escape')close()});
 window.addEventListener('resize',function(){if(bk.classList.contains('on')&&pf){size();setTimeout(label,60)}});
 window.bsmbBook={open:open,close:close,flip:function(){return pf}};
-if(location.hash==='#carol')open()})();</script>''' % NPAGES
-out = (head + back_style + BOOK_CSS + lead + mid + door + closer + BOOK_HTML + BOOK_JS + tail)
-out = out.replace('issues/015.html', 'issues/016.html')
-open(OUT, 'w').write(out)
-print('wrote', OUT, len(out) // 1024, 'KB;', NPAGES, 'book pages; words per plate page:', [sum(len(x.split()) for x in t) for t in BOOK])
+if(location.hash==='#open')open()})();</script>""" % NPAGES
+
+# The edition's own front: the Minute's masthead, as the Week 14 Extra had it, then the book's cover as the way in.
+headx = head0
+headx = headx.replace('<title>The Mini Beer Minute - Week 14</title>', '<title>The Mini Beer Minute - Christmas Special: A BSMB Carol</title>')
+headx = headx.replace('Blood, Sweat &amp; Mini Beers &middot; Week 14 Readout', 'Blood, Sweat &amp; Mini Beers &middot; Christmas 2026')
+headx = re.sub(r'<div class="sub">.*?</div>', '<div class="sub">A special edition, because it is Christmas.</div>', headx, count=1, flags=re.S)
+headx = headx.replace('<div class="badge">ISSUE 015</div>', '<div class="badge">SPECIAL EDITION</div>')
+headx = re.sub(r'<div class="inside">.*?</div>', '', headx, count=1, flags=re.S)
+headx = re.sub(TOPBTN, '', headx, count=1, flags=re.S)
+headx = headx.replace('Wednesday, December 16, 2026', 'Friday, December 25, 2026')
+assert 'Friday, December 25' in headx and 'SPECIAL EDITION' in headx and 'Christmas 2026' in headx and 'class="inside"' not in headx and 'flipbtn lite top' not in headx
+front = ('<div id="s-lead"><div class="eyebrow hot">Christmas Special</div>'
+         '<h2 class="lhl" style="margin:2px 0 6px;font-size:26px;font-weight:normal">%s</h2>'
+         '<div class="deck">Being a ghost story of the 1&nbsp;seed, in which all twelve owners appear.</div>'
+         '<a href="#open" data-book="1" class="bk-door" aria-label="Open the book"><span class="bk-cv"><img src="%s" alt="A BSMB Carol" width="1100" height="1100"></span>'
+         '<span class="bk-open">Open the book</span></a>'
+         '<p class="bk-how">Turn the pages by tapping, swiping or dragging a corner.</p></div>'
+         '<a class="bk-issue" href="016.html">Read Issue 016<small>30 for 30: One And Done</small></a></div>' % (CAROL_HL, PLATES[0]))
+outx = headx + back_style + DOOR_CSS + BOOK_CSS + front + BOOK_HTML + BOOK_JS + tail
+outx = outx.replace('issues/015.html', 'issues/016.html')
+assert 'data-flip="' not in outx
+open(OUT_X, 'w').write(outx)
+print('wrote', OUT_X, len(outx) // 1024, 'KB;', NPAGES, 'book pages; words per plate page:', [sum(len(x.split()) for x in t) for t in BOOK])
