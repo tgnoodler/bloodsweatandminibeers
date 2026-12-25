@@ -2,7 +2,7 @@
 
 Home page line: ESPN Films looks at Brad's third first-round exit, Dateline returns to Hayden, four owners are left in The Playoff Picture, and the commissioner is visited by three spirits in a Christmas special edition.
 
-Two pages. Issue 016 is `issues/016.html`: lead, middle, a door to the Christmas special, closer. The Christmas special is an edition of its own, `issues/016-extra.html`: a picture book whose pages turn. Issue 016 links to it in three places (the button under the masthead, the cover in the middle of the issue, the button at the end), and each link opens the book straight away. The special links back to Issue 016 from its front and from The End. No back pages this issue (they are regular season only).
+Two pages. Issue 016 is `issues/016.html`: lead, middle, a door to the Christmas special, closer. The Christmas special is an edition of its own, `issues/016-special.html`: a picture book whose pages turn. Issue 016 links to it in three places (the button under the masthead, the cover in the middle of the issue, the button at the end), and each link opens the book straight away. The special links back to Issue 016 from its front and from The End. No back pages this issue (they are regular season only).
 
 Both pages are built by `minute/wk15/build016.py`. The words of the book below are copied from the built page.
 
@@ -112,7 +112,7 @@ Four years, four playoff trips, and until now every team that knocked him out we
 
 ---
 
-# The Mini Beer Minute, Christmas Special Edition (`issues/016-extra.html`)
+# The Mini Beer Minute, Christmas Special Edition (`issues/016-special.html`)
 
 Masthead: Blood, Sweat & Mini Beers · Christmas 2026. "A special edition, because it is Christmas." Special Edition · Friday, December 25, 2026.
 

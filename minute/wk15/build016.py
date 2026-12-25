@@ -2,18 +2,24 @@
 """Builds the two Week 15 pages from Issue 015's page: same masthead, styles and furniture, new stories.
 
   issues/016.html        Issue 016: the lead, Dateline and The Playoff Picture, with a door to the special edition.
-  issues/016-extra.html  The Christmas special edition, A BSMB Carol: a picture book whose pages turn. An Extra takes
-                         the number of the issue it goes with, as issues/014-extra.html did.
+  issues/016-special.html  The Christmas special edition, A BSMB Carol: a picture book whose pages turn.
 
-Run from the repo root:  python3 minute/wk15/build016.py <folder holding the artwork>
-The artwork is copied into img/ under names made from its contents, the way the home build names pictures.
+The special is reached from Issue 016 and is not an issue of its own. Its name is deliberately not "016-extra": both
+builds take the newest NNN.html or NNN-extra.html in issues/ to be the newest issue, and would send the menu's Minute
+link, on every page, to the picture book in place of Issue 016.
+
+Run from the repo root:  python3 minute/wk15/build016.py [folder holding the artwork]
+The artwork is copied into img/ under names made from its contents, the way the home build names pictures, and what
+each piece became is written down in minute/wk15/pictures.json. Without the artwork folder the pages are built from
+that list and the pictures already in img/.
 """
-import hashlib, html, io, os, re, sys
-from PIL import Image
+import hashlib, html, io, json, os, re, sys
 
 ART = sys.argv[1] if len(sys.argv) > 1 else 'minute/wk15/art'
-SRC, OUT, OUT_X = 'issues/015.html', 'issues/016.html', 'issues/016-extra.html'
-TO_BOOK = '016-extra.html#open'          # from the issue, the link goes straight into the open book
+SRC, OUT, OUT_X = 'issues/015.html', 'issues/016.html', 'issues/016-special.html'
+TO_BOOK = '016-special.html#open'        # from the issue, the link goes straight into the open book
+PICS = 'minute/wk15/pictures.json'       # artwork name -> [picture in img/, width, height]
+made = json.load(open(PICS)) if os.path.exists(PICS) else {}
 e = lambda t: html.escape(t, quote=False).replace("'", '&rsquo;').replace('&quot;', '"')
 
 
@@ -27,6 +33,11 @@ def q(t):
 
 def picture(name, width, quality=84):
     """Resize a piece of artwork, save it under img/ by its fingerprint, and return its path from an issue page."""
+    if not os.path.exists(os.path.join(ART, name)):         # no artwork here: the picture as it was last made
+        fn, w, h = made[name]
+        assert os.path.exists('img/' + fn), 'img/%s is missing and so is the artwork for %s' % (fn, name)
+        return '../img/' + fn, w, h
+    from PIL import Image
     im = Image.open(os.path.join(ART, name)).convert('RGB')
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
@@ -35,6 +46,7 @@ def picture(name, width, quality=84):
     fn = hashlib.sha1(data).hexdigest()[:14] + '.jpg'
     if not os.path.exists('img/' + fn):
         open('img/' + fn, 'wb').write(data)
+    made[name] = [fn, im.width, im.height]
     return '../img/' + fn, im.width, im.height
 
 
@@ -48,6 +60,7 @@ s = open(SRC).read()
 LEAD, _, _ = picture('lead.png', 1400, 86)
 MID, _, _ = picture('dateline.png', 1600, 88)
 PLATES = [picture('plate%d.png' % i, 1100, 84)[0] for i in range(1, 10)]
+json.dump(made, open(PICS, 'w'), indent=1, sort_keys=True)
 BANNER = '../img/97ef76ff58648e.jpg'            # The Playoff Picture, from Issue 015
 
 # ---------------- masthead ----------------
@@ -327,7 +340,8 @@ BOOK_HTML = ('<div id="bk" role="dialog" aria-modal="true" aria-label="A BSMB Ca
              '<div class="bk-stage"><div id="bk-book">' + pages + '</div></div>'
              '<div class="bk-nav"><button type="button" id="bk-prev">&larr; Back</button><div id="bk-at"></div>'
              '<button type="button" id="bk-next">Next &rarr;</button></div></div>')
-BOOK_JS = '<script>/* StPageFlip 2.0.7, MIT License, github.com/Nodlik/StPageFlip */\n' + PAGEFLIP + '</script>' + """<script>(function(){var bk=document.getElementById('bk');if(!bk||!window.St)return;document.body.appendChild(bk);
+BOOK_JS = ('<script>/*! StPageFlip 2.0.7, github.com/Nodlik/StPageFlip, with the two changes described in minute/wk15/build016.py.\n\n'
+           + open(os.path.join(HERE, 'vendor/page-flip-LICENSE')).read().strip().replace('*/', '* /') + '\n*/\n' + PAGEFLIP + '</script>') + """<script>(function(){var bk=document.getElementById('bk');if(!bk||!window.St)return;document.body.appendChild(bk);
 var RATIO=2/3,MINW=280,book=document.getElementById('bk-book'),stage=bk.querySelector('.bk-stage'),
 prev=document.getElementById('bk-prev'),next=document.getElementById('bk-next'),at=document.getElementById('bk-at'),pf=null,N=%d,
 calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
