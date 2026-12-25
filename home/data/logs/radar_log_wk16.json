@@ -86,5 +86,18 @@
 "pts": 0,
 "win": "",
 "game": ""
+},
+{
+"time": "2026-12-25 12:44",
+"clock": "12:44 PM",
+"kind": "adv",
+"owner": "Ian",
+"id": "12519",
+"player": "Luther Burden III",
+"pos": "WR",
+"pts": 0,
+"win": "",
+"game": "Q2 15:00",
+"empty": false
 }
 ]
