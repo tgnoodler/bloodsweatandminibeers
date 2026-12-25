@@ -3,6 +3,26 @@
 Changes made to the live site from the cloud chat, for the times the home computer is off or out of reach.
 The home build's chat owns the site. Read the newest entry before your next publish. Newest first.
 
+## 2026-12-25, 9:04 AM CT. Issue 016: the bracket fixed for phones
+
+Tanner said in the cloud chat that the bracket in The Playoff Picture looked off on a phone. It did. On most phones
+the names in the Week 16 boxes ran into or past the edge of their boxes, on narrower ones the Week 15 scores ran
+into the names, and the "Week 16" and "Week 17" headings did not sit over their columns.
+
+**What changed**
+
+- `issues/016.html`, the bracket only. The scores sit under the names, not beside them. The headings and the games
+  share one set of columns. Phones up to 420 px wide get slightly smaller faces and type, and phones up to 345 px
+  lose the seed numbers. The words and the scores are the same, and nothing else on the page changed.
+- `minute/wk15/build016.py`: the same change at its source (`row` and `BRK_FIX`), so a rebuild keeps it.
+
+**What the home build should know**
+
+- The fault was in what Issue 016 added, not in Issue 015's bracket: 016 put scores in the Week 15 boxes and widened
+  that column for the games but not for the headings.
+- If a later bracket shows scores, put them under the names, as here. This one was measured at 23 widths from 320 to
+  1280 px, in this machine's fonts and in stand-ins for an iPhone's Georgia and Verdana.
+
 ## 2026-12-25, 8:25 AM CT. Issue 016 and the Christmas special edition published
 
 Tanner asked for this in the cloud chat ("Publish"). The home computer was off.
