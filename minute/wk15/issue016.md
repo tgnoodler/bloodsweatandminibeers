@@ -127,7 +127,7 @@ It was PJ. He had been standing there since Week 1, when his quarterback took a 
 (Banner image reused from Issue 015. Bracket graphic with Week 15 filled in: Hayden over John T, Pelan over Brad.)
 
 **Ian (1) vs. Hayden (5)**
-Ian went 21-7 and has beaten Hayden four times in five, the last of them by sixty-one in October. The last time he played a game this big was last year's title game, and he scored seventy-four in it. Hayden has stopped losing to people who are better than he is, and nobody has been able to explain it.
+Ian went 21-7 and has beaten Hayden four times in five, the last of them by sixty-one in October. His last playoff game was last year's title game, and he scored seventy-four in it. Hayden has stopped losing to people who are better than he is, and nobody has been able to explain it.
 
 **Tanner (2) vs. Pelan (6)**
 Tanner scored more points this season than anyone ever has in this league, and he has never won a playoff game. Last week he spent his entire waiver budget on one of Ian's backup running backs and picked up the other for nothing, a move aimed squarely at the title game. He has to get there first, and in the way is Pelan, who has not lost to him since 2023 and was across from him last month for his worst game of the year. Pelan had a losing record. He also has a title, which is one more than Tanner and Ian have between them.
