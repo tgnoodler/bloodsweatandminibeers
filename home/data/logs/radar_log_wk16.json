@@ -191,5 +191,17 @@
 "win": "",
 "game": "Q1 6:29",
 "empty": false
+},
+{
+"time": "2026-12-25 15:57",
+"clock": "3:57 PM",
+"kind": "cleared",
+"owner": "Ian",
+"id": "10236",
+"player": "Dalton Kincaid",
+"pos": "TE",
+"pts": 0,
+"win": "",
+"game": ""
 }
 ]
