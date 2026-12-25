@@ -15,9 +15,9 @@ In the winter of 2023, nobody in this league was thinking about Brad. He had mad
 
 He was. It took two years.
 
-**2025.** He scored more than he had the first time. He ran into John T, who was having the kind of day you don't plan for, and it was over by Sunday afternoon. People said what people say. Wrong place, wrong week.
+**2025.** He scored more than he had the first time. He ran into John T, who was having the kind of day you don't plan for, and it was never close. People said what people say. Wrong place, wrong week.
 
-**2026.** This was supposed to be the one. In November, Craig had traded him three starters, and Brad had barely lost since. He was the 3 seed. He had a quarterback. He had depth, real depth, the kind a man keeps on his bench and feels good about.
+**2026.** This was supposed to be the one. In November, Craig had traded him three starters, and Brad had won seven of ten since. He was the 3 seed. He had a quarterback. He had depth, real depth, the kind a man keeps on his bench and feels good about.
 
 And in the first round of the playoffs, Brad delivered the best game of his postseason life. Second-highest score in the league. More than both teams that had earned the week off.
 
@@ -25,7 +25,7 @@ And in the first round of the playoffs, Brad delivered the best game of his post
 
 Across from him was Pelan. Pelan had got in last, with a losing record. Pelan had left his best quarterback on the bench. Pelan scored more than anyone in the league, and that was that.
 
-There's a piece of film from that Sunday that Brad has probably watched more than once. It's his own bench. Harrison Wallace III is on it, a six-dollar pickup that this newspaper had graded an F a week earlier. He outscored three of the men Brad started. One swap doesn't win the game. Two do.
+There's a piece of film from that Sunday that Brad has probably watched more than once. It's his own bench. Harrison Wallace III is on it, a six-dollar pickup that this newspaper had graded an F a week earlier. He outscored most of the men Brad started. One swap doesn't win the game. Two do.
 
 The trade worked. That's the part that stays with you. Every player Craig gave him showed up. Last week this paper said Craig had traded Brad his playoff spot. Brad looked after it for one game and gave it back.
 
@@ -89,7 +89,7 @@ It was Ethan. The chain he dragged was made of Smirnoff Ice bottles, every one o
 
 "I wear the chain I forged this season," said the Ghost. "I was the 1 seed once. Last year! Look upon me now." Ian looked. It was a great many bottles. "You will be haunted by Three Spirits," said Ethan, and went out the way he had come, clinking dreadfully.
 
-The first had three faces. "I am the Ghost of Champions Past," it said, and it showed him the men who had worn the jacket. There was Ty, who won it the first year and missed these playoffs by a handful of points. There was Will, who won it last December and finished tenth defending it. And a little behind each of them, holding his coat, stood the same patient gentleman. It was John T.
+The first had three faces. "I am the Ghost of Champions Past," it said, and it showed him the men who had worn the jacket. There was Ty, who won it the first year and missed these playoffs by twenty-nine points. There was Will, who won it last December and finished tenth defending it. And a little behind each of them, holding his coat, stood the same patient gentleman. It was John T.
 
 "Each of them had to pass through him first," said the Spirit. "He is very gracious about it."
 
@@ -127,10 +127,10 @@ It was PJ. He had been standing there since Week 1, when his quarterback took a 
 (Banner image reused from Issue 015. Bracket graphic with Week 15 filled in: Hayden over John T, Pelan over Brad.)
 
 **Ian (1) vs. Hayden (5)**
-Ian had a week to get ready and spent it posting his worst score of the season, the lowest in the league. The last time he was that bad was last year's title game. He has handled Hayden for years and beat him by sixty-one in October. But Hayden has stopped losing to people who are better than he is, and nobody has been able to explain it.
+Ian had a week to get ready and spent it posting his worst score of the season, the lowest in the league. The last time he was that bad was last year's title game. He has beaten Hayden four times in five and won by sixty-one in October. But Hayden has stopped losing to people who are better than he is, and nobody has been able to explain it.
 
 **Tanner (2) vs. Pelan (6)**
-Tanner scored more points this season than anyone ever has in this league, and he has never won a playoff game. Last week he spent his entire waiver budget cornering the market on Ian's backup running backs, a move aimed squarely at the title game. He has to get there first, and in the way is Pelan, who has not lost to him since 2023 and was across from him last month for his worst game of the year. Pelan had a losing record. He also has a title, which is one more than Tanner and Ian have between them.
+Tanner scored more points this season than anyone ever has in this league, and he has never won a playoff game. Last week he spent his entire waiver budget on one of Ian's backup running backs and picked up the other for nothing, a move aimed squarely at the title game. He has to get there first, and in the way is Pelan, who has not lost to him since 2023 and was across from him last month for his worst game of the year. Pelan had a losing record. He also has a title, which is one more than Tanner and Ian have between them.
 
 **Eliminated: Brad — Has Never Seen A Semifinal**
 Three trips to the playoffs, three exits in the first round. This one came with the second-best score in the league, against the only team that beat it. The trade with Craig got him the 3 seed, and the 3 seed got him Pelan.
