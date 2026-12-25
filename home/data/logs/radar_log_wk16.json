@@ -125,5 +125,32 @@
 "win": "",
 "game": "Q4 14:46",
 "empty": false
+},
+{
+"time": "2026-12-25 14:23",
+"clock": "2:23 PM",
+"kind": "cleared",
+"owner": "Ian",
+"id": "12519",
+"player": "Luther Burden III",
+"pos": "WR",
+"pts": 0,
+"win": "",
+"game": ""
+},
+{
+"time": "2026-12-25 14:23",
+"clock": "2:23 PM",
+"kind": "averted",
+"owner": "Ian",
+"id": "12519",
+"player": "Luther Burden III",
+"pos": "WR",
+"pts": 2.4,
+"win": "",
+"game": "Q4 12:17",
+"empty": false,
+"low": 0,
+"low_at": "Q4 12:17"
 }
 ]
