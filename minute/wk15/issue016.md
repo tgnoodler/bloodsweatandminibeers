@@ -19,11 +19,11 @@ He was. It took two years.
 
 **2026.** This was supposed to be the one. In November, Craig had traded him three starters, and Brad had won seven of ten since. He was the 3 seed. He had a quarterback. He had depth, real depth, the kind a man keeps on his bench and feels good about.
 
-And in the first round of the playoffs, Brad delivered the best game of his postseason life. Second-highest score in the league. More than both teams that had earned the week off.
+And in the first round of the playoffs, Brad delivered the best game of his postseason life. Nobody in this league has ever scored more in a playoff game and lost.
 
 *What if I told you it was the wrong week to do it?*
 
-Across from him was Pelan. Pelan had got in last, with a losing record. Pelan had left his best quarterback on the bench. Pelan scored more than anyone in the league, and that was that.
+Across from him was Pelan. Pelan had got in last, with a losing record. Pelan had left his best quarterback on the bench. Pelan scored more, and that was that.
 
 There's a piece of film from that Sunday that Brad has probably watched more than once. It's his own bench. Harrison Wallace III is on it, a six-dollar pickup that this newspaper had graded an F a week earlier. He outscored most of the men Brad started. One swap doesn't win the game. Two do.
 
@@ -72,7 +72,7 @@ That's four in a row over John T. And one more thing. Three times this season a 
 
 Back in November we asked whether that was luck or a pattern. We don't ask anymore.
 
-Next up for Hayden is Ian, the top seed, who had the week off and used it to post the worst score in the league. We reached out to Hayden again for comment. We did not reach out to Ian.
+Next up for Hayden is Ian, the top seed. We reached out to Hayden again for comment. We did not reach out to Ian.
 
 Somebody probably should.
 
@@ -122,18 +122,18 @@ It was PJ. He had been standing there since Week 1, when his quarterback took a 
 ## CLOSER
 
 ### The Playoff Picture
-*Both top seeds took the week off. Neither one looked rested.*
+*Two games, four owners, and only one of them has ever worn the jacket.*
 
 (Banner image reused from Issue 015. Bracket graphic with Week 15 filled in: Hayden over John T, Pelan over Brad.)
 
 **Ian (1) vs. Hayden (5)**
-Ian had a week to get ready and spent it posting his worst score of the season, the lowest in the league. The last time he was that bad was last year's title game. He has beaten Hayden four times in five and won by sixty-one in October. But Hayden has stopped losing to people who are better than he is, and nobody has been able to explain it.
+Ian went 21-7 and has beaten Hayden four times in five, the last of them by sixty-one in October. The last time he played a game this big was last year's title game, and he scored seventy-four in it. Hayden has stopped losing to people who are better than he is, and nobody has been able to explain it.
 
 **Tanner (2) vs. Pelan (6)**
 Tanner scored more points this season than anyone ever has in this league, and he has never won a playoff game. Last week he spent his entire waiver budget on one of Ian's backup running backs and picked up the other for nothing, a move aimed squarely at the title game. He has to get there first, and in the way is Pelan, who has not lost to him since 2023 and was across from him last month for his worst game of the year. Pelan had a losing record. He also has a title, which is one more than Tanner and Ian have between them.
 
 **Eliminated: Brad — Has Never Seen A Semifinal**
-Three trips to the playoffs, three exits in the first round. This one came with the second-best score in the league, against the only team that beat it. The trade with Craig got him the 3 seed, and the 3 seed got him Pelan.
+Three trips to the playoffs, three exits in the first round. This one came with the most points anyone has ever scored in a playoff loss here. The trade with Craig got him the 3 seed, and the 3 seed got him Pelan.
 
 **Eliminated: John T — Loses Only To Champions**
 Four years, four playoff trips, and until now every team that knocked him out went on to win the title. Then he lost by a point and a half to Hayden, with a zero in his lineup and a better defense on his bench. Either Hayden wins two more games, or John T has finally lost to somebody ordinary.
