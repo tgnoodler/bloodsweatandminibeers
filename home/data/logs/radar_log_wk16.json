@@ -152,5 +152,44 @@
 "empty": false,
 "low": 0,
 "low_at": "Q4 12:17"
+},
+{
+"time": "2026-12-25 15:56",
+"clock": "3:56 PM",
+"kind": "outlook",
+"owner": "Ian",
+"id": "10236",
+"player": "Dalton Kincaid",
+"pos": "TE",
+"pts": 0,
+"win": "",
+"game": "Q1 6:29",
+"empty": false
+},
+{
+"time": "2026-12-25 15:56",
+"clock": "3:56 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "7042",
+"player": "Tyler Bass",
+"pos": "K",
+"pts": 0,
+"win": "",
+"game": "Q1 6:29",
+"empty": false
+},
+{
+"time": "2026-12-25 15:56",
+"clock": "3:56 PM",
+"kind": "outlook",
+"owner": "Pelan",
+"id": "4983",
+"player": "DJ Moore",
+"pos": "WR",
+"pts": 0,
+"win": "",
+"game": "Q1 6:29",
+"empty": false
 }
 ]
