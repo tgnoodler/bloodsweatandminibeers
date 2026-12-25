@@ -37,7 +37,7 @@ def picture(name, width, quality=84):
 
 
 def paras(text):
-    return ''.join('<p>%s</p>' % x for x in text)
+    return ''.join(x if x.startswith('<div') else '<p>%s</p>' % x for x in text)
 
 
 s = open(SRC).read()
@@ -59,17 +59,40 @@ head = re.sub(r'<div class="sub">.*?</div>', '<div class="sub">%s</div>' % SUB, 
 head = head.replace('<div class="badge">ISSUE 015</div>', '<div class="badge">ISSUE 016</div>')
 head = re.sub(r'<div class="inside">.*?</div>',
               '<div class="inside"><span class="ins">Inside</span><a href="#s-mid">Dateline<span class="pg">A2</span></a>'
-              '<a href="#p-back">A Christmas Carol<span class="pg">A3</span></a>'
+              '<a href="#s-carol">A Christmas Carol<span class="pg">A3</span></a>'
               '<a href="#s-closer">The Playoff Picture<span class="pg">A4</span></a></div>', head, count=1, flags=re.S)
+BOOK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.6-5-2-8-1.5v13c3-.5 6-.1 8 1.5"/><path d="M12 6c2-1.6 5-2 8-1.5v13c-3-.5-6-.1-8 1.5"/><path d="M12 6v13"/></svg>'
 FLIP_SVG = re.search(r'(<svg viewBox="0 0 24 24" fill="none".*?</svg>)Flip to The Back Pages', head, re.S).group(1)
 head = re.sub(r'(<button type="button" class="flipbtn lite top" data-flip="back">).*?</button>',
-              r'\1' + FLIP_SVG + 'Open the Christmas Special<span class="fb-s">A Christmas Carol &middot; a picture book in nine plates</span></button>',
+              '<button type="button" class="flipbtn lite top" data-book="1">' + BOOK_SVG + 'Open the Christmas Special<span class="fb-s">A Christmas Carol &middot; a picture book in nine plates</span></button>',
               head, count=1, flags=re.S)
 head = head.replace('Wednesday, December 16, 2026', 'Friday, December 25, 2026')
 assert 'Friday, December 25' in head and 'ISSUE 016' in head and 'Week 15 Readout' in head and 'Open the Christmas Special' in head
 
+GFX_CSS = ('<style>.gx{max-width:560px;margin:18px auto 20px;font-family:Verdana,sans-serif;font-style:normal;text-align:left;border:1px solid #1e1611;background:#fffdf7;color:#1e1611}'
+           '.gx-t{background:#1e1611;color:#fffdf7;font-family:Georgia,serif;font-weight:bold;font-size:17px;line-height:1.2;padding:9px 12px}'
+           '.gx-t small{display:block;font:normal 9.5px Verdana,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F2C14E;margin-top:3px}'
+           '.gx-r{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #1e161122}'
+           '.gx-r:first-of-type{border-top:0}.gx-y{font-family:"Old Standard TT",Georgia,serif;font-weight:700;font-size:21px;line-height:1}'
+           '.gx-o{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.35;color:#5c5a54;min-width:0}.gx-o b{display:block;font-family:Georgia,serif;font-size:14.5px;color:#111}'
+           '.gx-s{text-align:right;font-family:"Old Standard TT",Georgia,serif;font-weight:700;font-size:23px;line-height:1;font-variant-numeric:tabular-nums}'
+           '.gx-s small{display:block;font:normal 10px Verdana,sans-serif;color:#b3121b;margin-top:4px}.gx-s.z{color:#b3121b}'
+           '.gx-f{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;border-top:3px solid #b3121b;font-size:11px;color:#5c5a54}'
+           '.gx-f b{font-family:"Old Standard TT",Georgia,serif;font-size:26px;line-height:1;color:#111}'
+           '.gx-n{padding:8px 12px 10px;border-top:1px solid #1e161122;font-size:10.5px;line-height:1.5;color:#5c5a54}</style>')
+_av = lambda o, n=34: '<span class="av o-%s" style="width:%dpx;height:%dpx;margin:0;flex:none"></span>' % (o, n, n)
+_fr = lambda y, o, name, mine, theirs: ('<div class="gx-r"><div class="gx-y">%s</div><div class="gx-o">%s<span>Lost to<b>%s</b></span></div><div class="gx-s">%s<small>to %s</small></div></div>' % (y, _av(o), name, mine, theirs))
+FILM = (GFX_CSS + '<div class="gx"><div class="gx-t">Brad In The Playoffs<small>The complete filmography</small></div>'
+        + _fr('2023', 'ty', 'Ty', '135.92', '138.56') + _fr('2025', 'john-t', 'John T', '150.10', '188.30') + _fr('2026', 'pelan', 'Pelan', '156.94', '168.28')
+        + '<div class="gx-f"><span><b>0-3</b> &nbsp;in playoff games</span><span>He scored more each time.</span></div></div>')
+_br = lambda name, pos, pts, z=False: ('<div class="gx-r" style="grid-template-columns:minmax(0,1fr) auto"><div class="gx-o"><span><b>%s</b>%s</span></div><div class="gx-s%s">%s</div></div>' % (name, pos, ' z' if z else '', pts))
+BENCH = ('<div class="gx"><div class="gx-t">Exhibit A: John T&rsquo;s Bench<small>He lost by 1.54</small></div>'
+         + _br('Drake London', 'Wide receiver &middot; started', '0.0', True)
+         + _br('Saints defense', 'On the bench &middot; picked up that week', '15.0') + _br('Rico Dowdle', 'On the bench', '6.8')
+         + _br('Ted Hurst III', 'On the bench', '3.9') + _br('Caleb Douglas', 'On the bench', '3.6') + _br('Emmett Johnson', 'On the bench', '1.9')
+         + '<div class="gx-n">The defense he started, Denver, scored 6.0.</div></div>')
 RULE = '<div class="rule"><span>&#129482;</span></div>'
-it = lambda t: '<p class="ed itq" style="border:0;padding-top:0;font-style:italic;text-align:center;font-size:1.12em;margin:18px 0">%s</p>' % q(t)
+it = lambda t: '<p class="ed itq" style="border:0;padding-top:0;font-style:italic;text-align:center;margin:16px 0">%s</p>' % q(t)
 
 # ---------------- the lead ----------------
 lead = (RULE + '<div id="s-lead"><div class="eyebrow hot">The Headline</div>'
@@ -82,6 +105,7 @@ lead = (RULE + '<div id="s-lead"><div class="eyebrow hot">The Headline</div>'
                  q('He was. It took two years.'),
                  '<b>2025.</b> ' + q("He scored more than he had the first time. He ran into John T, who was having the kind of day you don't plan for, and it was never close. People said what people say. Wrong place, wrong week."),
                  '<b>2026.</b> ' + q('This was supposed to be the one. In November, Craig had traded him three starters, and Brad had won seven of ten since. He was the 3 seed. He had a quarterback. He had depth, real depth, the kind a man keeps on his bench and feels good about.'),
+                 FILM,
                  q('And in the first round of the playoffs, Brad delivered the best game of his postseason life. Nobody in this league has ever scored more in a playoff game and lost.')])
         + it('What if I told you it was the wrong week to do it?')
         + paras([q('Across from him was Pelan. Pelan had got in last, with a losing record. Pelan had left his best quarterback on the bench. Pelan scored more, and that was that.'),
@@ -107,6 +131,7 @@ MIDTEXT = [
     "Until this one.",
     "Hayden won by a point and a half. Closest playoff game this league has ever seen.",
     "And then somebody looked at John T's bench. Always a mistake. Every player sitting on it had outscored the margin. Every single one. Including a defense he'd picked up that week and then, for reasons known only to John T, left right where it was.",
+    "@@BENCH@@",
     "And Hayden? Hayden had a perfectly ordinary week. A little below average, by his own standards. It was the lowest score that has ever won a playoff game here. It was also the first playoff game he's ever won. He seemed fine with it.",
     "That's four in a row over John T. And one more thing. Three times this season a starter of John T's has finished at zero. All three times, the man on the other side was Hayden.",
     "Back in November we asked whether that was luck or a pattern. We don't ask anymore.",
@@ -117,14 +142,14 @@ mid = (RULE + '<div id="s-mid"><div class="story"><div style="grid-column:1/-1;m
        '<h3 class="shl">Dateline: The Thing About Hayden</h3>'
        '<div class="deck">New developments in a case we first brought you in November.</div></div>'
        '<div style="grid-column:1/-1;text-align:center;margin:6px 0 10px"><img src="%s" alt="The case board" style="width:100%%;max-width:none;border-radius:4px;border:1px solid #11111144" loading="lazy" decoding="async"></div>'
-       '<div style="grid-column:1/-1;min-width:0;max-width:100%%">%s</div></div></div>' % (MID, paras(q(x) for x in MIDTEXT)))
+       '<div style="grid-column:1/-1;min-width:0;max-width:100%%">%s</div></div></div>' % (MID, paras(BENCH if x == '@@BENCH@@' else q(x) for x in MIDTEXT)))
 
 # ---------------- the Christmas special: its door on the front ----------------
 door = (RULE + '<div id="s-carol"><div class="story"><div style="grid-column:1/-1;min-width:0">'
         '<div class="eyebrow hot">Christmas Special</div>'
         '<h3 class="shl">A Christmas Carol: Commissioner Visited By Three Spirits On The Eve Of The Semifinals</h3>'
         '<div class="deck">Being a ghost story of the 1&nbsp;seed, told in nine plates.</div></div>'
-        '<div style="grid-column:1/-1;min-width:0"><a href="#p-back" class="bk-door" aria-label="Open the book">'
+        '<div style="grid-column:1/-1;min-width:0"><a href="#s-carol" data-book="1" class="bk-door" aria-label="Open the book">'
         '<span class="bk-cv"><img src="%s" alt="" width="1100" height="1100"><span class="bk-ct">A Christmas Carol</span>'
         '<span class="bk-cb">A ghost story<br>of the 1&nbsp;seed</span></span>'
         '<span class="bk-open">Open the book</span></a></div></div></div>' % PLATES[0])
@@ -161,11 +186,11 @@ closer = (RULE + '<div id="s-closer"><div class="story"><div style="grid-column:
           + card('brad', 'Brad', '18-10', 'Has Never Seen A Semifinal', 'Three trips to the playoffs, three exits in the first round. This one came with the most points anyone has ever scored in a playoff loss here. The trade with Craig got him the 3 seed, and the 3 seed got him Pelan.')
           + card('john-t', 'John T', '17-11', 'Loses Only To Champions', 'Four years, four playoff trips, and until now every team that knocked him out went on to win the title. Then he lost by a point and a half to Hayden, with a zero in his lineup and a better defense on his bench. Either Hayden wins two more games, or John T has finally lost to somebody ordinary.')
           + '</div></div></div>'
-          + '<button type="button" class="flipbtn" data-flip="back">' + FLIP_SVG + 'Open the Christmas Special</button></div>')
+          + '<button type="button" class="flipbtn" data-book="1">' + BOOK_SVG + 'Open the Christmas Special</button></div>')
 
-# ---------------- the flip side: the book ----------------
+# ---------------- the Christmas special: a full-screen picture book ----------------
 b0 = s.index('<div class="pg-back">')
-back_style = re.search(r'(?s)<style>.*?</style>', s[b0:]).group(0)        # carries the flip, headline and deck styles the front uses
+back_style = re.search(r'(?s)<style>.*?</style>', s[b0:]).group(0)        # carries the headline, deck and button styles the front uses
 tail = s[s.index("<script>(function(){var doc=document.getElementById('doc')"):]
 BOOK = [
     ("The regular season was over: to begin with. There is no doubt whatever about that. It was as dead as a door-nail, and Ian had won it.",),
@@ -191,61 +216,85 @@ BOOK = [
      "\"It's the semifinals,\" said PJ. \"You've got Hayden.\"",
      "\"A remarkable boy,\" said Ian, and closed the window."),
 ]
+N = len(BOOK)
+COVER_TYPE = '<span class="bk-ct">A Christmas Carol</span><span class="bk-cb">A ghost story<br>of the 1&nbsp;seed</span>'
 pages = ''
 for i, (src, text) in enumerate(zip(PLATES, BOOK)):
-    cover = ('<span class="bk-ct">A Christmas Carol</span><span class="bk-cb">A ghost story<br>of the 1&nbsp;seed</span>') if i == 0 else ''
-    pages += ('<section class="bk-p" data-n="%d"><div class="bk-pl%s"><img src="%s" alt="" %s decoding="async" width="1100" height="1100">%s</div>'
-              '<div class="bk-tx">%s%s</div></section>'
-              % (i + 1, ' bk-cv' if i == 0 else '', src, '' if i < 2 else 'loading="lazy"', cover, paras(q(x) for x in text),
-                 '<p class="bk-end">The End</p>' if i == len(BOOK) - 1 else ''))
+    pages += ('<section class="bk-p%s" aria-label="Page %d of %d"><div class="bk-sheet"><div class="bk-pl"><img src="%s" alt="" %sdecoding="async" width="1100" height="1100">%s</div>'
+              '<div class="bk-tx"><div class="bk-in">%s%s</div><div class="bk-no">%d</div></div></div></section>'
+              % (' bk-first' if i == 0 else '', i + 1, N, src, '' if i < 2 else 'loading="lazy" ', COVER_TYPE if i == 0 else '',
+                 paras(q(x) for x in text),
+                 '<p class="bk-end">The End</p><button type="button" class="bk-done" data-book-close="1">Back to the issue</button>' if i == N - 1 else '', i + 1))
 BOOK_CSS = '''<style>
-.bk{margin:14px 0 6px}
 #doc .lede p.itq::first-letter{float:none!important;font-size:inherit!important;padding:0!important;line-height:inherit!important;color:inherit!important;font-weight:inherit!important;font-family:inherit!important}
-.bk-tr{display:flex;align-items:flex-start;transition:height .25s;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0;border:1px solid #1e1611;background:#fffdf7}
-.bk-tr::-webkit-scrollbar{display:none}
-.bk-p{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;box-sizing:border-box;padding:0 0 6px}
-.bk-pl{position:relative;container-type:inline-size;background:#1e1611}
-.bk-pl img{display:block;width:100%;height:auto}
-.bk-tx{padding:14px 18px 6px;font-family:"Old Standard TT",Georgia,serif;font-size:18px;line-height:1.5;color:#1e1611;text-align:left}
-.bk-tx p{margin:0 0 .7em}
-.bk-tx p:first-child::first-letter{float:none!important;font-size:1.9em!important;line-height:1!important;padding:0 2px 0 0!important;font-weight:700!important;color:#b3121b}
-.bk-end{text-align:center;font-style:italic;letter-spacing:.2em;text-transform:uppercase;font-size:13px!important;margin-top:14px!important;color:#5c5a54}
-.bk-ct,.bk-cb{position:absolute;left:0;right:0;text-align:center;font-family:"UnifrakturCook","Old Standard TT",Georgia,serif;color:#5a1a12;line-height:1.02;pointer-events:none}
-.bk-ct{top:9.2%;font-size:28px;font-size:7.3cqw;white-space:nowrap}
+.bk-ct,.bk-cb{position:absolute;left:0;right:0;text-align:center;color:#5a1a12;pointer-events:none}
+.bk-ct{top:9.2%;font-family:"UnifrakturCook","Old Standard TT",Georgia,serif;font-size:28px;font-size:7.3cqw;line-height:1.02;white-space:nowrap}
 .bk-cb{top:80.5%;font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-weight:700;font-size:17px;font-size:4.3cqw;line-height:1.15}
-.bk-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0}
-.bk-nav button{flex:none;width:92px;padding:11px 0;border:2px solid #111;background:#111;color:#f2efe6;font-family:"Archivo Narrow",Verdana,sans-serif;font-size:12px;font-weight:bold;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:2px}
-.bk-nav button[disabled]{opacity:.28;cursor:default}
-.bk-nav span{font-family:"Archivo Narrow",Verdana,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#4e4c46}
-.bk-door{display:block;max-width:420px;margin:8px auto 4px;text-decoration:none;color:inherit}
+.bk-door{display:block;max-width:420px;margin:8px auto 4px;text-decoration:none;color:inherit;cursor:pointer}
 .bk-door .bk-cv{display:block;position:relative;container-type:inline-size;border:1px solid #1e1611;box-shadow:6px 6px 0 #1e161122}
 .bk-door img{display:block;width:100%;height:auto}
 .bk-open{display:block;margin-top:12px;padding:12px;text-align:center;background:#111;color:#f2efe6;font-family:"Archivo Narrow",Verdana,sans-serif;font-size:13px;font-weight:bold;letter-spacing:.22em;text-transform:uppercase;border-radius:2px}
 .bk-door:hover .bk-open{background:#b3121b}
-@media(min-width:700px){.bk{max-width:640px;margin-left:auto;margin-right:auto}}
-@media print{.bk-tr{display:block;overflow:visible;height:auto!important}.bk-nav{display:none}.bk-p{page-break-inside:avoid}}
+#bk{position:fixed;inset:0;z-index:10050;display:none;flex-direction:column;background:#0e2418;background:radial-gradient(120% 90% at 50% 40%,#1b4a31 0%,#0e2418 60%,#07140d 100%);color:#f4ecd8;font-style:normal}
+#bk.on{display:flex}
+html.bk-lock,html.bk-lock body{overflow:hidden!important}
+.bk-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}
+.bk-bar b{font-family:"UnifrakturCook",Georgia,serif;font-weight:700;font-size:21px;letter-spacing:.01em;color:#f1d48a}
+.bk-x{flex:none;border:1px solid #f4ecd855;background:transparent;color:#f4ecd8;font:bold 11px "Archivo Narrow",Verdana,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:9px 12px;border-radius:2px;cursor:pointer}
+.bk-tr{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+.bk-tr::-webkit-scrollbar{display:none}
+.bk-p{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 12px 10px;display:flex}
+.bk-sheet{margin:auto;width:100%;max-width:520px;background:#fbf5e6;color:#2a1c12;border-radius:3px;box-shadow:0 10px 30px #000a,0 0 0 1px #c9a24a;padding:9px;box-sizing:border-box}
+.bk-pl{position:relative;container-type:inline-size;border:1px solid #6b4a1e;background:#2a1c12}
+.bk-pl img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.bk-tx{display:flex;flex-direction:column;padding:14px 12px 4px}
+.bk-in{font-family:"Old Standard TT",Georgia,serif;font-size:17.5px;line-height:1.5;text-align:left}
+.bk-in p{margin:0 0 .72em}
+.bk-in p:first-child::first-letter{float:left;font-family:"UnifrakturCook","Old Standard TT",Georgia,serif;font-size:3.1em;line-height:.82;padding:4px 7px 0 0;color:#9c1c16}
+.bk-no{margin-top:6px;text-align:center;font-family:"Old Standard TT",Georgia,serif;font-style:italic;font-size:13px;color:#8a6f4c}
+.bk-no:before{content:"\\2014\\00a0"}.bk-no:after{content:"\\00a0\\2014"}
+.bk-end{text-align:center;font-family:"UnifrakturCook",Georgia,serif;font-size:30px!important;color:#9c1c16;margin:16px 0 10px!important}
+.bk-done{display:block;margin:0 auto 6px;border:0;background:#1e3a29;color:#f4ecd8;font:bold 12px "Archivo Narrow",Verdana,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:12px 18px;border-radius:2px;cursor:pointer}
+.bk-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 10px)}
+.bk-nav button{flex:none;width:104px;padding:12px 0;border:1px solid #f1d48a;background:#f1d48a;color:#1b2a1f;font:bold 12px "Archivo Narrow",Verdana,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.bk-nav button[disabled]{opacity:.25;cursor:default}
+.bk-dots{display:flex;gap:6px;align-items:center}
+.bk-dots i{width:6px;height:6px;border-radius:50%;background:#f4ecd844}.bk-dots i.on{background:#f1d48a;transform:scale(1.35)}
+@media(min-width:900px) and (min-height:520px){
+ .bk-p{padding:6px 28px 12px}
+ .bk-sheet{max-width:min(1180px,calc((100vh - 170px)*2 + 60px));display:grid;grid-template-columns:1fr 1fr;padding:14px;background:linear-gradient(90deg,#fbf5e6 0,#fbf5e6 47%,#e9dfc6 49.6%,#cfc3a4 50%,#e9dfc6 50.4%,#fbf5e6 53%)}
+ .bk-tx{padding:26px 34px 14px 44px;justify-content:center}
+ .bk-in{font-size:21px;line-height:1.55}
+ .bk-no{margin-top:18px}
+}
+@media print{#bk{display:none!important}}
 </style>'''
-BOOK_JS = '''<script>(function(){var tr=document.querySelector('.bk-tr');if(!tr)return;var ps=tr.querySelectorAll('.bk-p'),n=ps.length,
-prev=document.getElementById('bk-prev'),next=document.getElementById('bk-next'),at=document.getElementById('bk-at');
+BOOK_HTML = ('<div id="bk" role="dialog" aria-modal="true" aria-label="A Christmas Carol"><div class="bk-bar"><b>A Christmas Carol</b>'
+             '<button type="button" class="bk-x" data-book-close="1">Close &#10005;</button></div>'
+             '<div class="bk-tr" tabindex="0">' + pages + '</div>'
+             '<div class="bk-nav"><button type="button" id="bk-prev">&larr; Back</button><div class="bk-dots">' + '<i></i>' * N
+             + '</div><button type="button" id="bk-next">Next &rarr;</button></div></div>')
+BOOK_JS = '''<script>(function(){var bk=document.getElementById('bk');if(!bk)return;document.body.appendChild(bk);
+var tr=bk.querySelector('.bk-tr'),ps=tr.querySelectorAll('.bk-p'),n=ps.length,dots=bk.querySelectorAll('.bk-dots i'),
+prev=document.getElementById('bk-prev'),next=document.getElementById('bk-next'),last=0;
 function cur(){return Math.max(0,Math.min(n-1,Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth))))}
-function show(){var i=cur();if(tr.clientWidth)tr.style.height=(ps[i].offsetHeight+2)+'px';at.textContent='Plate '+(i+1)+' of '+n;prev.disabled=i===0;next.disabled=i===n-1}
-function go(i){tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})}
+function show(){var i=cur();prev.disabled=i===0;next.disabled=i===n-1;for(var k=0;k<n;k++)dots[k].className=k===i?'on':'';
+ if(i!==last){ps[i].scrollTop=0;last=i}}
+function go(i,fast){i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:fast?'auto':'smooth'})}
+function open(){bk.classList.add('on');document.documentElement.classList.add('bk-lock');tr.scrollLeft=0;last=0;ps[0].scrollTop=0;show();try{tr.focus({preventScroll:true})}catch(e){}}
+function close(){bk.classList.remove('on');document.documentElement.classList.remove('bk-lock')}
 prev.addEventListener('click',function(){go(cur()-1)});next.addEventListener('click',function(){go(cur()+1)});
 tr.addEventListener('scroll',function(){window.requestAnimationFrame(show)},{passive:true});
-document.addEventListener('keydown',function(e){var d=document.getElementById('doc');if(!d||!d.classList.contains('is-back'))return;
- if(e.key==='ArrowRight')go(cur()+1);else if(e.key==='ArrowLeft')go(cur()-1)});
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-flip="back"],a[href="#p-back"]');if(b)setTimeout(function(){tr.scrollLeft=0;show()},380)});
-window.addEventListener('resize',show);window.addEventListener('load',show);[].forEach.call(tr.querySelectorAll('img'),function(im){im.addEventListener('load',show)});show()})();</script>'''
-back = ('<div class="pg-back"><span id="p-back" class="anc"></span>' + back_style + BOOK_CSS
-        + '<div class="bp"><div class="bp-np">The Mini Beer Minute</div><div class="bp-k">Christmas Special &middot; Week 15</div>'
-        '<div class="bp-t">A Christmas Carol</div><div class="bp-s">Commissioner visited by three spirits on the eve of the semifinals. Swipe, or use the buttons, to turn the page.</div>'
-        '<button type="button" class="flipbtn lite" data-flip="front">' + FLIP_SVG + 'Flip back to the stories</button></div>'
-        '<div class="bk"><div class="bk-tr" tabindex="0">' + pages + '</div>'
-        '<div class="bk-nav"><button type="button" id="bk-prev">Back</button><span id="bk-at">Plate 1 of %d</span><button type="button" id="bk-next">Next</button></div></div>' % len(BOOK)
-        + '<button type="button" class="flipbtn" data-flip="front">' + FLIP_SVG + 'Flip back to the stories</button>'
-        + BOOK_JS + '</div>')
-
-out = head + BOOK_CSS.replace('<style>', '<style>/*door*/', 1) + lead + mid + door + closer + back + tail
+tr.addEventListener('click',function(e){var pl=e.target.closest&&e.target.closest('.bk-pl');if(!pl)return;var r=pl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+ if(x>.6)go(cur()+1);else if(x<.4)go(cur()-1)});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-book],[data-book-close]');if(!t)return;e.preventDefault();
+ if(t.hasAttribute('data-book-close'))close();else open()});
+document.addEventListener('keydown',function(e){if(!bk.classList.contains('on'))return;
+ if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}else if(e.key==='Escape')close()});
+window.addEventListener('resize',function(){go(last,true)});
+if(location.hash==='#carol')open()})();</script>'''
+front_end = ''                                   # the front is the whole issue; there is no flip side this week
+out = (head + back_style + BOOK_CSS + lead + mid + door + closer + BOOK_HTML + BOOK_JS + tail)
 out = out.replace('issues/015.html', 'issues/016.html')
 open(OUT, 'w').write(out)
 print('wrote', OUT, len(out) // 1024, 'KB;', 'pictures:', LEAD, MID, len(PLATES), 'plates')
