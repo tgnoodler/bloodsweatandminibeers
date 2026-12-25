@@ -176,24 +176,38 @@ old_closer = s[c0:c1]
 styles = re.findall(r'(?s)<style>.*?</style>', old_closer)
 BRK_CSS, PPG_CSS = styles[0], styles[1]
 av = lambda o, n: '<span class="av o-%s" style="width:%dpx;height:%dpx;margin:0"></span>' % (o, n, n)
-row = lambda seed, o, name, pts=None, out=False: ('<div class="brk-r%s"><i>%s</i>%s<b>%s</b>%s</div>'
+# A row of the bracket: seed, face, name, and under the name the score once the game is played. The score sits under the
+# name, not beside it, so the three columns stay the same width as the headings above them on a phone.
+row = lambda seed, o, name, pts=None, out=False: ('<div class="brk-r%s"><i>%s</i>%s<span class="brk-n"><b>%s</b>%s</span></div>'
                                                   % (' out' if out else '', seed, av(o, 24), name, '<em>%s</em>' % pts if pts else ''))
 bracket = ('<div class="brk"><div class="brk-t">The Bracket</div><div class="brk-h"><div>Week 15<small>Final</small></div>'
-           '<div>Week 16<small>Dec. 24 to 28</small></div><div>Week 17<small>Dec. 31 to Jan. 4</small></div></div>'
+           '<div>Week 16<small>Dec.&nbsp;24 to&nbsp;28</small></div><div>Week 17<small>Dec.&nbsp;31 to Jan.&nbsp;4</small></div></div>'
            '<div class="brk-g"><div class="brk-c"><div class="brk-b">' + row(4, 'john-t', 'John T', '109.84', True) + row(5, 'hayden', 'Hayden', '111.38')
            + '</div><div class="brk-b">' + row(3, 'brad', 'Brad', '156.94', True) + row(6, 'pelan', 'Pelan', '168.28')
            + '</div></div><div class="brk-l"><u></u><u></u></div><div class="brk-c"><div class="brk-b">' + row(1, 'ian', 'Ian') + row(5, 'hayden', 'Hayden')
            + '</div><div class="brk-b">' + row(2, 'tanner', 'Tanner') + row(6, 'pelan', 'Pelan')
            + '</div></div><div class="brk-e"></div><div class="brk-c"><div class="brk-b brk-f"><b>Title game</b><small>for the jacket</small></div></div></div></div>')
+# The bracket on a phone. One set of columns for the headings and the games, so each heading sits over its column. The
+# two rounds are the same width, wide enough for a seed, a face and the longest name in the fonts a phone may fall back
+# to; what is left is the title game's. Narrower phones get smaller faces and type, and the narrowest lose the seeds.
+BRK_FIX = ('.brk .brk-h,.brk .brk-g{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 14px minmax(0,.86fr)}'
+           '.brk-n{display:flex;flex-direction:column;justify-content:center;min-width:0}.brk-n b{line-height:1.15}'
+           '.brk-n em{font:normal 9.5px/1.3 Verdana,sans-serif;color:#1e1611}'
+           '.brk-r.out b{color:#8c887e;font-weight:normal}.brk-r.out em{color:#8c887e}.brk-r.out .av{opacity:.5}'
+           '.brk-f small{text-wrap:balance}'
+           '@media(max-width:420px){.brk .brk-h,.brk .brk-g{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr) 12px minmax(0,.8fr)}'
+           '.brk .brk-r{gap:4px}.brk .brk-r .av{width:22px!important;height:22px!important}.brk .brk-r b,.brk .brk-f b{font-size:12.5px}'
+           '.brk .brk-f{padding-left:4px;padding-right:4px}}'
+           '@media(max-width:345px){.brk .brk-h,.brk .brk-g{padding-left:6px;padding-right:6px}.brk .brk-r i{display:none}'
+           '.brk .brk-r{padding-left:5px}.brk .brk-r b,.brk .brk-f b{font-size:12px}}')
 ppg = lambda a, an, asd, b, bn, bsd: ('<div class="ppg">%s<span>%s <i>(%d)</i> vs. %s <i>(%d)</i></span>%s</div>' % (av(a, 44), an, asd, bn, bsd, av(b, 44)))
 card = lambda o, name, rec, line, text: ('<div class="elm"><div class="elm-h">%s<div class="elm-n"><b>%s</b>%s</div></div><div class="elm-l">%s</div><div class="elm-x">%s</div></div>'
                                          % (av(o, 54), name, rec, q(line), q(text)))
 closer = (RULE + '<div id="s-closer"><div class="story"><div style="grid-column:1/-1;min-width:0"><h3 class="shl">'
           '<img src="%s" alt="The Playoff Picture" style="display:block;width:100%%;max-width:640px;height:auto;margin:6px auto 12px;border:0;border-radius:0;mix-blend-mode:darken" loading="lazy" decoding="async"></h3>'
           '<div class="deck">Two games, four owners, and only one of them has ever worn the jacket.</div></div>'
-          '<div style="grid-column:1/-1;text-align:center;margin:6px 0 10px">%s<style>.brk-r em{margin-left:auto;font:normal 10.5px Verdana,sans-serif;color:#5c5a54;font-style:normal}'
-          '.brk .brk-g{grid-template-columns:minmax(0,1.5fr) 10px minmax(0,1fr) 12px minmax(0,.8fr)}.brk-r em{font-size:10px!important}.brk-r.out b{color:#8c887e;font-weight:normal}.brk-r.out .av{opacity:.5}</style>%s</div>'
-          '<div style="grid-column:1/-1;min-width:0;max-width:100%%">%s' % (BANNER, BRK_CSS, bracket, PPG_CSS)
+          '<div style="grid-column:1/-1;text-align:center;margin:6px 0 10px">%s<style>%s</style>%s</div>'
+          '<div style="grid-column:1/-1;min-width:0;max-width:100%%">%s' % (BANNER, BRK_CSS, BRK_FIX, bracket, PPG_CSS)
           + ppg('ian', 'Ian', 1, 'hayden', 'Hayden', 5)
           + '<p>%s</p>' % q("Ian went 21-7 and has beaten Hayden four times in five, the last of them by sixty-one in October. His last playoff game was last year's title game, and he scored seventy-four in it. Hayden has stopped losing to people who are better than he is, and nobody has been able to explain it.")
           + ppg('tanner', 'Tanner', 2, 'pelan', 'Pelan', 6)
