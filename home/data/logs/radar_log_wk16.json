@@ -279,5 +279,17 @@
 "win": "",
 "game": "Q1 7:12",
 "empty": false
+},
+{
+"time": "2026-12-25 19:40",
+"clock": "7:40 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "9488",
+"player": "Jaxon Smith-Njigba",
+"pos": "WR",
+"pts": 0,
+"win": "",
+"game": ""
 }
 ]
