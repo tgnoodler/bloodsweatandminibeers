@@ -1,1 +1,1 @@
-{"week": 16, "over": false, "live": true, "in_play": true, "confirmed": 0, "warnings": 0, "averted": 1, "witching": [], "all_clear": [], "next": "on Saturday", "next_ms": 1798333200000, "next_when": "Saturday 7:00 PM", "back_on_ms": null, "built": "Saturday 3:33 PM"}
+{"week": 16, "over": false, "live": true, "in_play": true, "confirmed": 0, "warnings": 0, "averted": 1, "witching": ["on Saturday"], "all_clear": [], "next": "on Saturday", "next_ms": 1798333200000, "next_when": "Saturday 7:00 PM", "back_on_ms": null, "built": "Saturday 5:58 PM"}
