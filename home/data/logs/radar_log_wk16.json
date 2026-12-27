@@ -563,5 +563,29 @@
 "win": "SUN 3PM",
 "game": "Q1 7:27",
 "empty": false
+},
+{
+"time": "2026-12-27 15:39",
+"clock": "3:39 PM",
+"kind": "cleared",
+"owner": "Tanner",
+"id": "4046",
+"player": "Patrick Mahomes",
+"pos": "QB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
+},
+{
+"time": "2026-12-27 15:39",
+"clock": "3:39 PM",
+"kind": "cleared",
+"owner": "Hayden",
+"id": "10229",
+"player": "Rashee Rice",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
