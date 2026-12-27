@@ -511,5 +511,57 @@
 "empty": false,
 "low": -0.5,
 "low_at": "FINAL"
+},
+{
+"time": "2026-12-27 15:37",
+"clock": "3:37 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "4046",
+"player": "Patrick Mahomes",
+"pos": "QB",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:27",
+"empty": false
+},
+{
+"time": "2026-12-27 15:37",
+"clock": "3:37 PM",
+"kind": "outlook",
+"owner": "Tanner",
+"id": "1466",
+"player": "Travis Kelce",
+"pos": "TE",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:27",
+"empty": false
+},
+{
+"time": "2026-12-27 15:37",
+"clock": "3:37 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "10229",
+"player": "Rashee Rice",
+"pos": "WR",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:27",
+"empty": false
+},
+{
+"time": "2026-12-27 15:37",
+"clock": "3:37 PM",
+"kind": "outlook",
+"owner": "Hayden",
+"id": "1264",
+"player": "Justin Tucker",
+"pos": "K",
+"pts": 0,
+"win": "SUN 3PM",
+"game": "Q1 7:27",
+"empty": false
 }
 ]
