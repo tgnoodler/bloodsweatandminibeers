@@ -484,5 +484,32 @@
 "win": "SUN NOON",
 "game": "OT",
 "empty": false
+},
+{
+"time": "2026-12-27 15:33",
+"clock": "3:33 PM",
+"kind": "cleared",
+"owner": "Hayden",
+"id": "3198",
+"player": "Derrick Henry",
+"pos": "RB",
+"pts": -0.1,
+"win": "SUN NOON",
+"game": ""
+},
+{
+"time": "2026-12-27 15:33",
+"clock": "3:33 PM",
+"kind": "averted",
+"owner": "Hayden",
+"id": "3198",
+"player": "Derrick Henry",
+"pos": "RB",
+"pts": 0.4,
+"win": "SUN NOON",
+"game": "FINAL",
+"empty": false,
+"low": -0.5,
+"low_at": "FINAL"
 }
 ]
