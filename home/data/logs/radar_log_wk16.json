@@ -303,5 +303,18 @@
 "pts": 0,
 "win": "",
 "game": ""
+},
+{
+"time": "2026-12-27 12:22",
+"clock": "12:22 PM",
+"kind": "outlook",
+"owner": "Ian",
+"id": "13298",
+"player": "KC Concepcion Jr.",
+"pos": "WR",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q1 6:45",
+"empty": false
 }
 ]
