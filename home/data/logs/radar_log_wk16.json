@@ -380,5 +380,17 @@
 "win": "SUN NOON",
 "game": "Q2 14:53",
 "empty": false
+},
+{
+"time": "2026-12-27 13:01",
+"clock": "1:01 PM",
+"kind": "cleared",
+"owner": "Hayden",
+"id": "3198",
+"player": "Derrick Henry",
+"pos": "RB",
+"pts": 0,
+"win": "SUN NOON",
+"game": ""
 }
 ]
