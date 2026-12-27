@@ -612,5 +612,17 @@
 "win": "SUN 3PM",
 "game": "Q2 14:46",
 "empty": false
+},
+{
+"time": "2026-12-27 16:09",
+"clock": "4:09 PM",
+"kind": "cleared",
+"owner": "Hayden",
+"id": "1264",
+"player": "Justin Tucker",
+"pos": "K",
+"pts": 0,
+"win": "SUN 3PM",
+"game": ""
 }
 ]
