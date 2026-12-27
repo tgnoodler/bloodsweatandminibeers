@@ -458,5 +458,18 @@
 "empty": false,
 "low": -0.5,
 "low_at": "Q4 00:13"
+},
+{
+"time": "2026-12-27 15:12",
+"clock": "3:12 PM",
+"kind": "confirmed",
+"owner": "Pelan",
+"id": "7694",
+"player": "Tommy Tremble",
+"pos": "TE",
+"pts": -0.1,
+"win": "SUN NOON",
+"game": "FINAL",
+"empty": false
 }
 ]
