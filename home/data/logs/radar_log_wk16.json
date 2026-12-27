@@ -367,5 +367,18 @@
 "win": "SUN NOON",
 "game": "Q2 15:00",
 "empty": false
+},
+{
+"time": "2026-12-27 12:46",
+"clock": "12:46 PM",
+"kind": "adv",
+"owner": "Pelan",
+"id": "7694",
+"player": "Tommy Tremble",
+"pos": "TE",
+"pts": 0,
+"win": "SUN NOON",
+"game": "Q2 14:53",
+"empty": false
 }
 ]
