@@ -637,5 +637,17 @@
 "win": "SUN NIGHT",
 "game": "Q1 7:13",
 "empty": false
+},
+{
+"time": "2026-12-27 20:00",
+"clock": "8:00 PM",
+"kind": "cleared",
+"owner": "Pelan",
+"id": "3294",
+"player": "Dak Prescott",
+"pos": "QB",
+"pts": -0.68,
+"win": "SUN NIGHT",
+"game": ""
 }
 ]
