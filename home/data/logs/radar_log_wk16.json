@@ -624,5 +624,18 @@
 "pts": 0,
 "win": "SUN 3PM",
 "game": ""
+},
+{
+"time": "2026-12-27 19:49",
+"clock": "7:49 PM",
+"kind": "outlook",
+"owner": "Pelan",
+"id": "3294",
+"player": "Dak Prescott",
+"pos": "QB",
+"pts": -0.68,
+"win": "SUN NIGHT",
+"game": "Q1 7:13",
+"empty": false
 }
 ]
